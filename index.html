@@ -174,6 +174,43 @@
     .sbody{padding:20px 18px 26px}
   }
 
+  /* ── AI twin：問答區 ── */
+  .twin{margin:34px 0 6px;padding:24px 26px;background:var(--surface);
+    border:1px solid var(--line);border-radius:16px}
+  .twin h2{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+  .twin .sub{margin:0 0 18px;font-size:14.5px;color:var(--ink-2);line-height:1.6;max-width:64ch}
+  .twin .sub b{color:var(--ink);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+  .chip{font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;transition:.15s}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .twin form{display:flex;gap:8px}
+  .twin input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line-2);border-radius:11px;padding:12px 15px}
+  .twin input:focus{outline:none;border-color:var(--accent)}
+  .twin button[type=submit]{font:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer;
+    background:var(--accent);border:1px solid var(--accent);border-radius:11px;padding:12px 20px;transition:.15s}
+  .twin button[type=submit]:hover{opacity:.88}
+  .twin button[type=submit]:disabled{opacity:.45;cursor:default}
+  .thread{display:grid;gap:16px;margin:0 0 18px}
+  .thread:empty{margin:0}
+  .qa .q{margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .qa .q::before{content:"You  ";font-size:10px;font-weight:800;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--ink-3)}
+  .qa .a{margin:0;padding:13px 16px;background:var(--surface-2);border-radius:11px;
+    border-left:2px solid var(--accent);font-size:14.8px;line-height:1.68;color:var(--ink-2);max-width:72ch}
+  .qa .a.nodata{border-left-color:var(--line-2);color:var(--ink-3);font-style:italic}
+  .src{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:9px 0 0}
+  .src span{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+  .src button,.src a{font:inherit;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;
+    text-decoration:none;background:none;border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+  .src button:hover,.src a:hover{border-color:var(--accent);color:var(--accent)}
+  .twin .foot{margin:14px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+  .dots::after{content:"";animation:d 1.2s steps(4,end) infinite}
+  @keyframes d{0%{content:""}25%{content:"·"}50%{content:"··"}75%{content:"···"}}
+
   /* ── 主秀卡：滿版橫式。放在最後，才不會被前面的 .card 直式規則覆蓋 ── */
   /* align-items:start 讓圖保持 16:10 原比例，不被卡片高度拉伸後裁掉字 */
   .card{flex-direction:row;align-items:stretch}
@@ -198,6 +235,21 @@
     <p class="lede" id="lede"></p>
     <p class="why" id="why"></p>
     <div class="nums" id="nums"></div>
+
+    <section class="twin" id="twin">
+      <h2>Ask my AI twin</h2>
+      <p class="sub">It answers from <b>this page's data only</b> — the same file the page renders from.
+        It cites what it used, and when something isn't in there it says so instead of guessing.</p>
+      <div class="thread" id="thread"></div>
+      <div class="chips" id="chips"></div>
+      <form id="twin-form" autocomplete="off">
+        <input id="twin-q" maxlength="300" placeholder="What was the hardest part of building these?"
+               aria-label="Ask about QQ's work">
+        <button type="submit" id="twin-send">Ask</button>
+      </form>
+      <p class="foot" id="twin-foot">Answers are generated, so they can be worded loosely — every claim links back to
+        the card it came from. Numbers are checked against the source data before you see them.</p>
+    </section>
   </header>
 
   <div class="rule"></div>
@@ -306,14 +358,9 @@ fetch('products.json').then(r => r.json()).then(d => {
   $('#why').textContent = o.why || '';
   $('#gh').href = o.github || '#';
 
-  const n = t => ps.filter(p => p.tier === t).length;
-  const stacks = new Set(ps.flatMap(p => p.stack || []));
-  $('#nums').innerHTML = [
-    [8, 'products shipped solo'],
-    [3, 'through App Store review'],
-    ['9,858', 'visitors on the exam platform this year'],
-    ['2.7', 'pages per visit — they work, not bounce'],
-  ].map(([v, l]) => `<div class="num"><b>${v}</b><span>${l}</span></div>`).join('');
+  // 這四個數字現在住在 products.json，頁面跟 AI twin 讀同一份，不可能對不上
+  $('#nums').innerHTML = (d.stats || []).map(s =>
+    `<div class="num"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
 
   const hw = d.how;
   if (hw) {
@@ -364,6 +411,81 @@ fetch('products.json').then(r => r.json()).then(d => {
   if (d._verified) $('#ver').textContent =
     'Every product status on this page was verified against a live endpoint or the App Store API on ' + d._verified.split(' ')[0] + '.';
 }).catch(e => { $('#g-shipped').innerHTML = '<p style="color:var(--ink-3)">Could not load products.json.</p>'; console.error(e); });
+</script>
+
+<script>
+/* ── AI twin ──────────────────────────────────────────────────────────
+   後端在 qq-website 的 /api/twin（Next.js on Vercel）。金鑰只在那邊，
+   這頁只送問題、收答案。防幻覺的四道關卡全部在伺服器端做完才回來：
+   封閉語料 → 強制引用 → 數字守門 → 沒根據就拒答。            */
+const TWIN_API = new URLSearchParams(location.search).get('twin') === 'local'
+  ? 'http://localhost:3000/api/twin'
+  : 'https://www.qqleveragelife.com/api/twin';
+
+const SUGGESTED = [
+  'What have you actually shipped?',
+  'Which technologies do you use?',
+  'What was the hardest engineering problem?',
+  'How do you work with AI agents?',
+];
+
+const thread = $('#thread'), qIn = $('#twin-q'), sendBtn = $('#twin-send');
+const history = [];
+let busy = false;
+
+$('#chips').innerHTML = SUGGESTED.map(q =>
+  `<button class="chip" type="button">${esc(q)}</button>`).join('');
+document.querySelectorAll('#chips .chip').forEach(b =>
+  b.addEventListener('click', () => askTwin(b.textContent)));
+
+function sourceChips(sources) {
+  if (!sources || !sources.length) return '';
+  const seen = new Set(), out = [];
+  for (const s of sources) {
+    const key = s.productId || s.href || s.label;
+    if (seen.has(key) || out.length >= 4) continue;
+    seen.add(key);
+    out.push(s.productId
+      ? `<button type="button" data-open="${esc(s.productId)}">${esc(s.label)}</button>`
+      : s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`
+      : `<button type="button" disabled>${esc(s.label)}</button>`);
+  }
+  return `<div class="src"><span>From</span>${out.join('')}</div>`;
+}
+
+async function askTwin(question) {
+  question = String(question || '').trim();
+  if (!question || busy) return;
+  busy = true; sendBtn.disabled = true; qIn.value = '';
+
+  const block = document.createElement('article');
+  block.className = 'qa';
+  block.innerHTML = `<p class="q">${esc(question)}</p><p class="a dots">Reading my own portfolio</p>`;
+  thread.appendChild(block);
+  block.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+  try {
+    const r = await fetch(TWIN_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, history: history.slice(-4) }),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    block.querySelector('.a').outerHTML =
+      `<p class="a${d.grounded ? '' : ' nodata'}">${esc(d.answer)}</p>${sourceChips(d.sources)}`;
+    block.querySelectorAll('[data-open]').forEach(b =>
+      b.addEventListener('click', () => open_(b.dataset.open)));
+    history.push({ q: question, a: d.answer });
+  } catch (e) {
+    block.querySelector('.a').outerHTML =
+      `<p class="a nodata">Could not reach the twin (${esc(e.message)}). The products below are the same data it reads.</p>`;
+  } finally {
+    busy = false; sendBtn.disabled = false; qIn.focus();
+  }
+}
+
+$('#twin-form').addEventListener('submit', e => { e.preventDefault(); askTwin(qIn.value); });
 </script>
 </body>
 </html>

@@ -9,6 +9,13 @@
     "blurb": "Eight products in a year, built on evenings and weekends. Every one started as a problem I or someone near me actually had — then AI-assisted development took it from idea to something people use. I own the vision, the roadmap and the release, not every line of code.",
     "github": "https://github.com/QQJasonChen"
   },
+  "_stats_note": "These four were hard-coded in index.html. Moved here so the page and the AI twin can never disagree.",
+  "stats": [
+    { "value": "8", "label": "products shipped solo" },
+    { "value": "3", "label": "through App Store review" },
+    { "value": "9,858", "label": "visitors on the exam platform this year" },
+    { "value": "2.7", "label": "pages per visit — they work, not bounce" }
+  ],
   "products": [
     {
       "id": "examace",
