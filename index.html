@@ -372,14 +372,17 @@ function merge(base, over) {
   return over;
 }
 
+/* 英文是預設，而且**刻意不看 navigator.language**。
+   這個網址已經發給人了，它必須跟以前一模一樣——中文系統的招募方打開裸網址
+   就看到中文，不是貼心，是把我沒答應過的事替訪客決定了。
+   只有兩種情況會離開英文：網址明寫 ?lang=，或這台裝置自己按過切換鈕。 */
 function pickLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (LANGS[q]) return q;
-  const saved = localStorage.getItem('portfolio-lang');
-  if (LANGS[saved]) return saved;
-  const nav = (navigator.language || '').toLowerCase();
-  if (nav.startsWith('zh')) return 'zh';
-  if (nav.startsWith('ja')) return 'ja';
+  try {
+    const saved = localStorage.getItem('portfolio-lang');
+    if (LANGS[saved]) return saved;
+  } catch {}          // 無痕模式讀 localStorage 會丟例外，丟了就當沒選過
   return 'en';
 }
 
