@@ -27,9 +27,25 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  /* CJK 字族放在拉丁字族之後：英數仍用 Inter，中日文才落到系統的 CJK 字型，
+     不然中文會被拉丁字型硬撐出很醜的替代字形 */
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+    font:400 16px/1.68 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",
+      "PingFang TC","Hiragino Sans","Noto Sans TC","Noto Sans JP",
+      "Microsoft JhengHei","Yu Gothic",sans-serif;
     -webkit-font-smoothing:antialiased}
+  /* 中日文沒有詞間空格，斷行點少，稍微放寬行距與字間才不會擠成一團 */
+  html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.8;letter-spacing:.01em}
+  html[lang="zh-Hant"] p,html[lang="ja"] p,
+  html[lang="zh-Hant"] li,html[lang="ja"] li{line-height:1.85}
+
+  .langs{display:flex;justify-content:flex-end;gap:3px;padding:14px 0 0}
+  .langs button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;
+    padding:5px 11px;border:1px solid var(--line);background:none;color:var(--ink-3);
+    cursor:pointer;border-radius:7px;transition:.15s}
+  .langs button:hover{color:var(--ink);border-color:var(--line-2)}
+  .langs button[aria-current="true"]{background:var(--accent-bg);
+    border-color:var(--accent);color:var(--accent)}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
   a{color:inherit}
   .rule{height:1px;background:var(--line);margin:0}
@@ -254,26 +270,25 @@
 <body>
 <div class="wrap">
 
+  <nav class="langs" id="langs" aria-label="Language"></nav>
+
   <header class="hero">
-    <div class="kicker"><i></i> Building AI products</div>
+    <div class="kicker"><i></i> <span id="ui-kicker"></span></div>
     <h1 id="hl"></h1>
     <p class="lede" id="lede"></p>
     <p class="why" id="why"></p>
     <div class="nums" id="nums"></div>
 
     <section class="twin" id="twin">
-      <h2>Ask my AI twin</h2>
-      <p class="sub">It answers from <b>this page's data only</b> — the same file the page renders from.
-        It cites what it used, and when something isn't in there it says so instead of guessing.</p>
+      <h2 id="ui-twinTitle"></h2>
+      <p class="sub" id="ui-twinSub"></p>
       <div class="thread" id="thread"></div>
       <div class="chips" id="chips"></div>
       <form id="twin-form" autocomplete="off">
-        <input id="twin-q" maxlength="300" placeholder="What was the hardest part of building these?"
-               aria-label="Ask about QQ's work">
-        <button type="submit" id="twin-send">Ask</button>
+        <input id="twin-q" maxlength="300">
+        <button type="submit" id="twin-send"></button>
       </form>
-      <p class="foot" id="twin-foot">Answers are generated, so they can be worded loosely — every claim links back to
-        the card it came from. Numbers are checked against the source data before you see them.</p>
+      <p class="foot" id="twin-foot"></p>
     </section>
   </header>
 
@@ -286,7 +301,7 @@
   </section>
 
   <section class="band">
-    <div class="sh"><h2>Pain point → shipped</h2><p>The three with real users behind them</p></div>
+    <div class="sh"><h2 id="ui-shippedTitle"></h2><p id="ui-shippedSub"></p></div>
     <div class="grid" id="g-ai"></div>
   </section>
 
@@ -314,8 +329,8 @@
   </section>
 
   <section class="band" style="padding-top:0">
-    <div class="sh"><h2>How I run AI projects</h2><p>Five decisions, and what each one cost or proved</p></div>
-    
+    <div class="sh"><h2 id="ui-approachTitle"></h2><p id="ui-approachSub"></p></div>
+
     <div class="princ" id="princ"></div>
   </section>
 
@@ -332,12 +347,44 @@
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let DATA = null;
+let DATA = null, UI = {}, LANG = 'en';
+
+/* ── i18n ─────────────────────────────────────────────────────────────
+   英文（products.json）是唯一真相來源，i18n/<lang>.json 只放翻譯後的字串，
+   結構相同、陣列逐索引對齊。合併時翻譯覆蓋英文，**沒翻到的自動退回英文**——
+   所以翻譯漏一句是顯示英文，不是顯示空白。哪些漏了由 scripts/check-i18n.mjs 報。 */
+const LANGS = { en: 'EN', zh: '中文', ja: '日本語' };
+const HTML_LANG = { en: 'en', zh: 'zh-Hant', ja: 'ja' };
+
+function merge(base, over) {
+  if (over === undefined || over === null) return base;
+  if (Array.isArray(base)) return base.map((v, i) => merge(v, over[i]));
+  if (base && typeof base === 'object') {
+    const out = { ...base };
+    for (const k of Object.keys(base)) out[k] = merge(base[k], over[k]);
+    return out;
+  }
+  return over;
+}
+
+function pickLang() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS[q]) return q;
+  const saved = localStorage.getItem('portfolio-lang');
+  if (LANGS[saved]) return saved;
+  const nav = (navigator.language || '').toLowerCase();
+  if (nav.startsWith('zh')) return 'zh';
+  if (nav.startsWith('ja')) return 'ja';
+  return 'en';
+}
+
+// %s 佔位符：中日文的語序跟英文不同，硬串字串會壞掉
+const fmt = (tpl, v) => String(tpl || '').replace('%s', v);
 
 function cover(p) {
   if (p.video) return `<video src="${esc(p.video)}" ${p.cover ? `poster="${esc(p.cover)}"` : ''} autoplay muted loop playsinline preload="metadata"></video>`;
   if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.name)}" loading="lazy">`;
-  return `<div class="none"><span style="font-size:24px;opacity:.4">◆</span><span>Screens coming soon</span></div>`;
+  return `<div class="none"><span style="font-size:24px;opacity:.4">◆</span><span>${esc(UI.noShots)}</span></div>`;
 }
 
 function card(p) {
@@ -347,8 +394,8 @@ function card(p) {
       <div class="cn"><h3>${esc(p.name)}</h3><small>${esc(p.subtitle)}</small></div>
       <p class="ctag">${esc(p.tagline)}</p>
       ${p.journey ? `<p class="jn">${esc(p.journey)}</p>` : ''}
-      ${p.roleShort ? `<dl class="ri"><dt>My role</dt><dd>${esc(p.roleShort)}</dd>
-        <dt>Impact</dt><dd>${esc(p.impact)}</dd></dl>` : ''}
+      ${p.roleShort ? `<dl class="ri"><dt>${esc(UI.myRole)}</dt><dd>${esc(p.roleShort)}</dd>
+        <dt>${esc(UI.impact)}</dt><dd>${esc(p.impact)}</dd></dl>` : ''}
       <div class="cs">${(p.stack || []).slice(0, 4).map(s => `<span class="t">${esc(s)}</span>`).join('')}</div>
     </div>
   </button>`;
@@ -357,21 +404,21 @@ function card(p) {
 function open_(id) {
   const p = DATA.products.find(x => x.id === id); if (!p) return;
   $('#sheet').innerHTML = `
-    <div class="media"><button class="x" aria-label="Close">×</button>${cover(p)}</div>
+    <div class="media"><button class="x" aria-label="${esc(UI.close)}">×</button>${cover(p)}</div>
     <div class="sbody">
       <h3>${esc(p.name)}</h3>
       <p class="sub">${esc(p.subtitle)} · ${esc(p.status)}</p>
       <p class="tag">${esc(p.tagline)}</p>
-      <section class="blk"><h4>The problem</h4><p>${esc(p.problem)}</p></section>
-      <section class="blk"><h4>What it is</h4><p>${esc(p.what)}</p></section>
-      <section class="blk"><h4>What was hard</h4><p>${esc(p.hard)}</p></section>
-      ${(p.highlights || []).length ? `<section class="blk"><h4>Engineering detail</h4><ul class="hl">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul></section>` : ''}
-      ${p.business ? `<section class="blk"><h4>Business model</h4><p>${esc(p.business)}</p></section>` : ''}
-      ${(p.gallery || []).length > 1 ? `<section class="blk"><h4>Screens</h4><div class="gal">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.name)}" loading="lazy" onclick="window.open('${esc(g)}','_blank')">`).join('')}</div></section>` : ''}
+      <section class="blk"><h4>${esc(UI.problem)}</h4><p>${esc(p.problem)}</p></section>
+      <section class="blk"><h4>${esc(UI.whatItIs)}</h4><p>${esc(p.what)}</p></section>
+      <section class="blk"><h4>${esc(UI.whatWasHard)}</h4><p>${esc(p.hard)}</p></section>
+      ${(p.highlights || []).length ? `<section class="blk"><h4>${esc(UI.engDetail)}</h4><ul class="hl">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul></section>` : ''}
+      ${p.business ? `<section class="blk"><h4>${esc(UI.business)}</h4><p>${esc(p.business)}</p></section>` : ''}
+      ${(p.gallery || []).length > 1 ? `<section class="blk"><h4>${esc(UI.screens)}</h4><div class="gal">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.name)}" loading="lazy" onclick="window.open('${esc(g)}','_blank')">`).join('')}</div></section>` : ''}
       <div class="meta">
-        <div><dt>My role</dt>${esc(p.role)}</div>
-        <div><dt>Stack</dt>${(p.stack || []).join(' · ')}</div>
-        <div><dt>Status</dt>${esc(p.status)}</div>
+        <div><dt>${esc(UI.myRole)}</dt>${esc(p.role)}</div>
+        <div><dt>${esc(UI.stack)}</dt>${(p.stack || []).join(' · ')}</div>
+        <div><dt>${esc(UI.status)}</dt>${esc(p.status)}</div>
       </div>
       <div class="cta">${(p.links || []).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>
     </div>`;
@@ -381,9 +428,21 @@ $('#dlg').addEventListener('click', e => {
   if (e.target.id === 'dlg' || e.target.classList.contains('x')) $('#dlg').close();
 });
 
-fetch('products.json').then(r => r.json()).then(d => {
-  DATA = d;
+function render() {
+  const d = DATA;
   const o = d.owner || {}, ps = d.products || [];
+
+  // 介面字串：凡是 id 以 ui- 開頭的節點，就去 UI 表拿同名的值
+  for (const el of document.querySelectorAll('[id^="ui-"]')) {
+    const v = UI[el.id.slice(3)];
+    if (v === undefined) continue;
+    if (el.id === 'ui-twinSub') el.innerHTML = v;   // 這條含 <b> 標記
+    else el.textContent = v;
+  }
+  $('#twin-q').placeholder = UI.twinPlaceholder || '';
+  $('#twin-q').setAttribute('aria-label', UI.twinAria || '');
+  $('#twin-send').textContent = UI.twinSend || '';
+  $('#twin-foot').textContent = UI.twinFoot || '';
   $('#hl').innerHTML = esc(o.headline).replace('use AI to ship the thing that fixes it', '<em>use AI to ship the thing that fixes it</em>');
   $('#lede').textContent = o.blurb || '';
   $('#why').textContent = o.why || '';
@@ -415,7 +474,7 @@ fetch('products.json').then(r => r.json()).then(d => {
         <h3>${esc(a.title)}</h3>
         <p class="body">${esc(a.body)}</p>
         <p class="ev">${esc(a.evidence)}</p>
-        ${(a.proof || []).length ? `<p class="pf">Seen in ${a.proof.map(id => {
+        ${(a.proof || []).length ? `<p class="pf">${esc(UI.seenIn)}${a.proof.map(id => {
           const t = (DATA.products.find(x => x.id === id) || {}).name || id;
           return `<button class="lnk" data-id="${esc(id)}">${esc(t)}</button>`;
         }).join(', ')}</p>` : ''}
@@ -433,13 +492,13 @@ fetch('products.json').then(r => r.json()).then(d => {
         <div class="cwtop"><span class="cli">${esc(c.client)}</span><span class="st">${esc(c.status)}</span></div>
         <h3>${esc(c.name)} <span>— ${esc(c.subtitle)}</span></h3>
         <p class="tag">${esc(c.tagline)}</p>
-        <div class="blk"><h4>The problem</h4><p>${esc(c.problem)}</p></div>
-        <div class="blk"><h4>What I built</h4><p>${esc(c.what)}</p></div>
-        <div class="blk"><h4>What was hard</h4><p>${esc(c.hard)}</p></div>
-        ${(c.highlights || []).length ? `<details><summary>Engineering detail (${c.highlights.length})</summary>
+        <div class="blk"><h4>${esc(UI.problem)}</h4><p>${esc(c.problem)}</p></div>
+        <div class="blk"><h4>${esc(UI.whatIBuilt)}</h4><p>${esc(c.what)}</p></div>
+        <div class="blk"><h4>${esc(UI.whatWasHard)}</h4><p>${esc(c.hard)}</p></div>
+        ${(c.highlights || []).length ? `<details><summary>${esc(UI.engDetail)} (${c.highlights.length})</summary>
           <ul>${c.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul></details>` : ''}
         ${c.impact ? `<p class="imp">${esc(c.impact)}</p>` : ''}
-        <div class="blk"><h4>My role</h4><p>${esc(c.role)}</p></div>
+        <div class="blk"><h4>${esc(UI.myRole)}</h4><p>${esc(c.role)}</p></div>
         ${(c.stack || []).length ? `<div class="stk">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
       </article>`).join('');
   } else {
@@ -461,9 +520,43 @@ fetch('products.json').then(r => r.json()).then(d => {
   document.querySelectorAll('.lnk').forEach(b =>
     b.addEventListener('click', e => { e.preventDefault(); open_(b.dataset.id); }));
 
-  if (d._verified) $('#ver').textContent =
-    'Every product status on this page was verified against a live endpoint or the App Store API on ' + d._verified.split(' ')[0] + '.';
-}).catch(e => { $('#g-shipped').innerHTML = '<p style="color:var(--ink-3)">Could not load products.json.</p>'; console.error(e); });
+  if (d._verified) $('#ver').textContent = fmt(UI.verified, d._verified.split(' ')[0]);
+
+  // renderChips 住在下面那個 <script>；理論上這裡跑到時它已存在，但別賭解析時序
+  if (typeof renderChips === 'function') renderChips();
+}
+
+/* 語言切換：重抓翻譯檔 → 疊在英文上 → 整頁重繪。
+   對話串刻意不清空——訪客問到一半換語言，不該把已經得到的答案弄不見。 */
+let RAW = null;
+
+async function setLang(lang) {
+  LANG = LANGS[lang] ? lang : 'en';
+  try { localStorage.setItem('portfolio-lang', LANG); } catch {}
+  document.documentElement.lang = HTML_LANG[LANG];
+
+  let t = {};
+  try { t = await fetch(`i18n/${LANG}.json`).then(r => r.ok ? r.json() : {}); }
+  catch (e) { console.error('i18n load failed, falling back to English', e); }
+
+  UI = t._ui || {};
+  DATA = LANG === 'en' ? RAW : merge(RAW, t);
+  render();
+
+  $('#langs').innerHTML = Object.entries(LANGS).map(([k, label]) =>
+    `<button type="button" data-lang="${k}" lang="${HTML_LANG[k]}"
+       aria-current="${k === LANG}">${esc(label)}</button>`).join('');
+  document.querySelectorAll('#langs button').forEach(b =>
+    b.addEventListener('click', () => setLang(b.dataset.lang)));
+}
+
+fetch('products.json').then(r => r.json()).then(async d => {
+  RAW = d;
+  await setLang(pickLang());
+}).catch(e => {
+  $('#g-ai').innerHTML = '<p style="color:var(--ink-3)">Could not load products.json.</p>';
+  console.error(e);
+});
 </script>
 
 <script>
@@ -475,21 +568,18 @@ const TWIN_API = new URLSearchParams(location.search).get('twin') === 'local'
   ? 'http://localhost:3000/api/twin'
   : 'https://www.qqleveragelife.com/api/twin';
 
-const SUGGESTED = [
-  'What have you actually shipped?',
-  'Which technologies do you use?',
-  'What was the hardest engineering problem?',
-  'How do you work with AI agents?',
-];
-
 const thread = $('#thread'), qIn = $('#twin-q'), sendBtn = $('#twin-send');
 const history = [];
 let busy = false;
 
-$('#chips').innerHTML = SUGGESTED.map(q =>
-  `<button class="chip" type="button">${esc(q)}</button>`).join('');
-document.querySelectorAll('#chips .chip').forEach(b =>
-  b.addEventListener('click', () => askTwin(b.textContent)));
+// 建議問題跟著頁面語言換。後端本來就會用訪客的語言回答，所以中文頁問中文、
+// 得到中文答案，不需要為此改任何伺服器端的東西。
+function renderChips() {
+  $('#chips').innerHTML = (UI.suggested || []).map(q =>
+    `<button class="chip" type="button">${esc(q)}</button>`).join('');
+  document.querySelectorAll('#chips .chip').forEach(b =>
+    b.addEventListener('click', () => askTwin(b.textContent)));
+}
 
 function sourceChips(sources) {
   if (!sources || !sources.length) return '';
@@ -503,7 +593,7 @@ function sourceChips(sources) {
       : s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`
       : `<button type="button" disabled>${esc(s.label)}</button>`);
   }
-  return `<div class="src"><span>From</span>${out.join('')}</div>`;
+  return `<div class="src"><span>${esc(UI.twinFrom)}</span>${out.join('')}</div>`;
 }
 
 async function askTwin(question) {
@@ -513,7 +603,7 @@ async function askTwin(question) {
 
   const block = document.createElement('article');
   block.className = 'qa';
-  block.innerHTML = `<p class="q">${esc(question)}</p><p class="a dots">Reading my own portfolio</p>`;
+  block.innerHTML = `<p class="q">${esc(question)}</p><p class="a dots">${esc(UI.twinLoading)}</p>`;
   thread.appendChild(block);
   block.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
@@ -532,7 +622,7 @@ async function askTwin(question) {
     history.push({ q: question, a: d.answer });
   } catch (e) {
     block.querySelector('.a').outerHTML =
-      `<p class="a nodata">Could not reach the twin (${esc(e.message)}). The products below are the same data it reads.</p>`;
+      `<p class="a nodata">${esc(fmt(UI.twinFail, e.message))}</p>`;
   } finally {
     busy = false; sendBtn.disabled = false; qIn.focus();
   }

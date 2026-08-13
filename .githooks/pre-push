@@ -17,6 +17,26 @@ set -euo pipefail
 REPO="$(git rev-parse --show-toplevel)"
 cd "$REPO"
 
+# ── 翻譯健檢：這個**會擋**推送 ──────────────────────────────────────
+# 理由跟 Codex 審查不同。審查是慢的、主觀的，擋了你就會繞過去；翻譯過期是
+# 快的、客觀的，而且後果是**公開頁面上顯示過期的說法**——中日文讀者看到的
+# 是半年前的版本，沒有人會發現。所以這一關值得擋。
+# 漏翻不擋（會自動退回英文，是可接受的降級）；只有「英文改了、翻譯沒跟上」才擋。
+# 修法：更新 i18n/*.json，然後 node scripts/check-i18n.mjs --write-source
+if [ -f scripts/check-i18n.mjs ]; then
+  if ! node scripts/check-i18n.mjs; then
+    if [ "${SKIP_I18N:-0}" = "1" ]; then
+      echo "⏭  翻譯有問題，但 SKIP_I18N=1，放行"
+    else
+      echo ""
+      echo "❌ 翻譯過期或有多餘的鍵，推送中止。"
+      echo "   修好翻譯後跑：node scripts/check-i18n.mjs --write-source"
+      echo "   真的要先推：SKIP_I18N=1 git push"
+      exit 1
+    fi
+  fi
+fi
+
 # 只有這些檔案變動才值得燒一次 API——改 CSS 或修錯字不跑
 WATCH='products\.json|casestudy\.html'
 RANGE="origin/main..HEAD"

@@ -1,0 +1,42 @@
+{
+  "_lang": "en",
+  "_note": "English is canonical. Page content lives in products.json; this file holds only the interface strings, so all three languages have the same shape and check-i18n can spot a missing UI key.",
+  "_ui": {
+    "kicker": "Building AI products",
+    "twinTitle": "Ask my AI twin",
+    "twinSub": "It answers from <b>this page's data only</b> — the same file the page renders from. It cites what it used, and when something isn't in there it says so instead of guessing.",
+    "twinPlaceholder": "What was the hardest part of building these?",
+    "twinAria": "Ask about QQ's work",
+    "twinSend": "Ask",
+    "twinFoot": "Answers are generated, so they can be worded loosely — every claim links back to the card it came from. Numbers are checked against the source data before you see them.",
+    "twinLoading": "Reading my own portfolio",
+    "twinFrom": "From",
+    "twinFail": "Could not reach the twin (%s). The products below are the same data it reads.",
+    "suggested": [
+      "What have you actually shipped?",
+      "Which technologies do you use?",
+      "What was the hardest engineering problem?",
+      "How do you work with AI agents?"
+    ],
+    "shippedTitle": "Pain point → shipped",
+    "shippedSub": "The three with real users behind them",
+    "approachTitle": "How I run AI projects",
+    "approachSub": "Five decisions, and what each one cost or proved",
+    "seenIn": "Seen in ",
+    "myRole": "My role",
+    "impact": "Impact",
+    "problem": "The problem",
+    "whatItIs": "What it is",
+    "whatIBuilt": "What I built",
+    "whatWasHard": "What was hard",
+    "engDetail": "Engineering detail",
+    "business": "Business model",
+    "screens": "Screens",
+    "stack": "Stack",
+    "status": "Status",
+    "close": "Close",
+    "noShots": "Screens coming soon",
+    "loadFail": "Could not load products.json.",
+    "verified": "Every product status on this page was verified against a live endpoint or the App Store API on %s."
+  }
+}
