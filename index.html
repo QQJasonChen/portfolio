@@ -76,6 +76,31 @@
   .pr .note{margin:11px 0 0;padding-left:14px;border-left:2px solid var(--line-2);
     color:var(--ink-3);font-size:14px;line-height:1.6;max-width:68ch}
 
+  /* Client work — 客戶內部系統沒有截圖可放，所以用文字檔案而不是圖卡 */
+  .cw-note{margin:0 0 6px;color:var(--ink-2);font-size:15px;line-height:1.68;max-width:74ch}
+  .cw{padding:30px 0;border-top:1px solid var(--line)}
+  .cwtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 7px}
+  .cw .cli{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .cw .st{font-size:12.5px;font-weight:700;color:var(--accent)}
+  .cw h3{margin:0 0 9px;font-size:clamp(19px,2.6vw,24px);font-weight:800;letter-spacing:-.02em;
+    line-height:1.32;max-width:36ch}
+  .cw h3 span{font-weight:600;color:var(--ink-2)}
+  .cw .tag{margin:0 0 22px;color:var(--ink-2);font-size:15.5px;line-height:1.62;max-width:66ch}
+  .cw .blk{margin:0 0 17px}
+  .cw .blk h4{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3)}
+  .cw .blk p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.68;max-width:72ch}
+  .cw details{margin:6px 0 17px;padding-left:14px;border-left:2px solid var(--line-2)}
+  .cw summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .cw details ul{margin:13px 0 0;padding-left:18px}
+  .cw details li{margin:0 0 11px;color:var(--ink-2);font-size:14.5px;line-height:1.65;max-width:72ch}
+  .cw .imp{margin:0 0 17px;padding:11px 15px;background:var(--accent-bg);
+    border-left:2px solid var(--accent);border-radius:0 4px 4px 0;
+    font-size:14px;color:var(--ink);line-height:1.6}
+  .cw .stk{display:flex;flex-wrap:wrap;gap:7px}
+  .cw .stk span{font-size:11.5px;padding:4px 9px;border:1px solid var(--line-2);
+    border-radius:99px;color:var(--ink-3)}
+
   .mini{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
   .mcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:.18s}
@@ -265,6 +290,12 @@
     <div class="grid" id="g-ai"></div>
   </section>
 
+  <section class="band" id="cwsec" style="padding-top:0">
+    <div class="sh"><h2 id="cw-k"></h2></div>
+    <p class="cw-note" id="cw-n"></p>
+    <div id="cwlist"></div>
+  </section>
+
   <section class="band" style="padding-top:0">
     <div class="sh"><h2 id="al-k"></h2><p id="al-n"></p></div>
     <div class="mini" id="also"></div>
@@ -392,6 +423,28 @@ fetch('products.json').then(r => r.json()).then(d => {
     </article>`).join('');
 
   $('#g-ai').innerHTML = ps.map(card).join('');
+
+  // Client work：頁上唯一「別人擁有問題」的一區，所以刻意跟自有產品分開渲染
+  const cw = d.clientwork;
+  if (cw && (cw.items || []).length) {
+    $('#cw-k').textContent = cw.kicker;
+    $('#cw-n').textContent = cw.note;
+    $('#cwlist').innerHTML = cw.items.map(c => `<article class="cw">
+        <div class="cwtop"><span class="cli">${esc(c.client)}</span><span class="st">${esc(c.status)}</span></div>
+        <h3>${esc(c.name)} <span>— ${esc(c.subtitle)}</span></h3>
+        <p class="tag">${esc(c.tagline)}</p>
+        <div class="blk"><h4>The problem</h4><p>${esc(c.problem)}</p></div>
+        <div class="blk"><h4>What I built</h4><p>${esc(c.what)}</p></div>
+        <div class="blk"><h4>What was hard</h4><p>${esc(c.hard)}</p></div>
+        ${(c.highlights || []).length ? `<details><summary>Engineering detail (${c.highlights.length})</summary>
+          <ul>${c.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul></details>` : ''}
+        ${c.impact ? `<p class="imp">${esc(c.impact)}</p>` : ''}
+        <div class="blk"><h4>My role</h4><p>${esc(c.role)}</p></div>
+        ${(c.stack || []).length ? `<div class="stk">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
+      </article>`).join('');
+  } else {
+    $('#cwsec').style.display = 'none';
+  }
 
   const al = d.also;
   if (al) {

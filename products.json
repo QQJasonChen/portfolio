@@ -11,10 +11,22 @@
   },
   "_stats_note": "These four were hard-coded in index.html. Moved here so the page and the AI twin can never disagree.",
   "stats": [
-    { "value": "8", "label": "products shipped solo" },
-    { "value": "3", "label": "through App Store review" },
-    { "value": "9,858", "label": "visitors on the exam platform this year" },
-    { "value": "2.7", "label": "pages per visit — they work, not bounce" }
+    {
+      "value": "8",
+      "label": "products shipped solo"
+    },
+    {
+      "value": "3",
+      "label": "through App Store review"
+    },
+    {
+      "value": "9,858",
+      "label": "visitors on the exam platform this year"
+    },
+    {
+      "value": "2.7",
+      "label": "pages per visit — they work, not bounce"
+    }
   ],
   "products": [
     {
@@ -164,6 +176,66 @@
       "roleShort": "Product · content strategy · iOS · App Store submission"
     }
   ],
+  "clientwork": {
+    "kicker": "Client work",
+    "note": "Everything above is mine — my idea, my roadmap, my users. These two are not. Someone else owned the problem, the process already existed, and a team who does not write code had to still be using it after I left. Clients are anonymised and their internal methodology is described but never reproduced.",
+    "items": [
+      {
+        "id": "courseline",
+        "name": "Course production platform",
+        "client": "A Taiwanese online-course company",
+        "subtitle": "A role-scoped workspace with an AI generation pipeline inside it",
+        "status": "In use · 5 courses shipped through it · 10 planners",
+        "tagline": "Not a faster way to generate course material — a way for a team of ten to trust material they did not write themselves.",
+        "role": "Solo — discovery, process mapping, system and permission design, agent orchestration, Notion integration, handover",
+        "problem": "Turning a recorded instructor session into something sellable means producing about ten separate artefacts: who the course is for, the thesis, the outline, the description page, per-lecture scripts, a sales talk, a trailer script, a storyboard, a sales page and social cards. The company's course planners produced them by hand, one at a time, and a first pass took roughly three full days. The deeper problem was not speed: the method lived in senior people's heads, so quality depended on which planner picked the course up, and there was no point in the process where someone was formally accountable for whether a draft was good enough to ship.",
+        "what": "A workspace in the company's own Notion with three role-scoped views onto the same system — an owner dashboard with portfolio-wide progress and a review queue, a project-manager dashboard scoped to the projects that manager owns, and an instructor dashboard that shows an instructor only their own courses. Behind it sit seven databases arranged in three layers: intake, generation, and review. The generation layer is a ten-stage pipeline of twelve specialised AI agents that a planner triggers from inside Notion; each stage produces one artefact, stops, shows it, and waits for a human yes before the next stage runs. Approved artefacts land in the databases the rest of the team already works from, and every round of feedback is written to a review database rather than lost in a chat thread.",
+        "hard": "Two things, neither of them prompting. First, the integration: Notion's September 2025 API revision split database IDs from data source IDs, and the two are not interchangeable — some endpoints take one, some the other, and passing the wrong one fails in a way that looks like a permissions error. Twelve agents write to Notion, so rather than twelve copies of the IDs drifting apart there is one file holding every database with both IDs, which endpoint takes which, and the date each was last checked against a live call. Second, the permission model: an instructor must be able to generate and revise their own course without seeing anyone else's, while the owner needs everything — and getting that wrong in a shared workspace is not a bug you can quietly patch after people have already seen each other's drafts.",
+        "highlights": [
+          "Three full days of manual drafting down to roughly two hours for a first draft. Five courses have gone through it and a team of ten course planners uses it — the second number is the one that matters, because a tool one person likes is a demo and a tool ten people keep opening is a process.",
+          "Review is a database, not a comment thread. Every round of feedback on every artefact is a row, which means the owner has a queue instead of an inbox and you can actually ask which stage keeps needing rework. Most AI content tooling generates and stops; the client's problem started after generation.",
+          "Three roles, one system. The owner sees the whole portfolio, a project manager sees the projects they own, an instructor sees only their own course. The same databases underneath, scoped by role — so nobody maintains a second copy of anything in order to keep it private.",
+          "It deliberately will not run end to end. Ten unattended stages produce a finished sales page built on a misread of the transcript at stage one, and nobody catches it until the end. Every stage stops for a human, and the pipeline records where it got to so a planner can walk away mid-course and resume the next morning.",
+          "The client's own course-design framework drives it, not a generic prompt — including the distinction between three structurally different course shapes, each of which needs a different outline. Encoding someone else's method faithfully is most of the work; the model is the easy part.",
+          "The per-stage quality checks are still mostly human judgement. Only the final stage has criteria a machine can genuinely check — card count, exact pixel dimensions, assets inlined. The other nine ask the model to confirm its own output is good, which is not a check. That is the next thing I would fix."
+        ],
+        "stack": [
+          "Claude Skills + MCP",
+          "Agent orchestration",
+          "Notion API",
+          "Role-based access design",
+          "Whisper"
+        ],
+        "impact": "3 days → ~2 hours per first draft · 5 courses · 10 planners still using it · review loop built in"
+      },
+      {
+        "id": "contentops",
+        "name": "Learner platform for a paid course",
+        "client": "An independent course instructor teaching writing-to-income",
+        "subtitle": "The system students build, and the pipeline that grades it",
+        "status": "Delivered · course of roughly 500 students · two tiers",
+        "tagline": "Students do not finish a course with a system. They finish with notes. This was an attempt to change what they walk away holding.",
+        "role": "Solo — discovery, data modelling, learner-facing system design, assignment and grading pipeline, documentation, handover",
+        "problem": "The instructor teaches people to earn money from writing, to a course of roughly five hundred students. Two problems sat on top of each other. Students finished the lessons with notes and no way to run what they had learned: performance lived in platform screenshots and memory, so what to write next was decided on feel. And the instructor had no way to see student work at any scale — assignments arrived as scattered messages, feedback was written from scratch each time without the student's context in front of him, and there was no record of who had submitted what.",
+        "what": "Two halves that only work together. The student half is a content operations system in two tiers — a single-platform version for people just starting, a multi-platform version for people already publishing everywhere — built on one post database surfaced through five views: a publishing calendar, a draft status board, a performance table, a gallery, and a views-over-time chart. Engagement is computed rather than eyeballed, using a weighted rate that scores a share differently from a like. The instructor half is the assignment pipeline: a form students fill in feeds a submission database with a four-state grading workflow and a four-level rubric, so the instructor works a queue instead of an inbox — and each student's platform, business model, edge and actual question sit in the same row as their submission when he writes the reply.",
+        "hard": "Shipping to hundreds of people you will never speak to. Anything handed to a cohort that size has to survive being misused: no formula that breaks when someone deletes a column, no relation that needs explaining before it makes sense. That is why there are two fixed tiers rather than one configurable system — a beginner's first hour should not be spent turning features off. The other decision was what not to build: the obvious design is one database per platform and another per report, and it dies the first week someone updates one copy and forgets the other. Everything renders from a single post table and the five views are filters over the same rows, so there is no second copy to fall out of date.",
+        "highlights": [
+          "Shipped as part of a paid course of roughly five hundred students — a self-serve system with a written walkthrough, not a service I ran for them. What I can claim is delivery at that scale; what students did with it afterwards is not something I measured, and I am not going to present it as if it were.",
+          "The assignment is to build your own instance, and what students submit is a link to the database they built. The deliverable is the working system rather than an answer about it — which also means the instructor's feedback lands on something real instead of on a description.",
+          "Grading is a queue, not an inbox. Four submission states, a four-level rubric, and a feedback field, with each student's own context — platform, business model, claimed edge, the question they actually asked — in the same row. Personalised feedback at cohort scale is a data-layout problem before it is a time problem.",
+          "One source of truth, five views. Every view is a filter over the same rows, which removes the failure that kills most hand-built tracking systems inside a month: a second copy nobody updates.",
+          "A weighted engagement rate rather than a raw total, so a post that got shared is not scored the same as a post that got liked, and reach is captured alongside the follower count at the time of publishing — a number that means nothing without the size of the audience it went out to."
+        ],
+        "stack": [
+          "Notion (forms, relations, formulas)",
+          "Relational data modelling",
+          "Workflow design",
+          "Written documentation"
+        ],
+        "impact": "Delivered to a course of ~500 students · two tiers · grading queue with per-student context"
+      }
+    ]
+  },
   "approach": [
     {
       "n": "01",
