@@ -3,6 +3,7 @@
   "_note": "English is canonical. Page content lives in products.json; this file holds only the interface strings, so all three languages have the same shape and check-i18n can spot a missing UI key.",
   "_ui": {
     "kicker": "Building AI products",
+    "headlineEm": "use AI to ship the thing that fixes it",
     "twinTitle": "Ask my AI twin",
     "twinSub": "It answers from <b>this page's data only</b> — the same file the page renders from. It cites what it used, and when something isn't in there it says so instead of guessing.",
     "twinPlaceholder": "What was the hardest part of building these?",

@@ -38,6 +38,11 @@
   html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.8;letter-spacing:.01em}
   html[lang="zh-Hant"] p,html[lang="ja"] p,
   html[lang="zh-Hant"] li,html[lang="ja"] li{line-height:1.85}
+  /* 大字標題若照預設「哪裡都能斷」，日文會把「もの」拆成兩行。auto-phrase 讓
+     瀏覽器按文節斷行；不支援的瀏覽器會忽略它，退回目前的行為，不會更糟。 */
+  html[lang="zh-Hant"] h1,html[lang="ja"] h1,
+  html[lang="zh-Hant"] .cw h3,html[lang="ja"] .cw h3,
+  html[lang="zh-Hant"] .pr h3,html[lang="ja"] .pr h3{word-break:auto-phrase}
 
   .langs{display:flex;justify-content:flex-end;gap:3px;padding:14px 0 0}
   .langs button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;
@@ -443,7 +448,12 @@ function render() {
   $('#twin-q').setAttribute('aria-label', UI.twinAria || '');
   $('#twin-send').textContent = UI.twinSend || '';
   $('#twin-foot').textContent = UI.twinFoot || '';
-  $('#hl').innerHTML = esc(o.headline).replace('use AI to ship the thing that fixes it', '<em>use AI to ship the thing that fixes it</em>');
+  // 標題裡那段橘色強調：每種語言的斷點不同，所以由該語言自己指定要強調哪一段
+  // （放在 _ui 而不是內容裡，products.json 才不會混進排版標記、twin 語料也乾淨）
+  const em = UI.headlineEm;
+  $('#hl').innerHTML = em && String(o.headline || '').includes(em)
+    ? esc(o.headline).replace(esc(em), `<em>${esc(em)}</em>`)
+    : esc(o.headline);
   $('#lede').textContent = o.blurb || '';
   $('#why').textContent = o.why || '';
   $('#gh').href = o.github || '#';
