@@ -23,7 +23,7 @@
     cam?.select(id);$$('[data-place]').forEach(x=>{if(x.dataset.place===id)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')});persist();if(focus)focusAt(el.querySelector('h3'))}
   function film(){const T=t(),d=s().creator;return '<section id="studio" class="broadcast"><a class="frameArt" href="'+esc(d.href)+'" aria-label="'+esc(d.cta||T.splay)+'"><div class="cameraFrame"><img class="studioPortrait" src="editions/qq-studio.jpg" loading="lazy" alt="QQ"><div class="filmSlate"><span>QQ LIFE</span><strong>Notion AI</strong><span class="playGlyph" aria-hidden="true">▶</span></div></div></a><div><p class="ey">'+T.studio+'</p><h2>'+esc(d.heading)+'</h2><p>'+esc(d.body)+'</p><p class="fact">'+esc(d.proof)+'</p><div class="actions">'+link(d.href,d.cta||T.splay,'primary')+link(d.channel,T.channel)+'</div></div></section>'}
   function build(){
-    const T=t(),D=s(),held=document.activeElement?.dataset?.lang;cam?.destroy();cam=null;if(typeof shut==='function')shut();locs={};
+    const T=t(),D=s(),held=document.activeElement?.dataset?.lang,retained=cam&&$('#ocean');if(typeof shut==='function')shut();
     document.documentElement.lang={en:'en',zh:'zh-Hant',ja:'ja'}[lang];document.title=(creator?T.chero:T.hero).join(lang==='en'?' ':'')+' | Qing-Qi Chen';
     $('#skip').textContent=T.skip;
     const scan={en:{career:'ASML: Imaging design (2021) · Project integration (2023) · Also leading warped-wafer handling (June 2026)',cta:'Go straight to the assistant demo',notice:'Fictional notes only. The real pilot was tried by 2–3 colleagues; no time saving was measured.'},zh:{career:'ASML：2021 成像設計 · 2023 專案整合 · 2026/06 起兼任翹曲晶圓搬運專案負責人',cta:'直接看助手怎麼交接',notice:'示範全部使用虛構筆記。實際試用為兩三位同事；未量測節省時間。'},ja:{career:'ASML：2021年 結像設計 · 2023年 プロジェクト統合 · 2026年6月から反りウエハ搬送のリードを兼務',cta:'引き継ぎデモをすぐ見る',notice:'画面のメモはすべて架空です。実際に試用を始めた同僚は2〜3人で、時間短縮は測定していません。'}}[lang];
@@ -44,7 +44,8 @@
     $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;build();persist();$('[data-lang="'+lang+'"]').focus({preventScroll:true})});
     $('#treeToggle').onclick=()=>{tree=true;mode()};$('#mapToggle').onclick=()=>{tree=false;mode()};
     $$('[data-place]').forEach(b=>b.onclick=()=>place(b.dataset.place));
-    try{cam=window.IslandScene.mount({canvas:$('#ocean'),onSelect:id=>{if(id==='broadcast'&&creator){const h=$('#studio h2');h.tabIndex=-1;focusAt(h)}else if(ids.includes(id))place(id)},onFrame:pins})}catch{}
+    if(retained){$('#ocean').replaceWith(retained);pins(locs);}
+    else try{cam=window.IslandScene.mount({canvas:$('#ocean'),onSelect:id=>{if(id==='broadcast'&&creator){const h=$('#studio h2');h.tabIndex=-1;focusAt(h)}else if(ids.includes(id))place(id)},onFrame:pins})}catch{}
     if(!cam)tree=true;mode();$$('[data-camera]').forEach(b=>b.onclick=()=>{[()=>cam?.rotate(-Math.PI/7),()=>cam?.rotate(Math.PI/7),()=>cam?.reset(),()=>cam?.zoom(1.18),()=>cam?.zoom(1/1.18)][+b.dataset.camera]()});
     $('.headline .chips').insertAdjacentHTML('beforebegin','<p class="career-scan">'+esc(scan.career)+'</p>');
     $('.headline .actions a[href="#assistant"]').textContent=scan.cta;
