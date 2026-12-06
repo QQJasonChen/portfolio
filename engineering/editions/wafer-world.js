@@ -64,25 +64,10 @@
   // Pin ends at the chamfer above the real selectable sculpture.
   anchors.fab=W(.08,R+.12,.025);
 
-  // Two copper rails and tiny contacts etched into the main elevated bridge decks.
-  // Follow the existing rail top precisely: the original bridge crosses uneven slopes.
-  function trace(a,b,c){
-    const dx=b[0]-a[0],dz=b[1]-a[1],sq=dx*dx+dz*dz;
-    const found=original.faces.filter(f=>!f.id&&f.c==='#b79c72'&&f.v.length===4).filter(f=>{
-      const m=lt(f.v[0],f.v[1],.5),t=((m[0]-a[0])*dx+(m[2]-a[1])*dz)/sq;
-      return t>-.005&&t<1.005&&Math.abs((m[0]-a[0])*dz-(m[2]-a[1])*dx)/Math.sqrt(sq)<.32;
-    });
-    for(const f of found){
-      const A=plus(f.v[3],[0,.016,0]),B=plus(f.v[2],[0,.016,0]);
-      pipe(A,B,.024,c,undefined,5);const middle=lt(A,B,.5);
-      pipe(plus(middle,[0,-.013,0]),plus(middle,[0,.019,0]),.054,'#ffe2a3',undefined,7);
-    }
-  }
-  trace([-3.51,-1.7],[-3.13,-3.35],'#68bbc0');trace([1.43,-3.04],[3.55,-1.50],'#68bbc0');
-  trace([-5.80,-.25],[-5.22,1.65],'#b79762');trace([-1.91,2.87],[-.61,4.23],'#b79762');
+  // The warm copper walk is part of the continuous terrain, not a second bridge layer.
   if(creator){
     // A small public-broadcast platform on the lighthouse grounds, rather than a seventh unrelated island.
-    const x=6.98,z=3.35,y=1.0,id='broadcast';
+    const x=6.98,z=3.35,y=original.terrain.heightAt(x,z)+.015,id='broadcast';
     anchors[id]=[x,y+1.35,z];
     box(x,y,z,.77,.09,.58,'#b19268',id);
     for(const [a,b] of [[-.31,.19],[.32,.19],[.02,-.24]])pipe([x+a,y+.1,z+b],[x,y+.91,z],.043,'#3b5055',id,6);

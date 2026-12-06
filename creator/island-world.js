@@ -1,4 +1,4 @@
-/* A hand-modelled little work archipelago. World coordinates: x east, y up, z south. */
+/* A single coastal work campus. World coordinates: x east, y up, z south. */
 (() => {
   'use strict';
   const faces = [], anchors = {}, TAU = Math.PI * 2;
@@ -72,7 +72,7 @@
     lf([[x,y+.64,z],[x+.48*dir,y+.51,z+.05],[x,y+.39,z]],hue.coral);
   }
 
-  // Asymmetric plateaux. Narrow, sloped tide lines trace the shore instead of disks under the island.
+  // The six buildings keep their original foundations; between them is one rolling site.
   const districts = {
     fab:   {x:-5.85,z:-1.70,y:1.28,rx:3.47,rz:2.67,t:.16,grass:'#9abd86'},
     memory:{x:-.90,z:-4.00,y:2.02,rx:3.78,rz:2.60,t:.47,grass:'#9fbd88'},
@@ -81,49 +81,57 @@
     apps:  {x:1.25,z:4.62,y:.63,rx:3.02,rz:2.10,t:.39,grass:'#b0c88c'},
     audio: {x:6.15,z:2.65,y:.95,rx:2.35,rz:2.03,t:.27,grass:'#9fc38c'}
   };
-  function island(d,n=18) {
-    const profile=Array.from({length:n},(_,i)=>{
-      const a=i*TAU/n+d.t, r=.89+.09*Math.sin(3*a+.3)+.052*Math.cos(5*a+d.t)+.06*random();
-      return [Math.cos(a)*d.rx*r,Math.sin(a)*d.rz*r, random()-.5];
-    });
-    const rr=(k,h,jit=0)=>profile.map(([x,z,r])=>[d.x+x*k,h+r*jit,d.z+z*k]);
-    const rings=[rr(1.15,.016),rr(1.12,.10,.045),rr(1.035,.16,.12),rr(.995,d.y*.52,.14),rr(1.00,d.y*.77,.06),rr(.96,d.y-.045,.04),rr(.91,d.y),rr(.40,d.y+.002)];
-    for(let i=0;i<n;i++){
-      const k=(i+1)%n, a=i*TAU/n+d.t, light=.90+.12*Math.cos(a-2.65)+random()*.05;
-      const cols=['#e3cf9d',hue.sand,hue.shale,hue.rock,'#a6ab8e',d.grass,d.grass];
-      for(let j=0;j<rings.length-1;j++){
-        const q=rings[j],r=rings[j+1],color=cols[j];
-        const tone=j<5?light:.987+.025*random();
-        if(j>=4 || j<2) face([q[i],q[k],r[k],r[i]],mod(color,tone));
-        else {
-          face([q[i],q[k],r[k]],mod(color,tone));
-          face([q[i],r[k],r[i]],mod(color,tone*.98));
-        }
-      }
-      face([rings[7][i],rings[7][k],p(d.x,d.y+.002,d.z)],mod(d.grass,.993+random()*.015));
-      if(i%4!==1){
-        const a0=rings[0][i],b0=rings[0][k];
-        const outside=q=>[d.x+(q[0]-d.x)*1.045,.014,d.z+(q[2]-d.z)*1.045];
-        const m=mix(a0,b0,.2), e=mix(a0,b0,.81);
-        face([m,e,outside(e),outside(m)],'#d2ece0');
-      }
+  // One perimeter, drawn clockwise from the headland. Between the coves every
+  // radial section shares vertices all the way to the commons: no nested island shells.
+  const coastline=[[9.00,-.35],[8.46,1.10],[8.71,2.52],[8.14,3.98],[6.62,4.69],
+    [5.06,4.44],[3.72,5.25],[2.99,6.12],[1.33,6.50],[-.47,6.32],[-1.88,5.45],
+    [-3.34,5.11],[-4.73,5.24],[-6.06,4.45],[-6.89,3.32],[-7.04,1.83],
+    [-8.31,1.00],[-9.12,-.14],[-9.31,-1.69],[-8.75,-3.04],[-7.44,-3.76],
+    [-5.64,-4.14],[-4.20,-4.71],[-2.81,-6.12],[-.96,-6.56],[.74,-6.24],
+    [2.28,-5.30],[3.86,-4.74],[5.41,-5.02],[6.98,-4.61],[8.27,-3.59],[8.65,-2.14]];
+  const perimeter=coastline.flatMap(([x,z],i)=>{
+    const b=coastline[(i+1)%coastline.length],m=.5+.09*Math.sin(i*1.77),push=.014*Math.cos(i*1.63);
+    return [[x,z],[(x+(b[0]-x)*m)*(1+push),(z+(b[1]-z)*m)*(1+push)]];
+  });
+  const shelves=Object.values(districts), limit01=t=>Math.max(0,Math.min(1,t));
+  function relief(x,z){
+    let h=0,total=0;
+    for(const d of shelves){
+      const dx=(x-d.x)/(d.rx*.58),dz=(z-d.z)/(d.rz*.66),q=Math.hypot(dx,dz);
+      if(q<=.93)return d.y;
+      const weight=1/((q-.92)**2+.002); h+=d.y*weight;total+=weight;
     }
-    // Two ribbons of meltwater emerge from the overlook; they cling to the cliff ledges.
-    if(d===districts.memory){
-      let n0=0;
-      for(let i=1;i<n;i++) if(rings[0][i][2]>rings[0][n0][2])n0=i;
-      const v0=rings[7][n0], qs=[mix(v0,rings[6][n0],.57),...rings.slice(0,7).reverse().map(q=>q[n0])];
-      for(let j=1;j<qs.length;j++){
-        const [a,b]=[qs[j-1],qs[j]].map(q=>[q[0],q[1]+.021,q[2]+.025]);
-        const w=.14+(j/qs.length)*.075;
-        const side=(q,off)=>[q[0]+off,q[1],q[2]];
-        face([side(a,-w),side(a,w),side(b,w),side(b,-w)],j<3?'#8ebfab':'#a2d9d3');
-        face([side(a,w*.2),side(a,w*.53),side(b,w*.49),side(b,w*.18)],'#d6eee0');
+    return h/total;
+  }
+  const rings=[0,.10,.20,.30,.40,.50,.60,.69,.77,.84,.89,.93,.966,.985,1.0,1.022];
+  const sweep=rings.map((r,j)=>perimeter.map(([a,b])=>{
+    const x=a*r,z=b*r,y=relief(x,z),k=j>=10?[.99,.91,.64,.27,.11,.015][j-10]:1;
+    return [x,y*k,z];
+  }));
+  function tone(a,b,c,base,noise) {
+    const ux=b[0]-a[0],uz=b[2]-a[2],uy=b[1]-a[1],vx=c[0]-a[0],vz=c[2]-a[2],vy=c[1]-a[1];
+    const det=ux*vz-uz*vx;
+    const dx=Math.abs(det)>.0001?(uy*vz-vy*uz)/det:0,dz=Math.abs(det)>.0001?(ux*vy-vx*uy)/det:0;
+    return mod(base,.996+Math.max(-.105,Math.min(.075,dx*.14+dz*.11))+noise);
+  }
+  for(let j=0;j<sweep.length-1;j++){
+    const a=sweep[j],b=sweep[j+1];
+    for(let i=0;i<perimeter.length;i++){
+      const n=(i+1)%perimeter.length, top=j<11;
+      const meadow=(a[i][1]+b[n][1])*.5;
+      const greens=meadow>1.65?'#9eb884':meadow>1.23?'#a4bf89':meadow>.95?'#abc58b':'#b1c88d';
+      const clr=top?greens:['#97ab81','#869888','#c0b49a','#e3cda4'][j-11];
+      const paint=(v)=>face(v,tone(...v,clr,.009*Math.sin(i*19+j*7.4)));
+      paint([a[i],b[i],b[n]]);
+      if(j)paint([a[i],b[n],a[n]]);
+      if(j===sweep.length-2&&i%5<3){
+        const m=mix(b[i],b[n],.09),v=mix(b[i],b[n],.91);
+        const outer=q=>[q[0]*1.009,.013,q[2]*1.011];
+        face([m,v,outer(v),outer(m)],'#dce8ce');
       }
     }
   }
-  Object.values(districts).forEach(d=>island(d));
-  // Keep the sloping footbridges above each uneven bank, including when a bridge changes islands.
+  // Sample the emitted mesh, not an approximation; roads can then hug either slope.
   const groundCells=new Map(),cell=(x,z)=>Math.floor(x)*64+Math.floor(z);
   for(const f of faces)for(let j=1;j<f.v.length-1;j++){
     const tri=[f.v[0],f.v[j],f.v[j+1]],xs=tri.map(p=>p[0]),zs=tri.map(p=>p[2]);
@@ -250,17 +258,58 @@
     anchor('audio',.03,3.10,.02);
   });
 
-  // Terrain ribbons: segments short enough to follow the plateau and sort behind a building.
-  function path(points,w=.33,c=hue.trail){
-    for(let i=1;i<points.length;i++){
-      const a=points[i-1],b=points[i],len=Math.hypot(b[0]-a[0],b[2]-a[2]);if(!len)continue;
-      const nx=(b[2]-a[2])/len*w/2,nz=(a[0]-b[0])/len*w/2,pieces=Math.ceil(len/.44);
-      for(let j=0;j<pieces;j++){
-        const q=mix(a,b,j/pieces),r=mix(a,b,(j+1)/pieces);
-        face([[q[0]+nx,q[1],q[2]+nz],[q[0]-nx,q[1],q[2]-nz],[r[0]-nx,r[1],r[2]-nz],[r[0]+nx,r[1],r[2]+nz]],c);
+  // A walkable circuit instead of flying bridges. All lanes share the plaza;
+  // the primary copper line joins discovery at the fab with memory and rollout.
+  let walks=[];
+  function lane(points,width,colors=[['#b59a6c',1],['#e1c79a',.84]]){
+    let pts=points;
+    for(let pass=0;pass<2;pass++){
+      const s=[pts[0]];
+      for(let i=1;i<pts.length;i++){
+        const a=pts[i-1],b=pts[i];s.push(mix(a,b,.25),mix(a,b,.75));
       }
+      s.push(pts[pts.length-1]);pts=s;
+    }
+    const route=[pts[0]];
+    for(let i=1;i<pts.length;i++){
+      const a=pts[i-1],b=pts[i],steps=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.27));
+      for(let k=1;k<=steps;k++)route.push(mix(a,b,k/steps));
+    }
+    walks.push(route);
+    const normals=route.map((p,i)=>{
+      const a=route[Math.max(i-1,0)],b=route[Math.min(i+1,route.length-1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+      return [(a[1]-b[1])/d,(b[0]-a[0])/d];
+    });
+    colors.forEach(([clr,scale],layer)=>{
+      const edge=(i,sgn)=>{
+        const x=route[i][0]+sgn*normals[i][0]*width*.5*scale,z=route[i][1]+sgn*normals[i][1]*width*.5*scale;
+        return [x,groundAt(x,z)+.020+layer*.010,z];
+      };
+      for(let i=1;i<route.length;i++)face([edge(i-1,-1),edge(i-1,1),edge(i,1),edge(i,-1)],clr);
+    });
+  }
+  // Plated copper traces from the fab gate share the same junction as the
+  // learning lane and harbour promenade. The warm inlay remains visible in 3D.
+  const hub=[.12,.47],trunk=[['#94734e',1],['#e7c89a',.85],['#b77850',.15]];
+  lane([[-6.66,-.48],[-5.74,-.11],[-4.12,-.56],[-2.90,-.49],[-1.57,.14],hub],.55,trunk);
+  lane([hub,[-.17,-.55],[-.87,-1.17],[-1.10,-2.05],[-.82,-2.72]],.51,trunk);
+  lane([hub,[1.52,.40],[2.94,-.39],[4.32,-1.09],[5.22,-.96]],.53,trunk);
+  lane([hub,[-.81,1.31],[-1.73,2.67],[-2.44,3.24],[-3.72,3.72]],.45);
+  lane([hub,[.89,1.36],[1.38,2.23],[2.58,2.86],[3.04,3.41],[2.92,4.82],[2.12,5.47],[1.16,5.49]],.47);
+  lane([[3.04,3.41],[4.09,3.73],[4.87,3.65],[5.61,3.40],[6.32,3.39]],.45);
+  function plaza(x,z,r){
+    const layers=[[r,'#967956'],[r*.89,'#e0c190'],[r*.61,'#b07b56'],[r*.46,'#638983']];
+    for(let i=0;i<layers.length;i++){
+      const [radius,color]=layers[i],h=.055+i*.009,n=12,mid=[x,groundAt(x,z)+h,z];
+      const v=Array.from({length:n},(_,k)=>{
+        const a=k*TAU/n,xx=x+radius*Math.cos(a),zz=z+radius*Math.sin(a);
+        return [xx,groundAt(xx,zz)+h,zz];
+      });
+      for(let k=0;k<n;k++)face([mid,v[k],v[(k+1)%n]],color);
     }
   }
+  plaza(...hub,.64);plaza(3.04,3.41,.33);
+  // Only the waterfront has a timber pier.
   function pier(a,b,width=.57,rail=true) {
     const dx=b[0]-a[0],dz=b[2]-a[2],len=Math.hypot(dx,dz),ang=-Math.atan2(dz,dx),steps=Math.ceil(len/.20);
     const height=t=>{
@@ -283,19 +332,7 @@
       }
     });
   }
-  const pt=(id,x,z)=>[x,districts[id].y+.031,z];
-  path([pt('fab',-6.7,-.47),pt('fab',-5.8,-.25),pt('fab',-4.1,-.60),pt('fab',-3.51,-1.7)]);
-  path([pt('memory',-.93,-2.62),pt('memory',.14,-2.68),pt('memory',1.43,-3.04)]);
-  path([pt('studio',5.57,-1.05),pt('studio',4.90,-.85),pt('studio',3.55,-1.50)]);
-  path([pt('school',-3.84,3.71),pt('school',-2.83,3.49),pt('school',-1.91,2.87)]);
-  path([pt('apps',1.14,5.50),pt('apps',.16,5.38),pt('apps',-.61,4.23)]);
-  path([pt('audio',6.25,3.40),pt('audio',5.33,3.22),pt('audio',4.80,2.96)],.26);
-  pier(pt('fab',-3.51,-1.7),pt('memory',-3.13,-3.35),.47);
-  pier(pt('memory',1.43,-3.04),pt('studio',3.55,-1.50),.50);
-  pier(pt('fab',-5.80,-.25),pt('school',-5.22,1.65),.51);
-  pier(pt('school',-1.91,2.87),pt('apps',-.61,4.23),.50);
-  pier(pt('apps',3.20,4.38),pt('audio',4.80,2.96),.54);
-  pier(pt('apps',1.14,5.50),[1.16,.45,7.36],.66,false);
+  pier([1.16,groundAt(1.16,5.49)+.03,5.49],[1.16,.45,7.36],.66,false);
   pier([.15,.45,7.32],[2.20,.45,7.32],.40,false);
 
   // Small groves and garden accents occupy the overlooks, never the building footprints.
@@ -318,7 +355,7 @@
     ['studio',4.07,-3.42,1.10],['studio',4.46,-3.78,.76],['studio',6.97,-3.31,1.24,1],
     ['school',-5.63,2.17,.98,1],['school',-5.52,3.08,.76,1],['school',-2.21,2.03,.74],
     ['apps',-.04,3.86,.70,1],['apps',2.93,4.12,.66,1],['audio',6.96,1.82,.73],['audio',7.23,2.35,.58]
-  ]) tree(x,districts[id].y+.006,z,s,kind);
+  ]) tree(x,groundAt(x,z)+.006,z,s,kind);
   function boulder(x,y,z,s,col){
     at(x,y,z,random(),()=>localBands(0,0,[[0,s*.60,s*.46],[s*.27,s*.55,s*.39],[s*.42,s*.26,s*.21]],5,[col,mod(col,1.05)],.1));
   }
@@ -335,7 +372,7 @@
       lf([[0,1.14*s,0],[.035*s,1.06*s,.22*s],[0,.99*s,0]],hue.coral);
     });
   }
-  sail(2.81,6.91,.85,-.83,'#fcf1d0'); sail(-7.12,2.01,.60,.86,'#da9674');
+  sail(2.81,6.91,.85,-.83,'#fcf1d0'); sail(-8.04,2.62,.60,.86,'#da9674');
 
-  window.IslandWorld = {faces, anchors, waterY:0};
+  window.IslandWorld = {faces, anchors, waterY:0, terrain:{coastline, walks, heightAt:groundAt}};
 })();
