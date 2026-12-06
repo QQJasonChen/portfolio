@@ -24,7 +24,7 @@
      t('Worked with an independent instructor to build a Notion submission form and review queue, connect learner context to feedback, and hand over operating instructions.','與獨立講師一起建置 Notion 繳交表單和待審清單，把學員脈絡與回饋放回同一筆紀錄，並交付操作說明。','独立講師とNotionの提出フォームとレビュー待ち一覧を作り、学習者の背景と講評を同じレコードにまとめ、運用手順を引き渡しました。')],
     [t('What should the next product inherit?','下一個產品該繼承什麼經驗？','次の製品に何を引き継ぐか'),
      t('Teams keep notes in different formats. Read the notes, assemble a handover, then compare products for a lesson worth reviewing.','團隊記筆記的習慣不同。先看紀錄、整理交接，再跨產品找出值得討論的一條經驗。','チームごとにメモの形式は異なります。記録から引き継ぎをまとめ、製品を横断して次に生かせそうな教訓を抽出します。'),
-     t('Designed a Microsoft Teams pilot using channel planning and scheduled prompts. Led knowledge-transfer sessions; two to three colleagues began using it across work covering three products.','用 Teams 頻道規劃與排程提示設計交接試行，並帶知識交接活動。涵蓋三個產品，已有兩三位同事開始用。','Teamsチャネルでの計画と定期プロンプトを使う試行を設計。ナレッジ共有会を開き、3製品を対象とした試行を同僚2〜3名が使い始めました。')]
+     t('Piloted company-provided Copilot and Microsoft Teams across three products. I set up scheduled prompts and showed colleagues how to prepare a project handover and compare lessons.','我用公司提供的 Copilot 和 Microsoft Teams 在三個產品間試行，設定定時提示，也帶同事練習整理專案交接和比較跨產品經驗。','会社で利用できるCopilotとMicrosoft Teamsを使い、3製品を対象に試行しました。定期プロンプトを設定し、案件の引き継ぎと製品間の教訓の比較を同僚と一緒に試しました。')]
   ];
   const icons = {
     sheet:'<path d="M5 3.5h11l3 3v14H5z"/><path d="M15 3.5v4h4M8 11h8m-8 3h8m-8 3h5"/>',
