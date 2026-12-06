@@ -26,6 +26,8 @@
     }
   }
   *{box-sizing:border-box}
+  #edition-links{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.2rem 0;color:var(--ink-2);font-size:.92rem}
+  #edition-links a{color:inherit;text-underline-offset:.2em}
   html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
   /* CJK 字族放在拉丁字族之後：英數仍用 Inter，中日文才落到系統的 CJK 字型，
      不然中文會被拉丁字型硬撐出很醜的替代字形 */
@@ -282,6 +284,7 @@
     <h1 id="hl"></h1>
     <p class="lede" id="lede"></p>
     <p class="why" id="why"></p>
+    <p id="edition-links"><a href="engineering/">Engineering portfolio</a> · <a href="creator/">Engineering + public teaching</a></p>
     <div class="nums" id="nums"></div>
 
     <section class="twin" id="twin">
@@ -460,6 +463,8 @@ function render() {
   $('#lede').textContent = o.blurb || '';
   $('#why').textContent = o.why || '';
   $('#gh').href = o.github || '#';
+  const editionLabels = {en:['Engineering portfolio','Engineering + public teaching'],zh:['工程與 AI 導入作品集','工程與公開教學作品集'],ja:['工程・AI導入の事例','工程・発信の事例']};
+  document.querySelectorAll('#edition-links a').forEach((a,i)=>{a.textContent=(editionLabels[LANG]||editionLabels.en)[i];a.href=(i?'creator/':'engineering/')+(LANG==='en'?'':'?lang='+encodeURIComponent(LANG));});
 
   // 這四個數字現在住在 products.json，頁面跟 AI twin 讀同一份，不可能對不上
   $('#nums').innerHTML = (d.stats || []).map(s =>
