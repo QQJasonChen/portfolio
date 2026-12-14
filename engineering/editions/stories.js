@@ -8,9 +8,9 @@
     en: {
       stops: {
         fab: stop('Wafer Works', 'Project integration · ASML',
-          'During a new-product introduction, a patch can be ready before the upgrade is. I coordinate open issues, escalations and upgrade plans so the teams agree on the next step.',
-          'D&E imaging design in 2021; project integration from 2023. In June 2026 I also became project lead for warped-wafer handling.',
-          'See what carries over to the next project', '#assistant'),
+          'A software patch can be available before a system is ready for an upgrade. I work with engineering and operations to check dependencies and agree on how to qualify the change.',
+          'I started in ASML technical support in Japan, moved to imaging design in the Netherlands, then into project integration. In June 2026 I also took the lead on a DUV wafer-handling project.',
+          'See my engineering experience', '#career'),
         memory: stop('Handover Observatory', 'Knowledge transfer · internal pilot',
           'When colleagues move between projects, the decision often survives in a note but the reasoning is harder to find. I combined company-provided Copilot, Microsoft Teams and scheduled prompts to draft handovers, trace answers to the original notes and compare lessons across three products.',
           'Colleagues have tried the Product Assistant. I designed it so a newcomer can trace a past decision and someone covering extended leave can find the open issue and next check. I have not measured onboarding or handover time.',
@@ -36,10 +36,10 @@
         'I’m a Notion Ambassador. When an education team invited me to help with course production, I asked its planners where an AI draft should stop and their editorial judgment should begin.',
         'I set up the review step, tested it with the team and taught them to run it. They continue to use it and report stronger drafts; we did not measure time savings.',
         'Take the editor’s seat', '#notion-demo'),
-      market: note('A feature I chose not to ship.',
-        'For TingZhai I considered keeping voice input on whenever the phone was locked. Two existing ways to save a passage already covered the situations I could identify. I chose not to spend the listener’s battery or maintain a third path.',
-        'Across four languages, my learning apps have about 4,000 cumulative downloads combined. That is reach, not the number of paying or active learners.',
-        'Explore the released apps', store('us')),
+      market: note('The audio was ready. The translation wasn’t.',
+        'On a flight, I could play a downloaded podcast but couldn’t read the Chinese translation. The app had requested it before it was ready. I chose to show what was missing and check again when the connection returned.',
+        'The AI-assisted fix reached TestFlight. The retry retrieves an existing translation instead of starting another paid generation job.',
+        'Explore TingZhai', listening),
     },
     zh: {
       stops: {
