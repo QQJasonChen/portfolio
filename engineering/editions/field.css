@@ -113,3 +113,23 @@ html[lang=zh-Hant] :is(.evidence h3,.evidence h4,.memoryCase h3){line-height:1.3
   .history p{max-width:57ch}
   html[lang=zh-Hant] .headline h1{font-size:clamp(2rem,8vw,3rem)}
 }
+
+/* Paper background keeps the work visible without the former dark hero. */
+:root{--ink:#1f3633;--base:#fffefb;--accent:#25654e;--nav:#fbfaf6}
+#mast{border-bottom:1px solid #e1e4dc}
+.hero{background:#fffefb;color:var(--ink)}
+.hero:before{display:none}
+.hero .heroEy,.hero .headline h1 em{color:#25654e}
+.hero .dek,.hero .headline .pilot-callout,.hero .headline .career-scan,.hero .signalLink,.hero .signalPath{color:#40564f}
+.hero .headline .career-scan{color:#4b6c61}
+.hero .actions .textlink{color:#244437;font-size:.86rem}
+.hero .actions{flex-wrap:wrap}
+.hero .headline .primary{color:white;background:#235e48}
+.hero .headline .primary:hover{background:#16412f}
+.hero .copperTrail .signalLink b{color:#845021;background:#fff0dc;border-color:#e2b483}
+.hero .atlasWindow{box-shadow:0 10px 24px -11px #143d332b;border:1px solid #b1c6b6}
+.evidence header{color:#384c44;background:#efece2;border-bottom:1px solid #d5dacd}
+.evidence header .ey{color:#8e451d}
+.career,.background{background:#f8f8f1}
+.background{background:#fffefb}
+@media(max-width:940px){.bar:has(.pd-nav) .topnav{display:none}}

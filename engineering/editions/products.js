@@ -7,8 +7,8 @@
     {
       key:'tingzhai', label:['TingZhai','聽摘'], name:['TingZhai','聽摘'], app:6786615132, web:'https://mytingzhai.com/',
       alt:[['Hands-free podcast capture','Reviewing a saved passage'],['免持摘錄 Podcast 片段','回顧已儲存的摘錄']],
-      headline:['Keep the thought. Find it again.','聽見一句好話，之後找得回來。'],
-      pitch:['I wanted to save a thought while running. TingZhai links the excerpt to the original audio, then uses AI to bring back the context.','跑步聽 Podcast 時，我不想停下來打字。聽摘把摘錄連回原音，再用 AI 補上前後文。'],
+      headline:['Listen across languages. Keep the source.','跨語言聽 Podcast，找回原始脈絡。'],
+      pitch:['Follow a multilingual podcast with an English or Traditional Chinese AI summary. Save a moment hands-free and return to the original audio by timestamp.','聽不同語言的 Podcast，配合繁中或英文 AI 導讀。免持摘下一句，再依時間戳回到原音。'],
       prompt:['Pick a moment to save','選一句，試著摘下來'],
       clips:[
         ['02:14','The alert disappeared after the update.','更新後，警示就消失了。','The timing is a clue, but it does not tell us what caused the change.','時間順序是線索，但無法單憑先後順序判斷原因。'],
@@ -18,12 +18,22 @@
     },
     {
       key:'examace', label:['Exam Ace','荷蘭融入考'],name:['Dutch Exam Ace','Dutch Exam Ace'],
-      web:'https://dutch-exam-ace.com/', alt:[['Dutch Exam Ace practice website'],['荷蘭融入考備考網站']],
+      web:'https://dutch-exam-ace.com/', alt:[['Dutch Exam Ace · English homepage','Dutch Exam Ace · Practice options'],['荷蘭融入考英文首頁','荷蘭融入考練習選單']],
       headline:['Can you answer in a full sentence?','換你用荷蘭文回答。'],
       pitch:['Preparing for my Dutch exam, I needed a way to practise everyday questions and understand what was missing from my answers.','準備荷蘭文融入考時，我需要反覆練習日常問答，也想知道自己的答案還少了什麼。'],
       prompt:['A2 speaking · Which reply answers both parts?','A2 口說｜哪個回答有答到兩個問題？'],
       example:'Hoe ga je naar je werk? Waarom?', options:['Ik ga met de fiets.','Ik fiets, want het is dichtbij.'], correct:1,
       explain:['The first answer tells us how. The second adds a reason: “I cycle because it’s nearby.” Try saying it with a reason of your own.','第一句只回答交通方式。第二句補上原因：「我騎腳踏車，因為很近。」換成你自己的理由說一次。']
+    },
+    {
+      key:'spreek',label:['Spreek A2','Spreek A2'],name:['Spreek A2','Spreek A2 荷蘭文口說'],app:6824080055,
+      alt:[['Speaking practice and sample question','Mock exams and question library'],['口說練習和題目','模擬試題和題庫']],
+      headline:['Practise first. Share by choice.','先練習，再決定要不要分享。'],
+      pitch:['Record an answer on the phone. For feedback, send the recording and a question-specific prompt to an AI app of your choice.','先在手機上錄下回答。想要回饋時，再把錄音和針對題目撰寫的評閱提示詞，交給自己選擇的 AI App。'],
+      prompt:['Which instruction gives the reviewer enough context?','哪個提示能讓 AI 知道該怎麼評閱？'],
+      example:'“Wat doe je in het weekend? Waarom?”',
+      options:[['Score my Dutch.','Check my activity and reason.'],['替我的荷蘭文打分數。','確認我有回答活動和原因。']],correct:1,
+      explain:['The second prompt names both parts of the task. The app includes the question and its review criteria with the recording.','第二個提示說明題目的兩個要求。App 把原題和檢核項目一起放進評閱提示詞。']
     },
     {
       key:'yike',label:['Yike','一刻手帳'],name:['Yike · Private journal','一刻手帳'],app:6782070273,web:'https://yikeday.com/',
@@ -45,7 +55,7 @@
     },
     {
       key:'woordjes',label:['Woordjes','荷蘭文'],name:['Woordjes · Dutch','Woordjes 荷蘭文單字'],app:6782196904,
-      alt:[['Dutch practice dashboard','Dutch word and pronunciation practice'],['荷蘭文練習首頁','荷蘭文單字與發音練習']],
+      alt:[['Dutch vocabulary card','Dutch listening practice with video'],['荷蘭文練習首頁','荷蘭文單字與發音練習']],
       headline:['Learn the words you need today.','今天就會用到的荷蘭文。'],
       pitch:['I built short Dutch practice sessions around daily tasks, with pronunciation practice for the word and its example sentence.','我把荷蘭生活裡常碰到的事做成短練習，從單字發音一路練到完整例句。'],
       prompt:['You have a doctor’s appointment. Fill in the gap.','你跟醫師有約，空格要填什麼？'],
@@ -63,7 +73,7 @@
     },
     {
       key:'korean',label:['Korean','韓文'],name:['Korean vocabulary','韓文單字'],app:6825298976,
-      alt:[['Korean study decks','Hangul vowel practice'],['韓文單字卡組','韓文字母母音練習']],
+      alt:[['Korean study decks','Korean travel scenarios'],['韓文單字卡組','韓文字母母音練習']],
       headline:['Build a syllable from two sounds.','從兩個字母拼出一個音節。'],
       pitch:['Before a learner tackles a whole word, they can practise the Hangul letters that form each syllable.','我把韓文字母安排在整個單字之前，讓初學者先練習辨認子音和母音。'],
       prompt:['Combine these letters. Which block do they make?','把子音和母音合起來，會是哪個音節？'],
@@ -88,6 +98,7 @@
       path:[['Headset or voice','Timestamped clip','Transcript + context','Review or export'],['耳機或語音','帶時間戳的摘錄','逐字稿與上下文','複習或匯出']],
       detail:[
         ['Two input paths','兩條免持輸入路徑','On compatible headsets a double press sends the iOS next-track command. In capture mode, MPRemoteCommandCenter maps that event to a bookmark instead of a skip. For voice triggers, Apple Speech waits for a complete phrase. A short cooldown and a session check prevent duplicate or stale callbacks.','支援的耳機按兩下會送出 iOS「下一首」指令。開啟摘錄模式後，MPRemoteCommandCenter 把這個事件轉成時間標記。另一條路用 Apple Speech 辨識語音，等喚醒詞完整才動作，再以短暫冷卻和工作階段檢查，避免重複觸發或接到上一次的回呼。'],
+        ['One episode, different languages','同一集，不同語言的導讀','The first segment informs language detection. Translation preserves timestamps, while generated guides are cached by language and quality. Overlapping requests can share work without returning a guide in the wrong language.','先用開頭片段辨識語言，分批翻譯時保留時間戳。AI 導讀的快取分開記錄輸出語言與品質；相同請求可以共用生成工作，避免誤取另一種語言的結果。'],
         ['Voice trigger ≠ transcription','喚醒和轉錄是兩件事','Listening for a command on iOS is separate from processing a whole episode. For episode transcription the backend calls Groq, respects retry delays when rate limited and has an OpenAI Whisper fallback. Saved timestamps let the listener check the surrounding transcript.','iOS 辨識操作指令，後端才處理整集音訊。轉錄走 Groq API，遇到限流會依提示等待重試，另有 OpenAI Whisper 備援。保留時間戳，讓人能回到摘錄前後的逐字稿核對原意。'],
         ['A custom MCP server','自建 MCP server','I worked with coding agents to build a read-only server over Streamable HTTP. OAuth with PKCE ties requests to the signed-in listener, rather than trusting an account ID supplied by the model. Codex can list six tools. For example, search_snips returns a reference that get_transcript_excerpt can use for context.','我和程式開發代理協作，實作走 Streamable HTTP 的唯讀 MCP 伺服器。透過 OAuth 與 PKCE 建立授權，依已登入身分決定資料範圍，不讓模型指定帳號。Codex 能列出六個工具，例如先用 search_snips 找摘錄，再用 get_transcript_excerpt 取回前後文。'],
         ['Notion is a separate write path','寫入 Notion 是另一條路','An explicit export uses the Notion REST API to create a page and append blocks. One episode maps to one page. A temporary 429 or server error keeps the mapping for retry; only a missing target triggers recreation. Otherwise one retry could split an episode across pages.','使用者主動匯出時，透過 Notion REST API 建頁、追加區塊。一集對應一頁。遇到 429 限流或暫時的伺服器錯誤，保留原本頁面的對照，重試仍寫回原頁。只有找不到目標時才重建，避免一次重試把同一集拆成好幾頁。']
@@ -103,6 +114,16 @@
         ['What can a transcript prove?','逐字稿能判斷什麼？','A separate Gemini step uses the transcript and fluency information for feedback. An answer can be grammatically correct but miss part of the question. Text feedback is not a phonetic measurement.','另一個步驟把逐字稿與流暢度資訊交給 Gemini。句子可能文法正確卻漏答一半問題，這是回饋可以指出的差異；文字判斷不等於聲學發音量測。'],
         ['Generating reference audio','示範音檔也需要驗收','Reference playback uses the OpenAI gpt-4o-mini-tts API. Cache keys distinguish speaking rates. Very short or silent results are retried instead of being cached as successful audio.','示範音檔透過 OpenAI gpt-4o-mini-tts API 產生，以語速區分快取。過短或疑似靜音的檔案先重試，避免把無效音檔當成成功結果反覆播放。'],
         ['A second MCP use case','另一個 MCP 使用情境','The project also registers four Lovable MCP tools for civic knowledge categories, questions, speaking sets and FAQs. These are content lookups, separate from recording and scoring. I verified the registration in code, not a live client session.','專案也註冊了四個 Lovable MCP 工具，用來查詢荷蘭社會常識分類、題目、口說題組和常見問題。這些是教材查詢，和錄音、評量分開。已核對程式註冊，不代表已驗證線上用戶端。']
+      ]
+    },
+    spreek:{
+      stack:'SwiftUI · AVFoundation · StoreKit',
+      decision:['Keep recordings local. Let the learner choose the AI reviewer.','錄音留在裝置，由學習者決定交給哪個 AI 評閱。'],
+      path:[['Play prompt','Record locally','Prepare criteria','Share by choice'],['朗讀題目','在本機錄音','組合評閱條件','選擇分享對象']],
+      detail:[
+        ['Local practice','裝置端練習','AVAudioRecorder captures AAC on the device. The native audio layer handles interruptions. AVSpeechSynthesizer reads Dutch prompts with adjustable speed so practice need not depend on a model request.','AVAudioRecorder 在本機錄下 AAC，原生音訊層處理中斷。AVSpeechSynthesizer 以可調語速朗讀荷蘭文題目，不必每次都呼叫模型。'],
+        ['A deliberate handoff','由使用者決定的交付','The app pairs each recording with a bilingual review prompt built from the task and its criteria. The iOS share sheet hands both to a chosen app. When a destination drops the text, the learner can copy the prompt separately.','根據原題和檢核條件產生中或英文評閱提示，再用 iOS 分享選單把文字和錄音交給使用者指定的 App。若接收端漏掉文字，仍可單獨複製提示詞。'],
+        ['Paid access','付費權限','The full course uses StoreKit transaction verification. A matching product and a valid, non-revoked transaction are required before unlocking.','完整課程透過 StoreKit 驗證交易，需符合產品且交易尚未撤銷才會解鎖。']
       ]
     },
     yike:{
@@ -124,6 +145,7 @@
       detail:[
         ['Target a sentence, not an entire video','只重播需要的那一句','The YouTube IFrame Player API lets the lesson seek to the start of an example and replay its time window. That is playback control, not a YouTube Data API search. The learner stays on the same sentence.','透過 YouTube IFrame Player API 跳到例句起點，依時間區間重播。這是控制內嵌播放器，不是用 YouTube Data API 搜尋。學習者可以留在同一句反覆聽。'],
         ['Two inputs for one word','看到的字與聽到的音','For kanji with multiple readings, the VocalLab batch job can send the card’s kana instead of the written form. That lets the card keep the original spelling while directing the voice to the intended reading.','日文漢字可能有多個讀音。VocalLab 批次語音流程可以改送字卡指定的假名，畫面仍保留漢字，減少模型自己選錯讀音的情況。'],
+        ['Web and mobile','網頁與行動裝置','Learners can practise on the web or through the iOS app. The Android implementation serves packaged web lessons through a WebView, with a native bridge for billing.','學習者可以直接在網頁或 iOS 練習。Android 端以 WebView 開啟隨 App 打包的內容，並用原生橋接處理購買流程。'],
         ['Pay for analysis once','解析與播放解耦','Sentence explanations can be prepared in batches and loaded by card ID. Replaying a video does not have to trigger a fresh model request. Apple Speech handles the separate speaking exercise.','句子解析可事先分批打包，需要時按字卡 ID 載入，不必每次重播都重新問模型。跟讀則是另一條使用 Apple Speech 的流程。']
       ]
     },
@@ -133,6 +155,7 @@
       path:[['Dutch example','Batch synthesis','Audio checks','Lesson playback'],['荷蘭文例句','批次合成','音訊檢查','課程播放']],
       detail:[
         ['Successful request, unusable audio','請求成功，錄音卻不能用','The Dutch production script calls VocalLab to prepare spoken examples. FFmpeg checks for unusually short or nearly silent files. A valid response can still be a bad lesson, so the file itself needs a quality check.','荷蘭文製作流程會呼叫 VocalLab 合成例句，再透過 FFmpeg 檢查過短、近乎無聲的音檔。伺服器有回應不代表教材能用，因此必須檢查實際音訊。'],
+        ['One lesson, different surfaces','同一份練習，不同裝置','The public browser exercise and the iOS app offer different entry points. There is also an Android WebView implementation that reads the bundled lessons from local assets.','網頁版可直接開始練習，iOS 則有獨立的 App。Android 的實作透過 WebView 從本機載入隨 App 打包的教材。'],
         ['Separate generation from practice','產生教材和使用教材分開','The lesson can reuse prepared audio. Video examples use the YouTube embedded player for timed replay, while sentence analysis loads by card ID. Apple Speech is for the learner’s own voice, not narration.','練習時可以重用產好的音訊。影片例句靠 YouTube 內嵌播放器重播指定區段，解析依字卡 ID 載入；使用者自己開口跟讀時，才由 Apple Speech 處理辨識。']
       ]
     },
@@ -164,35 +187,60 @@
       ]
     }
   };
+  const storePaths={
+    tango:'japanese-vocabulary-jlpt-n5-n1',woordjes:'dutch-vocabulary-woordjes',
+    english:'english-vocab-pronunciation',korean:'korean-words-hangul-topik',
+    huayu:'huayu-taiwan-mandarin',spreek:'spreek-a2-dutch-inburgering'
+  };
+  const practiceSites={tango:'tango',woordjes:'woordjes',english:'wordly'};
   const byKey=key=>items.find(item=>item.key===key);
-  let current=byKey(new URLSearchParams(location.search).get('product'))||items[0];
+  const initial=new URLSearchParams(location.search);
+  let current=byKey(initial.get('product'))||byKey('examace');
   const selections=new Map();
 
   function mount(root,lang){
     if(!root || !['en','zh'].includes(lang))return;
-    const zh=lang==='zh', t=pair=>pair[Number(zh)];
-    const say=(en,tw)=>zh?tw:en;
-    const image=(item,n)=>item.app?base+item.key+'-'+n+'.jpg':'../posters/examace.jpg';
+    const zh=lang==='zh',t=pair=>pair[Number(zh)],say=(en,tw)=>zh?tw:en;
+    const image=(item,n)=>{
+      const en=!zh&&storePaths[item.key]&&item.key!=='spreek'&&n!=='icon';
+      const path=item.app?base+item.key+(en?'-en-':'-')+n+'.jpg':base+'examace-'+n+'.jpg';
+      return window.showcaseAssets?.[path]||path;
+    };
     const icon=item=>item.app?`<img width="46" height="46" src="${image(item,'icon')}" alt="">`:'<span class="pd-monogram" aria-hidden="true">Aa<span>.</span></span>';
-    const title=say('Product demos','產品體驗');
-    const techButton=say('Engineering overview','技術總覽');
+    const platform=p=>!p.app?'Web':p.web||practiceSites[p.key]?'iOS + Web':'iOS';
+    const shortName=p=>['english','korean','huayu','tango','woordjes'].includes(p.key)&&!zh?t(p.label):p.key==='spreek'?'Spreek A2':t(p.name);
+    const offer={
+      tango:say('Monthly, annual or lifetime access','月訂閱、年訂閱或一次買斷'),
+      examace:say('Free practice · €49 full bundle','免費練習 · 完整方案 €49'),
+      spreek:say('Full course via in-app purchase','App 內購買完整課程')
+    };
+    const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>';
+    const more='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>';
+    function destination(p){
+      const website=p.key==='examace'?'https://dutch-exam-ace.com/en':practiceSites[p.key]?'https://qqjasonchen.github.io/'+practiceSites[p.key]+'/':p.web;
+      const app=p.app&&(!zh&&storePaths[p.key]?'https://apps.apple.com/us/app/'+storePaths[p.key]+'/id'+p.app:apple(p.app));
+      const link=(url,txt)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${txt}${arrow}</a>`;
+      return `<nav class="pd-links" aria-label="${t(p.name)}">
+        ${website?link(website,p.key==='examace'?say('Explore Dutch Exam Ace','開啟英文版網站'):practiceSites[p.key]?say('Try on the web','線上練習'):say('Web app · 中文','開啟網頁版')):''}
+        ${p.key==='examace'&&zh?link(p.web,'中文版'):''}
+        ${app?link(app,!zh&&!storePaths[p.key]?'App Store · 中文':'App Store'):''}
+      </nav>`;
+    }
+    function metrics(){
+      const entries=[
+        ['tango','4,000+',say('Tango downloads','Tango 累計下載'),say('30–40 per day · 7-day average','近 7 天日均 30–40 次')],
+        ['examace','≈100',say('Daily visitors','每日訪客'),say('Dutch Exam Ace · 7-day average','Dutch Exam Ace · 近 7 天日均')],
+        ['tingzhai','500+',say('Podcast loads','Podcast 累計載入'),say('TingZhai · Includes my own use','聽摘 · 含我自己的使用量')]
+      ];
+      return `<div class="pd-metrics">${entries.map(([key,n,label,detail])=>`<button type="button" data-stat="${key}"><strong>${n}</strong><span>${label}<small>${detail}</small></span></button>`).join('')}</div>
+        <p class="pd-source">${say('My product estimates · 14 Dec 2026','產品數據為個人估算 · 2026 年 12 月 14 日')}</p>`;
+    }
     function matrix(){
-      return `<section class="pd-matrix" aria-label="${techButton}" hidden>
-        <header><span>Qing-Qi Chen</span><span>${say('Selected work · Applied AI & software','精選作品 · AI 應用與軟體工程')}</span></header>
-        <div class="pd-map-title">
-          <h3>${say('Inside eight products','八個產品的工程選擇')}</h3>
-          <p>${say('I define the workflows, work with AI coding agents on implementation and test the results. Here are the integration decisions behind my products.','我定義工作流程，和 AI 開發代理協作實作，再檢查產品結果。這八個案例記錄我在整合過程中做的選擇。')}</p>
-        </div>
-        <div class="pd-matrix-list">${items.map(p=>{
-          const tech=engineering[p.key];
-          return `<button type="button" class="pd-row" data-view="${p.key}">
-            ${icon(p)}<span><strong>${t(p.name)}</strong><small>${tech.stack}</small></span><span>${t(tech.decision)}</span><b aria-hidden="true">↗</b>
-          </button>`;
-        }).join('')}</div>
-        <footer><strong>${say('TingZhai · Custom MCP server','聽摘 · 自建 MCP 伺服器')}</strong>
-          <span>${say('Codex lists six read-only tools. Notion export uses a separate REST API.','Codex 可列出六個唯讀工具。匯出到 Notion 另走 REST API。')}</span>
-        </footer>
-      </section>`;
+      return `<div class="pd-list" role="group" aria-labelledby="products-title">
+        ${items.map(p=>`<button type="button" class="pd-row" data-product="${p.key}" aria-pressed="${p===current}" aria-controls="pd-stage">
+          ${icon(p)}<span class="pd-who"><strong>${shortName(p)}</strong><small>${platform(p)}</small></span>
+          <span class="pd-what">${t(engineering[p.key].decision)}<small>${engineering[p.key].stack}</small></span>${more}
+        </button>`).join('')}</div>`;
     }
     function integrationDiagram(){
       const route=(label,steps)=>`<div class="pd-lane"><strong>${label}</strong><ol>${steps.map(([main,caption])=>`<li><b>${main}</b><span>${caption}</span></li>`).join('')}</ol></div>`;
@@ -231,11 +279,18 @@
     }
     root.innerHTML=`
       <div class="wrap pd-inner">
-        <header class="pd-heading"><div><p class="ey">${say('Independent work','個人產品')}</p><h2 id="products-title">${title}</h2><button class="pd-overview" type="button" aria-expanded="false">${techButton} ↗</button></div>
-        <div class="pd-picker" role="group" aria-labelledby="products-title">
-        ${items.map(item=>`<button type="button" data-product="${item.key}" aria-pressed="${item===current}" aria-controls="pd-stage">${icon(item)}<span>${t(item.label)}</span></button>`).join('')}
-        </div></header>
-        ${matrix()}<div id="pd-stage"></div><div class="pd-tech-host"></div>
+        <header class="pd-heading"><div><p class="ey">${say('Independent work · 09 projects','獨立作品 · 09 個專案')}</p>
+          <h2 id="products-title">${say('Engineering overview','工程技術總覽')}</h2></div>
+          <p>${say('I design the workflows, build with AI coding agents and test the results. Explore the decisions behind my web and iOS products.','從工作流程、AI 協作開發到實際測試，這裡整理了我做網頁和 iOS 產品時的工程取捨。')}</p></header>
+        ${metrics()}
+        <div class="pd-workbench">
+          <div class="pd-directory">
+            <div class="pd-caption"><span>${say('Product & platform','產品與平台')}</span><span>${say('Engineering decision','工程取捨')}</span></div>
+            ${matrix()}
+          </div>
+          <div id="pd-stage"></div>
+        </div>
+        <div class="pd-tech-host"></div>
         <dialog class="pd-viewer" aria-label="${say('Product images','產品圖片')}">
           <div class="pd-tools"><span></span><button type="button" data-image="close" aria-label="${say('Close image','關閉圖片')}">×</button></div>
           <img src="${image(current,1)}" alt=""><div class="pd-pager"><button type="button" data-image="prev" aria-label="${say('Previous image','上一張')}">←</button><span aria-live="polite"></span><button type="button" data-image="next" aria-label="${say('Next image','下一張')}">→</button></div>
@@ -279,50 +334,46 @@
     function render(){
       const p=current, app=!!p.app;
       const gallery=t(p.alt).map((alt,i)=>`<button type="button" class="pd-shot" data-shot="${i}" aria-label="${say('Enlarge','放大')} · ${alt}">
-        <img src="${image(p,i+1)}" alt="${alt}" width="${app?600:1400}" height="${app?1300:1080}">
+        <img src="${image(p,i+1)}" alt="${alt}" width="${app?600:1440}" height="${app?1300:940}">
       </button>`).join('');
-      const options=p.clips?p.clips.map(row=>`<time>${row[0]}</time><span>${row[zh?2:1]}</span>`):p.key==='yike'?t(p.options):p.options;
-      const outbound=(href,label)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+      const options=p.clips?p.clips.map(row=>`<time>${row[0]}</time><span>${row[zh?2:1]}</span>`):Array.isArray(p.options[0])?t(p.options):p.options;
       stage.dataset.item=p.key;
       stage.innerHTML=`
-        <div class="pd-art ${app?'':'pd-web'}">
-          <div class="pd-orbit" aria-hidden="true"></div>
-          <div class="pd-photos">${gallery}</div>
-          <button type="button" class="pd-zoom" data-shot="0"><span aria-hidden="true">⤢</span> ${app?say('App Store images','放大商店圖片'):say('Website screenshot','放大網站截圖')}</button>
+        <div class="pd-preview-heading">
+          <strong>${t(p.name)}</strong>
+          <a class="pd-read" href="#pd-decision">${say('Engineering notes','工程拆解')} ↓</a>
         </div>
+        <div class="pd-art ${app?'':'pd-web'}">
+          <div class="pd-photos">${gallery}</div>
+          <button type="button" class="pd-zoom" data-shot="0" aria-label="${say('Enlarge images','放大圖片')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
+        </div>
+        ${destination(p)}
+        ${offer[p.key]?`<p class="pd-offer">${offer[p.key]}</p>`:''}
         <div class="pd-body">
-          <p class="pd-platform">${t(p.name)} <span> / ${app?'iOS':'Web'}</span></p>
-          <h3>${t(p.headline)}</h3>
+          <p class="pd-mobile-decision">${t(engineering[p.key].decision)}<small>${engineering[p.key].stack}</small></p>
           <p class="pd-pitch">${t(p.pitch)}</p>
           <div class="pd-exercise">
             <p id="pd-prompt">${t(p.prompt)}</p>
-            ${p.example?`<p class="pd-example" lang="${({examace:'nl',woordjes:'nl',tango:'ja',english:'en',korean:'ko',huayu:'zh-Hant',yike:zh?'zh-Hant':'en'})[p.key]}">${p.key==='yike'?t(p.example):p.example}</p>`:''}
+            ${p.example?`<p class="pd-example" lang="${({spreek:'nl',examace:'nl',woordjes:'nl',tango:'ja',english:'en',korean:'ko',huayu:'zh-Hant',yike:zh?'zh-Hant':'en'})[p.key]}">${p.key==='yike'?t(p.example):p.example}</p>`:''}
             <div class="pd-choices ${p.clips?'pd-clips':''}" role="group" aria-labelledby="pd-prompt">
               ${options.map((opt,i)=>`<button data-pick="${i}" type="button">${opt}</button>`).join('')}
             </div>
             <div role="status" aria-atomic="true" class="pd-response"></div>
           </div>
           <p class="pd-disclosure">${say('Interactive sample · No live AI or account needed.','互動範例，不需登入，也不會呼叫即時 AI。')}</p>
-          <nav class="pd-links" aria-label="${t(p.name)}">
-            <a class="pd-read" href="#pd-decision">${say('How it works','看技術拆解')} ↓</a>
-            ${p.web?outbound(p.web,say('Open website','前往產品網站')):''}
-            ${app?outbound(apple(p.app),say('View on App Store','前往 App Store')):''}
-          </nav>
         </div>`;
       q('.pd-tech-host').innerHTML=techPanel(p);
       for(const b of root.querySelectorAll('[data-product]'))b.setAttribute('aria-pressed',String(b.dataset.product===p.key));
       feedback();
     }
-    function overview(open){
-      q('.pd-overview').setAttribute('aria-expanded',String(open));
-      q('.pd-overview').textContent=open?say('Back to demos ↓','回到示範 ↓'):techButton+' ↗';
-      q('.pd-matrix').hidden=!open;
-      stage.hidden=q('.pd-tech-host').hidden=open;
-    }
-    function select(item){
-      overview(false);
-      current=item;
-      render();
+    let pending;
+    const compact=()=>matchMedia('(max-width: 860px)').matches;
+    const rowFor=key=>q('[data-product="'+key+'"]');
+    function select(item,persist=true){
+      clearTimeout(pending);
+      if(!root.isConnected||!item||viewer.open)return;
+      if(current!==item){current=item;render()}
+      if(!persist)return;
       const url=new URL(location.href);
       url.searchParams.delete('view');
       url.searchParams.set('product',item.key);
@@ -330,34 +381,42 @@
       url.hash='products';
       history.replaceState(null,'',url.href);
     }
+    for(const row of root.querySelectorAll('[data-product]')){
+      const activate=()=>select(byKey(row.dataset.product),false);
+      row.onpointerenter=e=>{
+        clearTimeout(pending);
+        if(e.pointerType==='mouse'&&!compact())pending=setTimeout(activate,180);
+      };
+      row.onpointerleave=()=>clearTimeout(pending);
+      row.onfocus=()=>{if(row.matches(':focus-visible'))activate()};
+      row.onkeydown=e=>{
+        const i=items.indexOf(byKey(row.dataset.product));
+        if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+        e.preventDefault();
+        const step=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
+        const dest=items[(i+step+items.length)%items.length];
+        select(dest,false);rowFor(dest.key).focus();
+      };
+    }
     root.onclick=e=>{
       const b=e.target.closest('button');
       if(!b){if(e.target===viewer)viewer.close();return}
       const d=b.dataset;
-      if(b.matches('.pd-overview')){
-        const open=q('.pd-matrix').hidden;
-        overview(open);
-        const url=new URL(location.href);
-        if(open)url.searchParams.set('view','overview');else url.searchParams.delete('view');
-        url.hash='products';
-        history.replaceState(null,'',url.href);
-      }
-      if(d.product)select(byKey(d.product));
-      if(d.view||d.nextProduct!==undefined){
-        select(d.view?byKey(d.view):items[(items.indexOf(current)+1)%items.length]);
-        q('[data-product="'+current.key+'"]').focus({preventScroll:true});
-        root.scrollIntoView({block:'start'});
+      if(d.product||d.stat||d.nextProduct!==undefined){
+        const p=byKey(d.product||d.stat)||items[(items.indexOf(current)+1)%items.length];
+        select(p);
+        if(d.nextProduct!==undefined)rowFor(p.key).focus({preventScroll:true});
+        if(compact()||!d.product)q(compact()?'#pd-stage':'.pd-workbench').scrollIntoView({block:'start'});
       }
       if(d.shot!==undefined)openImage(Number(d.shot));
       if(d.image==='close')viewer.close();
       if(d.image==='prev'||d.image==='next')openImage(slide+(d.image==='next'?1:-1));
-      if(d.pick!==undefined){selections.set(current.key,Number(d.pick));feedback()}
+      if(d.pick!==undefined){select(current);selections.set(current.key,Number(d.pick));feedback()}
       if(d.reset!==undefined){
         selections.delete(current.key);feedback();q('[data-pick]').focus({preventScroll:true});
       }
     };
     render();
-    if(new URLSearchParams(location.search).get('view')==='overview')overview(true);
   }
   window.ProductDemos={mount};
 })();

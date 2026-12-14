@@ -167,7 +167,7 @@
     $('#skip').textContent=T.skip;
     const scan={en:{pilot:'My AI handover pilot uses Teams and Copilot to share engineering decisions across three products.',career:'2021 Imaging · 2023 Integration · June 2026 + Project lead',cta:T.cta,notice:'Explore the workflow with fictional project notes. This interactive example runs locally, without Copilot or internal data.'},zh:{pilot:'我用 Teams 和 Copilot 試做交接助手，讓同事可以從三個產品的筆記查到當初做決定的原因。',career:'2021 成像設計 · 2023 專案整合 · 2026/06 兼任專案負責人',cta:T.cta,notice:'以下示範使用虛構的專案筆記，在瀏覽器內執行，不連接 Copilot 或公司內部資料。'},ja:{career:'ASML：2021年 結像設計 · 2023年 プロジェクト統合 · 2026年6月から反りウエハ搬送のリードを兼務',cta:'Product Assistantの事例を見る',notice:'以下は架空のプロジェクトメモを使ったデモです。社内のTeamsの記録は含みません。'}}[lang];
     const demoEnabled=!creator&&lang!=='ja';
-    $('#mast').innerHTML='<div class="wrap bar"><a class="brand" href="#atlas"><img src="editions/silicon.svg" width="38" height="38" alt=""><span>Qing-Qi Chen<small>'+esc(creator?T.ctag:T.tag)+'</small></span></a><nav class="topnav">'+link('#atlas',T.nav1)+(demoEnabled?link('#products',lang==='en'?'Product demos':'產品體驗','pd-nav'):'')+link('#assistant',T.nav2)+link('#practice',T.nav3)+(creator?link('#studio',T.nav4):'')+'</nav><div class="langs" aria-label="Languages">'+[['en','EN'],['zh','繁中'],['ja','日本語']].map(([l,v])=>'<button data-lang="'+l+'" lang="'+({en:'en',zh:'zh-Hant',ja:'ja'}[l])+'" aria-pressed="'+(l===lang)+'">'+v+'</button>').join('')+'</div></div>';
+    $('#mast').innerHTML='<div class="wrap bar"><a class="brand" href="#atlas"><img src="editions/silicon.svg" width="38" height="38" alt=""><span>Qing-Qi Chen<small>'+esc(creator?T.ctag:T.tag)+'</small></span></a><nav class="topnav">'+(demoEnabled?'':link('#atlas',T.nav1))+(demoEnabled?link('#products',lang==='en'?'Engineering overview':'工程總覽','pd-nav'):'')+link('#assistant',T.nav2)+link('#practice',T.nav3)+(creator?link('#studio',T.nav4):'')+'</nav><div class="langs" aria-label="Languages">'+[['en','EN'],['zh','繁中'],['ja','日本語']].map(([l,v])=>'<button data-lang="'+l+'" lang="'+({en:'en',zh:'zh-Hant',ja:'ja'}[l])+'" aria-pressed="'+(l===lang)+'">'+v+'</button>').join('')+'</div></div>';
     const labels=creator?T.chero:T.hero;
     const skills=[0,1,2].map((x)=>'<div class="traceGroup"><strong>'+esc(T.branches[x])+'</strong><div>'+[x*2,x*2+1].map(i=>btn(ids[i],T.treeNames[i])).join('')+'</div></div>').join('');
     $('#site').innerHTML='<section id="atlas" class="hero"><div class="wrap heroGrid"><div class="headline"><p class="ey heroEy"><i></i>'+esc(creator?T.cstart:T.start)+'</p><h1>'+esc(labels[0])+'<br><em>'+esc(labels[1])+'</em></h1><p class="dek">'+esc(creator?T.cintro:T.intro)+'</p><div class="chips">'+(lang!=='ja'?'':'<span>'+esc(T.profile)+'</span><span>Notion Ambassador</span>'+(creator?'<span>YouTuber</span>':''))+'</div><div class="actions">'+link(creator?'#studio':'#assistant',creator?T.ccta:T.cta,'primary')+link(creator?'#assistant':'#career',creator?T.nav2:T.secondary)+'</div></div>'
@@ -189,6 +189,11 @@
     if(!cam)tree=true;mode();$$('[data-camera]').forEach(b=>b.onclick=()=>{[()=>cam?.rotate(-Math.PI/7),()=>cam?.rotate(Math.PI/7),()=>cam?.reset(),()=>cam?.zoom(1.18),()=>cam?.zoom(1/1.18)][+b.dataset.camera]()});
     $('.headline .chips').insertAdjacentHTML('beforebegin',(scan.pilot?'<p class="pilot-callout">'+esc(scan.pilot)+'</p>':'')+'<p class="career-scan">'+esc(scan.career)+'</p>');
     $('.headline .actions a[href="#assistant"]').textContent=scan.cta;
+    if(demoEnabled){
+      const actions=$('.headline .actions');
+      actions.querySelector('.primary').className='textlink';
+      actions.insertAdjacentHTML('afterbegin',link('#products',lang==='en'?'Explore nine products':'探索九個產品','primary'));
+    }
     $('#assistant-demo').insertAdjacentHTML('beforebegin','<p class="demo-scope">'+esc(scan.notice)+'</p>');
     bindExercise();
     if(demoEnabled)window.ProductDemos.mount($('#products'),lang);
