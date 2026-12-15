@@ -634,19 +634,27 @@ html[lang^="zh"] :is(.fq-title h2,.fq-head h1,.fq-step){letter-spacing:0}html[la
 #catalog .pd-row{min-width:0}
 #catalog .pd-list{margin-bottom:20px}
 #catalog .pd-who{word-break:normal;overflow-wrap:anywhere}
-#catalog .fq-panel>svg{max-width:620px}
+#catalog .pd-list{scroll-margin-top:74px}
 #products #pd-stage{display:block;max-width:1080px;margin:12px auto 0;border:1px solid var(--line);border-radius:18px;padding:22px}
-#pd-stage .pd-preview-heading{display:flex;flex-flow:row wrap}
-#pd-stage .pd-preview-heading strong small{font:500 14px/1.3 var(--mono);letter-spacing:0;color:var(--muted)}
-#pd-stage .fq-panel{display:grid;grid-template-columns:1fr 1.65fr;grid-template-rows:auto auto;gap:12px 30px;align-items:end;padding-block:14px;min-width:0;margin:0}
-#pd-stage .fq-panel>svg{grid-column:2;grid-row:1/3;display:block;width:100%;height:auto;background:#f0f7f4;border-radius:20px;align-self:center}
+#pd-stage .pd-preview-heading{display:grid;grid-template-columns:auto 1fr auto;gap:12px}
+#pd-stage .pd-preview-heading small{font:500 13px/1.35 var(--mono);letter-spacing:0;color:var(--muted)}
+#pd-stage .pd-read{justify-self:end}
+#pd-stage .pd-preview{display:grid;grid-template-columns:minmax(0, .87fr) minmax(0, 1.13fr);gap:clamp(22px,3vw,44px);align-items:center;margin:15px 0 20px}
+.pd-product{min-width:0}
+#pd-stage .pd-art{background:#f4f6f7;min-height:0;margin:0;isolation:isolate}
+#pd-stage .pd-photos{gap:5%;padding:16px 0}
+#pd-stage .pd-shot{width:min(37%,143px)}
+#pd-stage .pd-web .pd-photos{padding:0}
+#pd-stage .pd-web .pd-shot{width:100%;max-width:none}
+#pd-stage .pd-links{gap:9px;padding:12px 0 0;flex-wrap:wrap}
+#pd-stage .pd-links a{min-height:44px;gap:6px;padding:10px 12px;font-size:14px}
+#pd-stage .fq-panel{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin:0;min-width:0}
+#pd-stage .fq-panel>svg{display:block;width:100%;height:auto;background:#f0f7f4;border-radius:12px}
 .fq-panel figcaption{font:500 clamp(24px,2.4vw,36px)/1.18 var(--type);letter-spacing:-.03em;text-wrap:pretty}
-.fq-panel>div{align-self:start;color:var(--accent);font-size:14px;line-height:1.55;font-weight:600}
-#pd-stage .pd-links{justify-content:flex-start;gap:12px;padding:0 0 15px;flex-wrap:wrap}
+.fq-panel>div{color:var(--accent);font-size:14px;line-height:1.55;font-weight:600}
 #pd-stage .fq-screens{border-top:1px solid var(--line);margin-top:5px}
 .fq-screens summary{color:var(--accent);cursor:pointer;padding:16px 0 0;font-weight:600;font-size:15px}
 .fq-screens[open] summary{margin-bottom:20px}
-.fq-screens[open] .pd-art{margin:0 auto 10px}
 .fq-screens .pd-body{max-width:680px;margin:auto}
 .fq-notes{max-width:1080px;margin:12px auto 30px;padding:8px 18px;border:1px solid var(--line);border-radius:16px}.fq-notes>summary{font-size:15px}
 .fq-step small{font-size:13px}
@@ -660,14 +668,22 @@ html[lang^="zh"] :is(.fq-title h2,.fq-head h1,.fq-step){letter-spacing:0}html[la
 @media(max-width:1050px){#catalog .pd-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:880px){#catalog .pd-list{grid-template-columns:repeat(3,minmax(0,1fr))}
  .fq-title h2 em{display:block}
- #pd-stage .fq-panel{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-block:12px}
+ #pd-stage .pd-preview{display:flex;flex-direction:column;align-items:stretch;gap:22px;max-width:550px;margin:12px auto 16px}
+ #pd-stage .fq-panel{gap:10px}
+ #pd-stage .pd-links a{font-size:13px;padding:9px 7px;gap:4px}
+ #pd-stage .pd-photos{padding:12px 0}
+ #pd-stage .pd-shot{width:min(38%,138px)}
+ #pd-stage .pd-zoom{bottom:6px;right:6px}
+ #catalog .pd-row{min-height:65px;gap:4px;padding-block:6px}
  #products #pd-stage{padding:14px}
  .fq-panel figcaption{font-size:clamp(21px,4.7vw,25px)}
  .fq-panel>div{font-size:13px}
  #pd-stage .fq-panel>svg{border-radius:12px}
- #pd-stage .pd-preview-heading{gap:4px 12px}
- #pd-stage .pd-preview-heading strong small{font-size:12px}
- #pd-stage .pd-links{padding-bottom:10px;gap:6px}
+ #pd-stage .pd-preview-heading{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+ #pd-stage .pd-preview-heading strong{font-size:clamp(17px,5.1vw,22px);text-wrap:balance}
+ #pd-stage .pd-preview-heading small{font-size:12px;grid-column:1/-1;grid-row:2}
+ #pd-stage .pd-read{grid-row:1;grid-column:2;white-space:nowrap}
+ #pd-stage .pd-links{padding-top:10px;gap:6px}
  .fq-mid .fq-nodes{padding-inline:1px}.fq-mid .fq-step{width:28%}
  #products .fq-head{padding:14px 0 4px}
  .fq-nodes .fq-step{letter-spacing:-.03em}
@@ -1534,13 +1550,21 @@ function install(){
       stage.dataset.item=p.key;
       stage.innerHTML=`
         <div class="pd-preview-heading">
-          <strong>${t(p.name)} <small> · ${platform(p)}</small></strong>
+          <strong>${t(p.name)}</strong>
+          <small>${platform(p)}${screenLang(p.key)===lang?'':' · '+shotLabel(p.key)}</small>
           <a class="pd-read" data-jump="pd-decision" data-key="${p.key}" href="${productLink(p.key,'pd-decision')}">${say('Engineering notes','工程拆解')} ↓</a>
         </div>
-        ${panel(p)}${destination(p)}<details class="fq-screens"><summary>${shotLabel(p.key)+' · '+say('Practice sample','練習範例')}</summary><div class="pd-art ${app?'':'pd-web'}">
-          <div class="pd-photos">${gallery}</div>
-          <button type="button" class="pd-zoom" data-shot="0" aria-label="${say('Enlarge images','放大圖片')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
+        <div class="pd-preview">
+          <div class="pd-product">
+            <div class="pd-art ${app?'':'pd-web'}" role="group" aria-label="${shotLabel(p.key)}">
+              <div class="pd-photos">${gallery}</div>
+              <button type="button" class="pd-zoom" data-shot="0" aria-label="${say('Enlarge images','放大圖片')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
+            </div>
+            ${destination(p)}
+          </div>
+          ${panel(p)}
         </div>
+        <details class="fq-screens"><summary>${say('Practice sample','練習範例')}</summary>
 
         ${offer[p.key]?`<p class="pd-offer">${offer[p.key]}</p>`:''}
         <div class="pd-body">
@@ -1571,7 +1595,6 @@ function install(){
       history.replaceState(null,'',productLink(item.key,'catalog'));
     }
     for(const row of root.querySelectorAll('[data-product]')){
-      const activate=()=>select(byKey(row.dataset.product),false);
       row.onkeydown=e=>{
         const i=items.indexOf(byKey(row.dataset.product));
         if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -1596,7 +1619,10 @@ function install(){
         const p=byKey(d.product||d.stat)||items[(items.indexOf(current)+1)%items.length];
         select(p);
         if(d.nextProduct!==undefined)rowFor(p.key).focus({preventScroll:true});
-        reveal("pd-stage");
+        if(d.product && !compact()) {
+          const list=q('.pd-list');
+          if(list.getBoundingClientRect().top<64 || stage.querySelector('.pd-links').getBoundingClientRect().bottom>innerHeight) list.scrollIntoView({block:'start'});
+        } else reveal("pd-stage");
       }
       if(d.shot!==undefined)openImage(Number(d.shot));
       if(d.image==='close')viewer.close();
@@ -1608,6 +1634,9 @@ function install(){
     };
     render();
     install();
+    // Deep links position the initial view only. A language change restores its own scroll anchor.
+    if(root.dataset.mounted)return;
+    root.dataset.mounted='true';
     if(['#pd-decision','#pd-stage','#pd-mcp','#pd-rag'].includes(location.hash))requestAnimationFrame(()=>reveal(location.hash.slice(1)));
     if(location.hash==='#catalog')requestAnimationFrame(()=>q('#catalog').scrollIntoView());
 
