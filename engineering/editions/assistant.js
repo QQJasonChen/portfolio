@@ -5,50 +5,50 @@
   const langKey = l => /^zh/.test(l) ? 'zh' : /^ja/.test(l) ? 'ja' : 'en';
   const strings = {
     en: {
-      label:'Handover · Independent demo', title:'Taking over a project', sample:'Fictional project notes', pilot:'An independent example, not a company tool.',
-      about:'Compare the draft with the notes. If a date or owner is missing, keep the question open.',
-      modes:['Prepare a handover','Find an answer','Compare lessons'], notebook:'Project notebook', source:'Source note', product:'Product', output:'Working copy',
-      titles:['Brief someone covering for you','Get up to speed on a project','Carry a lesson to the next product'], instructions:['Before extended leave, choose a project note and who will cover the open work. Build a brief for them to check.','Imagine you just joined the project. Ask why a decision was made, or when to follow up. Check whether the note actually says.','Compare the fictional project notes. What should the next product team do differently?'],
+      label:'Shared Project Memory',
+      about:'Use only what the notes support. Keep missing details open for review.',
+      modes:['Handover','Find an answer','Compare notes'], notebook:'Project notes', source:'Source note', product:'Note', output:'Review',
+      titles:['Prepare a brief','Check the source','Compare lessons'],instructions:['Pick a note and a recipient.','Choose a question. If the note is silent, leave it open.','Pick at least two notes to find a lesson worth sharing.'],
       labels:['Next action','Current owner','Review date','Reason for the decision'], unknown:'Not recorded', ownerLabel:'Who will take this on?', pick:'Choose a recipient', recipients:['Incoming project owner','Colleague covering leave','Project coordinator'],
       create:'Draft handover', handoverTitle:'Handover draft for review', newOwner:'Proposed recipient', question:'Question', questions:['What happens next?','Who owns this now?','When is the review?','Why did the team make this choice?'],
       cite:'Source', notFound:'This note gives no review date. Ask the owner before putting one on the calendar.', missing:'No review date in this note.', answer:'Answer from this note',
       compare:'Notes to compare', generate:'Suggest a lesson', lesson:'Candidate lesson',
-      reason:'This is a suggestion based only on the selected notes.', confirm:'Mark reviewed in this demo', reviewed:'Reviewed in this demo', waiting:'Pick at least two products to suggest a lesson.', human:'The project team decides whether the lesson applies to the next product.',
-      blank:'Choose a recipient to prepare a draft.', notMeasured:'Fictional data only. No live AI.', shared:'Compared notes', collapse:'About this example', selection:'Active product',
+      reason:'Based only on the selected notes.', confirm:'Mark reviewed', reviewed:'Reviewed', waiting:'Pick at least two notes.', human:'The team decides whether the lesson applies.',
+      blank:'Choose a recipient to prepare a draft.', shared:'Compared notes', collapse:'About this example', selection:'Project notes',
       notes:[
-        {name:'Why the checklist changed',line:'A new project member found two versions of the checklist. The team chose to link to the current copy instead of forwarding another attachment.',next:'Add the current checklist link to the project notes',who:'Documentation owner',when:null,why:'Forwarded attachments had left two competing versions.'},
+        {name:'One checklist, two versions',line:'A new teammate found two copies. The team decided to share a link to the current checklist.',next:'Add the link to the notes',who:'Documentation owner',when:null,why:'Forwarded attachments had created conflicting versions.'},
         {name:'Cover during extended leave',line:'Before going on leave, the owner listed an open review but did not name a backup. The coordinator agreed to confirm who would cover it.',next:'Confirm who will cover the open review',who:'Project coordinator',when:'Thursday at 14:00',why:'An open review had no named backup.'},
         {name:'A follow-up for the next product',line:'An earlier project recorded a problem, but not how to check for it again. The incoming project owner proposed adding that check to the new product checklist.',next:'Write down how the new product team should check for the issue',who:'Incoming project owner',when:'Friday at 09:00',why:'The earlier note named the problem but left out the check.'}]
     },
     zh: {
-      label:'交接練習 · 個人示範', title:'如何接手一個專案', sample:'虛構的專案筆記', pilot:'這是個人設計的範例，並非公司工具。',
-      about:'對照筆記與交接草稿。如果沒有日期或負責人，先標成待確認。',
-      modes:['準備交接','從紀錄找答案','比對跨產品經驗'],notebook:'專案工作筆記',source:'原始筆記',product:'產品',output:'整理結果',
-      titles:['長假前，把未完的事交給代理人','剛加入專案，先弄懂當初的決定','把經驗帶進下一個產品'],instructions:['假設你準備休長假。選一則專案筆記和接手的人，整理一份可以和對方核對的摘要。','假設你剛加入這個專案。問問當初為什麼這樣決定，或下次何時追蹤，再看看筆記裡有沒有寫。','選幾則虛構的產品筆記來比對。下一個產品遇到類似情況，可以怎麼做？'],
+      label:'專案共享記憶',
+      about:'只採用原始筆記能支持的資訊，沒寫的內容留待確認。',
+      modes:['整理交接','回查依據','比對經驗'],notebook:'專案筆記',source:'原始筆記',product:'筆記',output:'整理結果',
+      titles:['準備交接摘要','確認筆記怎麼說','找出共通經驗'],instructions:['選一則筆記和接手的人。','選一個問題。沒寫的內容就留待確認。','選至少兩則筆記，看看哪些經驗能沿用。'],
       labels:['下一步','目前負責人','檢視時間','當初這樣決定的原因'],unknown:'未記錄',ownerLabel:'這項工作交給誰？',pick:'選擇接手者',recipients:['新任專案負責人','長假代理人','專案協調窗口'],
       create:'整理交接草稿',handoverTitle:'交接草稿，待雙方確認',newOwner:'預計接手的人',question:'想問什麼？',questions:['下一步要做什麼？','現在由誰負責？','什麼時候要檢視？','當初為什麼這樣決定？'],
       cite:'答案依據',notFound:'這則筆記沒寫檢視時間，排進行事曆前要先問負責人。',missing:'筆記沒有記錄這個時間。',answer:'根據這則筆記的回答',
       compare:'要比對的筆記',generate:'整理經驗建議',lesson:'待確認的經驗',
-      reason:'這個建議只根據你選取的筆記整理。',confirm:'在示範中完成人工確認',reviewed:'已在示範中確認',waiting:'先選至少兩個產品，再整理共通經驗。',human:'這個做法是否適用於下一個產品，仍由專案團隊判斷。',
-      blank:'選好接手者，就能整理一份草稿。',notMeasured:'僅使用虛構資料，未連接即時 AI。',shared:'比對來源',collapse:'關於這個範例',selection:'目前的產品',
+      reason:'建議只根據所選的筆記。',confirm:'確認已讀',reviewed:'已確認',waiting:'先選至少兩則筆記。',human:'團隊決定這個做法是否適用。',
+      blank:'選好接手者，就能整理一份草稿。',shared:'比對來源',collapse:'關於這個範例',selection:'專案筆記',
       notes:[
-        {name:'為什麼改用清單連結？',line:'新加入的成員找到了兩份不同的檢查清單。團隊決定改放最新版連結，不再轉寄附件。',next:'把目前使用的清單連結補進專案筆記',who:'文件負責人',when:null,why:'轉寄附件後留下了兩個版本，無法直接辨認該用哪一份。'},
+        {name:'同一份清單，兩個版本',line:'新同事找到兩份清單。團隊決定改用連結分享最新版。',next:'把連結補進筆記',who:'文件負責人',when:null,why:'轉寄附件留下不同版本，難以分辨哪份才是最新的。'},
         {name:'長假期間，誰接手檢視？',line:'負責人休假前列出了還沒完成的檢視，卻沒寫代理人。專案協調窗口先接下確認代理人的工作。',next:'確認這次檢視由誰代理',who:'專案協調窗口',when:'週四 14:00',why:'這項檢視尚未結案，也還沒有指定代理人。'},
         {name:'留給下一個產品的檢查項目',line:'前一個專案記下了遇到的問題，卻沒記怎麼檢查。新接手的負責人提議把檢查方式加進新產品的清單。',next:'寫清楚新產品團隊該如何檢查這個問題',who:'新任專案負責人',when:'週五 09:00',why:'舊筆記有問題描述，卻沒有可沿用的檢查方式。'}]
     },
     ja: {
-      label:'引き継ぎ · 個人デモ', title:'プロジェクトを引き継ぐ', sample:'架空のプロジェクトメモ', pilot:'個人で作成した例で、勤務先のツールではありません。',
-      about:'メモと下書きを照合します。日付や担当者が不明なら、確認事項として残します。',
-      modes:['引き継ぎを準備','メモから答えを探す','製品間で教訓を比較'],notebook:'プロジェクトノート',source:'元のメモ',product:'製品',output:'整理結果',
-      titles:['長期休暇前に代理担当者に伝える','参加したばかりの案件の経緯を知る','経験を次の製品に生かす'],instructions:['長期休暇を取る前に、メモと引き継ぎ先を選びます。代理担当者と確認するための下書きを作ってみてください。','新しく担当になったつもりで、判断の理由や次の確認日を尋ねてください。メモに答えがあるかを確かめます。','架空の製品メモを選んで比較します。次の製品で同じ見落としを防ぐには、何を記録すればよいでしょうか。'],
+      label:'プロジェクトの共有メモ',
+      about:'元のメモで裏付けられる情報だけを使い、未記載の点は確認事項とします。',
+      modes:['引き継ぎ案','根拠を確認','メモを比較'],notebook:'共有メモ',source:'元のメモ',product:'メモ',output:'整理結果',
+      titles:['引き継ぎをまとめる','記録を確認する','教訓を見つける'],instructions:['メモと引き継ぎ先を選びます。','質問を選びます。記載がなければ未確認のままにします。','メモを2つ以上選び、活用できる教訓を探します。'],
       labels:['次にすること','現在の担当者','確認日時','判断の理由'],unknown:'記載なし',ownerLabel:'誰に引き継ぎますか？',pick:'引き継ぎ先を選択',recipients:['新しい案件担当者','休暇中の代理担当者','プロジェクト調整担当'],
       create:'引き継ぎメモの下書きを作成',handoverTitle:'引き継ぎ案・要確認',newOwner:'引き継ぎ先の候補',question:'質問',questions:['次に何をする？','今の担当者は誰？','いつ確認する？','なぜそう判断した？'],
       cite:'回答の根拠',notFound:'このメモに確認日時はありません。予定を入れる前に担当者に確認してください。',missing:'メモに確認日時の記載はありません。',answer:'メモに基づく回答',
       compare:'比較するメモ',generate:'教訓の候補をまとめる',lesson:'教訓の候補',
-      reason:'選んだメモだけを根拠にした提案です。',confirm:'デモ内で確認済みにする',reviewed:'デモ内で確認済み',waiting:'2つ以上の製品を選ぶと教訓の候補をまとめられます。',human:'次の製品にも当てはまるかは、プロジェクトチームが判断します。',
-      blank:'引き継ぎ先を選ぶと下書きを作成できます。',notMeasured:'架空のデータのみを使用。AI への接続はありません。',shared:'照合したメモ',collapse:'この例について',selection:'選択中の製品',
+      reason:'選んだメモに基づく提案です。',confirm:'確認済みにする',reviewed:'確認済み',waiting:'メモを2つ以上選んでください。',human:'教訓を生かせるかどうかはチームで判断します。',
+      blank:'引き継ぎ先を選ぶと下書きを作成できます。',shared:'照合したメモ',collapse:'この例について',selection:'共有メモ',
       notes:[
-        {name:'チェックリストをリンクで共有する理由',line:'新しく参加したメンバーが、異なる版のチェックリストを見つけました。チームは添付ファイルを転送せず、最新版のリンクを共有することにしました。',next:'現行のチェックリストへのリンクを案件メモに追加する',who:'文書担当者',when:null,why:'添付ファイルの転送で複数の版が残り、使うべき版を判別できなかったため。'},
+        {name:'同じチェックリストが2種類',line:'新しいメンバーが異なる版を見つけ、チームは最新版のリンクを共有することにしました。',next:'メモにリンクを追加する',who:'文書担当者',when:null,why:'添付ファイルの転送で複数の版が残ったため。'},
         {name:'休暇中のレビュー担当',line:'長期休暇に入る担当者が未完了のレビューを記録しましたが、代理担当者を指定していませんでした。調整担当が引き継ぎ先を確認することにしました。',next:'レビューの代理担当者を確認する',who:'プロジェクト調整担当',when:'木曜 14:00',why:'レビューが未完了で、休暇中の担当者が決まっていなかったため。'},
         {name:'次の製品に残す確認方法',line:'前の案件には問題の記録はありましたが、確認方法は残っていませんでした。新しい担当者は、その方法を次の製品のチェックリストに加えることを提案しました。',next:'次の製品で同じ問題を確認する方法を明記する',who:'新しい案件担当者',when:'金曜 09:00',why:'前の案件では問題だけが記録され、確認方法が抜けていたため。'}]
     }
@@ -74,17 +74,17 @@
     const key=host.dataset.assistantLang!==undefined ? host.dataset.assistantLang : null;
     const previous=mounts.get(host);
     // Keep the visitor's place when only the language changes.
-    const state=previous?previous.state:{mode:'handover',note:0,owner:'',ready:false,question:0,chosen:new Set([0,1,2]),generated:false,reviewed:false};
+    const state=previous?previous.state:{mode:'answer',note:0,owner:'',ready:false,question:3,chosen:new Set([0,1,2]),generated:false,reviewed:false};
     if(previous)previous.destroy();
     const root=cell('pa-exhibit');root.lang={en:'en',zh:'zh-Hant',ja:'ja'}[lang];
-    const top=cell('pa-head'),ident=cell('pa-ident');add(ident,cell('pa-label',c.label,'span'),cell('pa-title',c.title,'h3'));
-    add(top,ident,cell('pa-sample',c.sample,'span'));const bar=group('pa-modes',c.label),area=cell('pa-workspace'),footer=cell('pa-foot');
-    const detail=cell('pa-implementation',undefined,'details');add(detail,cell('',c.collapse,'summary'),cell('',c.about+' '+c.pilot,'p'));
-    add(footer,detail,cell('pa-disclosure',c.notMeasured,'p'));add(root,top,bar,area,footer);host.replaceChildren(root);host.dataset.assistantLang=lang;
+    // Start with the decision behind the first note, then let visitors build on it.
+    const bar=group('pa-modes',c.label),area=cell('pa-workspace'),footer=cell('pa-foot');
+    const detail=cell('pa-implementation',undefined,'details');add(detail,cell('',c.collapse,'summary'),cell('',c.about,'p'));
+    add(footer,detail);add(root,bar,area,footer);host.replaceChildren(root);host.dataset.assistantLang=lang;
     const primary=(text,action,disabled=false)=>{const b=btn(text,'paAction',action);b.classList.add('pa-primary');b.disabled=disabled;return b;};
     const values=n=>[n.next,n.who,n.when,n.why];
     function render(focus){
-      bar.replaceChildren(...modes.map((m,i)=>btn(c.modes[i],'assistantMode',m,m===state.mode)));
+      bar.replaceChildren(...['answer','handover','lessons'].map(m=>btn(c.modes[modes.indexOf(m)],'assistantMode',m,m===state.mode)));
       const m=modes.indexOf(state.mode),n=c.notes[state.note],desk=cell('pa-desk'),book=cell('pa-book');
       const caption=cell('pa-caption'),spine=cell('pa-bookicon');spine.setAttribute('aria-hidden','true');add(caption,spine,cell('',c.notebook,'span'));
       add(book,caption);
@@ -97,7 +97,7 @@
           add(b,cell('pa-check',state.chosen.has(i)?'✓':'＋','span'),add(cell('pa-mini'),code(noteCode(i)+' / '+c.product+' '+products[i]),cell('pa-miniTitle',note.name,'strong'),cell('pa-miniBody',note.line,'span')));add(picks,b);
         });add(book,picks);
       }
-      add(desk,cell('pa-kicker',c.output,'span'),cell('pa-desk-title',c.titles[m],'h4'),cell('pa-instruction',c.instructions[m],'p'));
+      add(desk,cell('pa-kicker',c.output,'span'),cell('pa-desk-title pa-title',c.titles[m],'h3'),cell('pa-instruction',c.instructions[m],'p'));
       if(m===0){
         const label=cell('pa-controlLabel',c.ownerLabel,'label'),select=cell('pa-select',undefined,'select');select.dataset.paOwner='';add(select,new Option(c.pick,''));
         c.recipients.forEach((person,i)=>add(select,new Option(person,String(i))));select.value=state.owner;add(label,select);add(desk,label,primary(c.create,'build',state.owner===''));
@@ -106,7 +106,7 @@
       }else if(m===1){
         const label=cell('pa-controlLabel',c.question,'label'),select=cell('pa-select',undefined,'select');select.dataset.paQuestion='';c.questions.forEach((q,i)=>add(select,new Option(q,String(i))));select.value=String(state.question);add(label,select);add(desk,label);
         const result=cell('pa-result');result.dataset.paResult='answer';result.setAttribute('role','status');const answer=values(n)[state.question];
-        add(result,strip(c.answer,answer??c.notFound),add(cell('pa-source-line'),code(noteCode(state.note)),cell('',c.cite+' · '+(answer?c.labels[state.question]+': '+answer:c.missing),'span')));add(desk,result);
+        add(result,strip(c.answer,answer??c.notFound),add(cell('pa-source-line'),code(noteCode(state.note)),cell('',c.cite+' · '+(answer?c.labels[state.question]:c.missing),'span')));add(desk,result);
       }else{
         const enough=state.chosen.size>=2;add(desk,primary(c.generate,'generate',!enough));
         const result=cell(state.generated?'pa-result':'pa-placeholder');result.dataset.paResult='lessons';result.setAttribute('role','status');

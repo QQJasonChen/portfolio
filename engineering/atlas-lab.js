@@ -7,8 +7,8 @@
   const t = (en,zh,ja) => ({en,zh,ja}[lang] || en);
   const strings = () => ({
     headline:t('Try the workflow.','親手走一次流程。','ワークフローを体験する。'),
-    intro:t('Three short reconstructions. Make a decision in each and see what the next person receives.','三段互動重建。做一個決定，看看下一個接手的人會收到什麼。','3つの短い再現デモです。判断を一つ下し、次の担当者に何が渡るかを見てください。'),
-    tabs:[t('Course production','課程製作','講座制作'),t('Assignment review','作業回饋','課題レビュー'),t('Product handovers','產品交接','製品間の引き継ぎ')],
+    intro:t('Try a decision in each of these fictional examples.','用虛構範例練習做決定。','架空の事例で判断を試してみましょう。'),
+    tabs:[t('Course production','課程製作','講座制作'),t('Assignment review','作業回饋','課題レビュー'),t('Project memory','專案記憶','共有メモ')],
     sample:t('Fictional sample data','虛構示意資料','架空のサンプルデータ'),
     reset:t('Start over','重新開始','最初から'),
     work:t('QQ’s role','QQ 的角色','QQの担当'),
@@ -22,9 +22,9 @@
     [t('Keep the learner’s context beside the work','批作業時，學員脈絡就在旁邊','提出物の隣に学習者の背景を置く'),
      t('Assignments used to arrive in messages. Open one sample submission, choose a feedback focus, then return a note the learner can act on.','以前的作業散在訊息裡。打開一份示意作業，選擇回饋重點，再交回一則學員能採取行動的建議。','課題は以前、メッセージで届いていました。サンプルの提出物を開き、講評の観点を選んで学習者に返します。'),
      t('Worked with an independent instructor to build a Notion submission form and review queue, connect learner context to feedback, and hand over operating instructions.','與獨立講師一起建置 Notion 繳交表單和待審清單，把學員脈絡與回饋放回同一筆紀錄，並交付操作說明。','独立講師とNotionの提出フォームとレビュー待ち一覧を作り、学習者の背景と講評を同じレコードにまとめ、運用手順を引き渡しました。')],
-    [t('What should the next product inherit?','下一個產品該繼承什麼經驗？','次の製品に何を引き継ぐか'),
-     t('Read the fictional notes and decide which lesson might apply to another example.','閱讀虛構筆記，判斷哪些經驗可以用在別的範例。','架空のメモを読み、別の例にも使えそうな教訓を検討します。'),
-     t('I designed a browser exercise that separates recorded facts from suggestions. No employer data or systems are involved.','我用虛構情境製作瀏覽器練習，將已記錄的事實和建議分開，不使用公司資料或系統。','記録された事実と提案を分けるブラウザ演習を作りました。勤務先のデータやシステムは使いません。')]
+    [t('Shared Project Memory','專案共享記憶','プロジェクトの共有メモ'),
+     t('Which lesson could help the next team?','哪些經驗能留給下一個團隊？','次のチームにどんな教訓を残せますか。'),
+     t('I separated recorded facts from suggestions. No company data or live AI.','我把已知事實和建議分開，不用公司資料或即時 AI。','記録と提案を分けました。勤務先のデータやリアルタイムの AI は使いません。')]
   ];
   const icons = {
     sheet:'<path d="M5 3.5h11l3 3v14H5z"/><path d="M15 3.5v4h4M8 11h8m-8 3h8m-8 3h5"/>',
