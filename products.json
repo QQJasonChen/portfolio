@@ -240,8 +240,8 @@
     {
       "n": "01",
       "title": "Adoption is the only test that counts",
-      "body": "At work I kept watching the team lose hours to a manual analysis step nobody had questioned. Nobody asked me to fix it and I had no authority to make anyone change how they worked. I built the tool and let it compete with the spreadsheet on its own merits.",
-      "evidence": "Twenty-plus engineers moved to it and stayed. That is a harder test than shipping to strangers: a colleague can walk to your desk, tell you it is worse than what they had, and go back. Rollout is not a launch date, it is the point where people stop doing it the old way.",
+      "body": "When I design a vocabulary app, I ask whether someone can recognize the word in a conversation, not just on a flashcard.",
+      "evidence": "In Tango, learners can hear a word in a short clip and open a sentence breakdown to see why it fits.",
       "proof": []
     },
     {

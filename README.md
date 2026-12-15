@@ -1,13 +1,13 @@
 # Qing-Qi Chen — Selected work
 
-I work in semiconductor project integration at ASML and build AI-assisted workflows and products. Choose a portfolio for the role you are considering:
+I work in semiconductor project integration. The independent products and examples below are my own portfolio work. Choose a portfolio for the role you are considering:
 
 | Portfolio | Start here | 日本語 | 繁體中文 |
 | --- | --- | --- | --- |
-| Semiconductor engineering, NPI & AI implementation | [Engineering portfolio](https://qqjasonchen.github.io/portfolio/engineering/) | [工程・導入事例](https://qqjasonchen.github.io/portfolio/engineering/?lang=ja) | [工程與 AI 導入](https://qqjasonchen.github.io/portfolio/engineering/?lang=zh) |
+| Semiconductor engineering & independent AI projects | [Engineering portfolio](https://qqjasonchen.github.io/portfolio/engineering/) | [工程・導入事例](https://qqjasonchen.github.io/portfolio/engineering/?lang=ja) | [工程與 AI 導入](https://qqjasonchen.github.io/portfolio/engineering/?lang=zh) |
 | Solutions consulting, customer enablement & public teaching | [Engineering + creator portfolio](https://qqjasonchen.github.io/portfolio/creator/) | [導入・発信事例](https://qqjasonchen.github.io/portfolio/creator/?lang=ja) | [工程與公開教學](https://qqjasonchen.github.io/portfolio/creator/?lang=zh) |
 
-Both versions include a working Product Assistant demonstration using fictional notes, not an ASML system or company data. The creator edition also includes a public Mandarin Notion AI walkthrough. [Browse the original product collection](https://qqjasonchen.github.io/portfolio/).
+Both versions include a fictional handover exercise. It runs locally in the browser and does not use any employer’s systems or records. The creator edition also includes a public Mandarin Notion AI walkthrough. [Browse the original product collection](https://qqjasonchen.github.io/portfolio/).
 
 ---
 

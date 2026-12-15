@@ -23,8 +23,8 @@
      t('Assignments used to arrive in messages. Open one sample submission, choose a feedback focus, then return a note the learner can act on.','以前的作業散在訊息裡。打開一份示意作業，選擇回饋重點，再交回一則學員能採取行動的建議。','課題は以前、メッセージで届いていました。サンプルの提出物を開き、講評の観点を選んで学習者に返します。'),
      t('Worked with an independent instructor to build a Notion submission form and review queue, connect learner context to feedback, and hand over operating instructions.','與獨立講師一起建置 Notion 繳交表單和待審清單，把學員脈絡與回饋放回同一筆紀錄，並交付操作說明。','独立講師とNotionの提出フォームとレビュー待ち一覧を作り、学習者の背景と講評を同じレコードにまとめ、運用手順を引き渡しました。')],
     [t('What should the next product inherit?','下一個產品該繼承什麼經驗？','次の製品に何を引き継ぐか'),
-     t('Teams keep notes in different formats. Read the notes, assemble a handover, then compare products for a lesson worth reviewing.','團隊記筆記的習慣不同。先看紀錄、整理交接，再跨產品找出值得討論的一條經驗。','チームごとにメモの形式は異なります。記録から引き継ぎをまとめ、製品を横断して次に生かせそうな教訓を抽出します。'),
-     t('Piloted company-provided Copilot and Microsoft Teams across three products. I set up scheduled prompts and showed colleagues how to prepare a project handover and compare lessons.','我用公司提供的 Copilot 和 Microsoft Teams 在三個產品間試行，設定定時提示，也帶同事練習整理專案交接和比較跨產品經驗。','会社で利用できるCopilotとMicrosoft Teamsを使い、3製品を対象に試行しました。定期プロンプトを設定し、案件の引き継ぎと製品間の教訓の比較を同僚と一緒に試しました。')]
+     t('Read the fictional notes and decide which lesson might apply to another example.','閱讀虛構筆記，判斷哪些經驗可以用在別的範例。','架空のメモを読み、別の例にも使えそうな教訓を検討します。'),
+     t('I designed a browser exercise that separates recorded facts from suggestions. No employer data or systems are involved.','我用虛構情境製作瀏覽器練習，將已記錄的事實和建議分開，不使用公司資料或系統。','記録された事実と提案を分けるブラウザ演習を作りました。勤務先のデータやシステムは使いません。')]
   ];
   const icons = {
     sheet:'<path d="M5 3.5h11l3 3v14H5z"/><path d="M15 3.5v4h4M8 11h8m-8 3h8m-8 3h5"/>',
@@ -60,7 +60,7 @@
     const notes=[t('Update prepared. Who owns the next check?','更新已備妥。下一個檢查由誰負責？','更新を準備済み。次の確認は誰が担当？'),t('Next check: repeat the sample run. Owner not recorded.','下一步：重跑示例。尚未記下負責人。','次はサンプルを再実行。担当は未記入。'),t('Owner listed. Still waiting for the review date.','已有負責人，還在等審查日期。','担当は記載済み。レビュー日を待っている。')];
     const briefs=[t('Confirm the owner before the next check.','進行下一次檢查前，先確認負責人。','次の確認までに担当を決める。'),t('Assign an owner to repeat the sample run.','指派一位負責人重跑示例。','再実行する担当を決める。'),t('Ask the owner to confirm the review date.','請負責人確認審查日期。','担当者にレビュー日の確認を依頼する。')];
     if(s.step===0) return [rail,t('Product notebook','產品工作筆記','製品別メモ'),t('Pick a note to hand over','選一則筆記來交接','引き継ぐメモを選ぶ'),choices(topics,s.choice)+note(notes[s.choice]),btn('advance',t('Assemble handover','整理交接摘要','引き継ぎをまとめる'))];
-    if(s.step===1) return [rail,t('Handover brief','交接摘要','引き継ぎ概要'),topics[s.choice],rows([[t('Source','原始紀錄','元のメモ'),notes[s.choice]],[t('Follow-up','待辦','次の対応'),briefs[s.choice]]]),btn('advance',t('Compare all three','交叉檢視三項產品','3製品を照合する'))];
+    if(s.step===1) return [rail,t('Handover brief','交接摘要','引き継ぎ概要'),topics[s.choice],rows([[t('Source','原始紀錄','元のメモ'),notes[s.choice]],[t('Follow-up','待辦','次の対応'),briefs[s.choice]]]),btn('advance',t('Compare examples','比較範例','例を比較する'))];
     return [rail,t('Candidate lesson','經驗候選','教訓の候補'),t('Carry the owner and next check together','交接時，同時記下負責人和下一個檢查點','担当と次の確認事項をセットで残す'),rows(topics.map((v,i)=>[v,notes[i]]))+note(t('A suggestion for a person to review, not a verified product improvement.','待人員確認的建議，不是已驗證的產品改善。','人が確認するための提案であり、実証済みの製品改善ではありません。')),btn('next',a)];
   }
   function show(focus) {

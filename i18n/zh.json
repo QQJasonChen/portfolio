@@ -204,8 +204,8 @@
   "approach": [
     {
       "title": "採用率是唯一算數的檢驗",
-      "body": "在公司裡，我一直看著團隊把時間耗在一個沒人質疑過的手動分析步驟上。沒有人要求我去修它，我也沒有權力叫任何人改變工作方式。我把工具做出來，讓它憑本事去跟試算表競爭。",
-      "evidence": "二十幾位工程師改用它，而且留下來了。那是比出貨給陌生人更難的檢驗：同事可以走到你桌前，告訴你這比他原本用的還糟，然後掉頭回去。推行不是一個上線日期，而是人們不再用舊方法做事的那一刻。"
+      "body": "做單字 App 時，我在意的是：離開單字卡，在對話裡聽到這個詞，還能認出來嗎？",
+      "evidence": "以 Tango 為例，學習者可以先看短片、聽單字在句子裡的用法，再打開逐句解析。"
     },
     {
       "title": "我最得意的功能，被真實使用證明是錯的",
@@ -363,8 +363,8 @@
     "clientwork.items.1.stack.2": "795f417fc1",
     "clientwork.items.1.stack.3": "7bfbfd98ec",
     "approach.0.title": "97d1cbf5b9",
-    "approach.0.body": "572db0e014",
-    "approach.0.evidence": "5bf60ecc10",
+    "approach.0.body": "4b69f9396c",
+    "approach.0.evidence": "ea6a6ea213",
     "approach.1.title": "05aef1fd92",
     "approach.1.body": "039695fd73",
     "approach.1.evidence": "9c8ad07996",
