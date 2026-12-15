@@ -264,11 +264,24 @@
         <p class="pd-verified">${say('I worked with AI coding agents on the server. Codex lists six read-only tools. The export path is separate and user-initiated.','我和 AI 開發代理協作實作伺服器。Codex 可以列出六個唯讀工具，寫入則必須由使用者另行啟動。')}</p>
       </figure>`;
     }
+    const standalone=root.tagName==='MAIN';
+    const titleTag=standalone?'h1':'h2';
+    const assistant=root.dataset.profile?root.dataset.profile+'?lang='+lang+'#assistant':'#assistant';
+    function productLink(key,anchor){
+      const params=new URLSearchParams(location.search);
+      params.delete('view');
+      params.set('product',key);
+      params.set('lang',lang);
+      return '?'+params+'#'+anchor;
+    }
     function techPanel(item){
       const e=engineering[item.key];
       return `<section class="pd-tech" aria-labelledby="pd-decision">
-        <p class="ey">${say('Engineering notes','技術拆解')} · ${t(item.name)}</p>
-        <h3 id="pd-decision">${t(e.decision)}</h3>
+        <div class="pd-notes-head">
+          <p class="ey">${say('Engineering notes','技術拆解')} · ${t(item.name)}</p>
+          <a data-jump="pd-stage" data-key="${item.key}" href="${productLink(item.key,'pd-stage')}">${say('View demo','看操作範例')} ↑</a>
+        </div>
+        <h3 id="pd-decision" tabindex="-1">${t(e.decision)}</h3>
         <ol class="pd-route">${t(e.path).map((text,i)=>`<li><small>0${i+1}</small>${text}</li>`).join('')}</ol>
         ${item.key==='tingzhai'?integrationDiagram():''}
         <div class="pd-detail">${e.detail.map(d=>`<article><h4>${d[zh?1:0]}</h4><p>${d[zh?3:2]}</p></article>`).join('')}</div>
@@ -280,15 +293,21 @@
     root.innerHTML=`
       <div class="wrap pd-inner">
         <header class="pd-heading"><div><p class="ey">${say('Independent work · 09 projects','獨立作品 · 09 個專案')}</p>
-          <h2 id="products-title">${say('Engineering overview','工程技術總覽')}</h2></div>
-          <p>${say('I design the workflows, build with AI coding agents and test the results. Explore the decisions behind my web and iOS products.','從工作流程、AI 協作開發到實際測試，這裡整理了我做網頁和 iOS 產品時的工程取捨。')}</p></header>
+          <${titleTag} id="products-title">${say('Engineering overview','工程技術總覽')}</${titleTag}></div>
+          <div class="pd-intro">
+            <p>${say('I build and test web and iOS products with AI coding agents. In my podcast app TingZhai, AI can find a clip. Only the listener can export it to Notion.','我和 AI 開發代理協作，設計並測試網頁與 iOS 產品。在聽摘，AI 能查詢摘錄，只有聽眾能決定是否匯出到 Notion。')}</p>
+            <nav aria-label="${say('Featured engineering cases','精選工程案例')}">
+              <a data-jump="pd-decision" data-key="tingzhai" href="${productLink('tingzhai','pd-decision')}">${say('MCP data flow','聽摘 MCP 資料流')} ↓</a>
+              ${!standalone||root.dataset.profile?`<a class="pd-handover" href="${assistant}">${say('ASML handover pilot','ASML 交接助手')} →</a>`:''}
+            </nav>
+          </div></header>
         ${metrics()}
         <div class="pd-workbench">
           <div class="pd-directory">
             <div class="pd-caption"><span>${say('Product & platform','產品與平台')}</span><span>${say('Engineering decision','工程取捨')}</span></div>
             ${matrix()}
           </div>
-          <div id="pd-stage"></div>
+          <div id="pd-stage" tabindex="-1"></div>
         </div>
         <div class="pd-tech-host"></div>
         <dialog class="pd-viewer" aria-label="${say('Product images','產品圖片')}">
@@ -341,7 +360,7 @@
       stage.innerHTML=`
         <div class="pd-preview-heading">
           <strong>${t(p.name)}</strong>
-          <a class="pd-read" href="#pd-decision">${say('Engineering notes','工程拆解')} ↓</a>
+          <a class="pd-read" data-jump="pd-decision" data-key="${p.key}" href="${productLink(p.key,'pd-decision')}">${say('Engineering notes','工程拆解')} ↓</a>
         </div>
         <div class="pd-art ${app?'':'pd-web'}">
           <div class="pd-photos">${gallery}</div>
@@ -374,16 +393,13 @@
       if(!root.isConnected||!item||viewer.open)return;
       if(current!==item){current=item;render()}
       if(!persist)return;
-      const url=new URL(location.href);
-      url.searchParams.delete('view');
-      url.searchParams.set('product',item.key);
-      url.searchParams.set('lang',lang);
-      url.hash='products';
-      history.replaceState(null,'',url.href);
+      history.replaceState(null,'',productLink(item.key,'products'));
     }
     for(const row of root.querySelectorAll('[data-product]')){
       const activate=()=>select(byKey(row.dataset.product),false);
-      row.onpointerenter=e=>{
+      // A stationary pointer can enter a new row when the visitor scrolls.
+      // Only deliberate mouse movement should replace the selected case.
+      row.onpointermove=e=>{
         clearTimeout(pending);
         if(e.pointerType==='mouse'&&!compact())pending=setTimeout(activate,180);
       };
@@ -399,6 +415,16 @@
       };
     }
     root.onclick=e=>{
+      const jump=e.target.closest('[data-jump]');
+      if(jump&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+        e.preventDefault();
+        select(byKey(jump.dataset.key),false);
+        history.replaceState(null,'',jump.getAttribute('href'));
+        const target=q('#'+jump.dataset.jump);
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+        return;
+      }
       const b=e.target.closest('button');
       if(!b){if(e.target===viewer)viewer.close();return}
       const d=b.dataset;
@@ -417,6 +443,10 @@
       }
     };
     render();
+    if(standalone && ['#pd-decision','#pd-stage'].includes(location.hash)){
+      const target=q(location.hash);
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
   }
   window.ProductDemos={mount};
 })();
