@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>Case study — Grading speech you cannot hear · QQ Chen</title>
 <meta name="description" content="An AI scoring feature was reporting pronunciation errors it had no way to detect. How I found it, what I changed, and why the fix started in the UI copy rather than the model.">
 <meta property="og:title" content="Grading speech you cannot hear — an AI case study">
@@ -10,18 +12,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.92em' font-size='88'>◆</text></svg>">
 <style>
   :root{
-    --bg:#08090c; --surface:#101218; --line:#1e222c; --line-2:#2b3140;
-    --ink:#f7f8fa; --ink-2:#9aa2b3; --ink-3:#636b7e;
-    --accent:#ff7a2f; --accent-bg:rgba(255,122,47,.1);
-    --bad:#e0574f; --bad-bg:rgba(224,87,79,.09);
-    --good:#35b869; --good-bg:rgba(53,184,105,.09);
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#fdfcfa; --surface:#fff; --line:#eae7e1; --line-2:#d8d4cc;
-      --ink:#0d0f14; --ink-2:#4b5162; --ink-3:#828998;
-      --accent:#cf4a13; --accent-bg:rgba(207,74,19,.07);
-      --bad:#b4362e; --bad-bg:rgba(180,54,46,.06);
-      --good:#1c8347; --good-bg:rgba(28,131,71,.06); }
+    color-scheme:only light;
+    --bg:#fff; --surface:#f6f7f8; --line:#dce1e4;
+    --ink:#202932; --ink-2:#52606a; --ink-3:#5d6871;
+    --accent:#155b57;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -52,14 +46,13 @@
   p{margin:0 0 18px;color:var(--ink-2)}
   strong{color:var(--ink);font-weight:700}
 
-  .callout{margin:26px 0;padding:18px 20px;border-radius:12px;font-size:16px;line-height:1.62}
-  .callout.bad{background:var(--bad-bg);border-left:3px solid var(--bad)}
-  .callout.good{background:var(--good-bg);border-left:3px solid var(--good)}
-  .callout.key{background:var(--accent-bg);border-left:3px solid var(--accent);
-    font-size:18px;font-weight:600;color:var(--ink)}
+  .callout{margin:26px 0;padding:18px 20px;border-radius:12px;font-size:16px;line-height:1.62;
+    background:var(--surface);border-left:3px solid var(--accent)}
+  .callout.bad{border-left-color:var(--ink-2)}
+  .callout.key{font-size:18px;font-weight:600;color:var(--ink)}
   .callout b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;
     text-transform:uppercase;margin-bottom:6px}
-  .callout.bad b{color:var(--bad)} .callout.good b{color:var(--good)}
+  .callout.bad b{color:var(--ink-2)} .callout.good b{color:var(--accent)}
 
   .prob{border:1px solid var(--line);border-radius:12px;padding:0;margin:22px 0;overflow:hidden}
   .prob .h{padding:13px 18px;background:var(--surface);border-bottom:1px solid var(--line);
