@@ -1,6 +1,39 @@
 // The text and answers in this exhibit are local examples, never calls to the apps.
 (() => {
   'use strict';
+  /* Tool marks: Lobe Icons, https://lobehub.com/icons
+     @lobehub/icons-static-svg 1.102.0 (Notion 1.104.0)
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  */
+  const marks={
+  "gemini": "<svg aria-hidden=\"true\" focusable=\"false\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"#3186FF\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-0-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-1-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-2-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-0-_R_0_\" x1=\"7\" x2=\"11\" y1=\"15.5\" y2=\"12\"><stop stop-color=\"#08B962\"></stop><stop offset=\"1\" stop-color=\"#08B962\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-1-_R_0_\" x1=\"8\" x2=\"11.5\" y1=\"5.5\" y2=\"11\"><stop stop-color=\"#F94543\"></stop><stop offset=\"1\" stop-color=\"#F94543\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-2-_R_0_\" x1=\"3.5\" x2=\"17.5\" y1=\"13.5\" y2=\"12\"><stop stop-color=\"#FABC12\"></stop><stop offset=\".46\" stop-color=\"#FABC12\" stop-opacity=\"0\"></stop></linearGradient></defs></svg>",
+  "codex": "<svg aria-hidden=\"true\" focusable=\"false\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19.503 0H4.496A4.496 4.496 0 000 4.496v15.007A4.496 4.496 0 004.496 24h15.007A4.496 4.496 0 0024 19.503V4.496A4.496 4.496 0 0019.503 0z\" fill=\"#fff\"></path><path d=\"M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388zm3.482 10.565a.637.637 0 000 1.272h3.636a.637.637 0 100-1.272h-3.636zM8.462 9.23a.637.637 0 00-1.106.631l1.272 2.224-1.266 2.136a.636.636 0 101.095.649l1.454-2.455a.636.636 0 00.005-.64L8.462 9.23z\" fill=\"url(#lobe-icons-codex-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-codex-_R_0_\" x1=\"12\" x2=\"12\" y1=\"3\" y2=\"21\"><stop stop-color=\"#B1A7FF\"></stop><stop offset=\".5\" stop-color=\"#7A9DFF\"></stop><stop offset=\"1\" stop-color=\"#3941FF\"></stop></linearGradient></defs></svg>",
+  "notion": "<svg aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" fill-rule=\"evenodd\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M15.257.055l-13.31.98C.874 1.128.5 1.83.5 2.667v14.559c0 .654.233 1.213.794 1.96l3.129 4.06c.513.653.98.794 1.962.745l15.457-.932c1.307-.093 1.681-.7 1.681-1.727V4.954c0-.53-.21-.684-.829-1.135l-.106-.078L18.34.755c-1.027-.746-1.45-.84-3.083-.7zm-8.521 4.63c-1.263.086-1.549.105-2.266-.477L2.647 2.76c-.186-.187-.092-.42.375-.466l12.796-.933c1.074-.094 1.634.28 2.054.606l2.195 1.587c.093.047.326.326.047.326l-13.216.794-.162.01zM5.263 21.193V7.287c0-.606.187-.886.748-.933l15.176-.886c.515-.047.748.28.748.886v13.81c0 .609-.093 1.122-.934 1.168l-14.523.84c-.842.047-1.215-.232-1.215-.98zm14.338-13.16c.093.422 0 .842-.422.89l-.699.139v10.264c-.608.327-1.168.513-1.635.513-.747 0-.934-.232-1.495-.932l-4.576-7.185v6.952l1.448.327s0 .84-1.169.84l-3.221.186c-.094-.187 0-.654.327-.747l.84-.232V9.853L7.832 9.76c-.093-.42.14-1.026.794-1.073l3.456-.232 4.763 7.279v-6.44l-1.214-.14c-.094-.513.28-.887.747-.933l3.223-.187z\"></path></svg>",
+  "claudecode": "<svg aria-hidden=\"true\" focusable=\"false\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z\" fill=\"#D97757\" fill-rule=\"evenodd\"></path></svg>",
+  "grok": "<svg aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" fill-rule=\"evenodd\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815\"></path></svg>"
+};
+  const mark=(key,id)=>marks[key].replaceAll('_R_0_',id);
+  const agentKeys=['claudecode','codex','gemini','grok'];
   const base='editions/showcase/';
   const apple=id=>'https://apps.apple.com/tw/app/id'+id;
   const items=[
@@ -301,30 +334,34 @@
         return `<figure><figcaption>${caption}</figcaption><img loading="lazy" width="390" height="844" src="${window.showcaseAssets?.[src]||src}" alt="${side==='before'?say('Original demo: a single incident timeline.','原版示範：只有一條事件時間軸。'):say('Revised demo: find an answer, hand over or compare notes.','新版示範：查答案、交接或比較紀錄。')}"></figure>`;
       };
       return `<details id="agent-workflow"${location.hash==='#agent-workflow'?' open':''}>
-        <summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 9v5M5 22v-6h22v6M16 16v6"/><circle cx="16" cy="6" r="3"/><circle cx="5" cy="25" r="3"/><circle cx="16" cy="25" r="3"/><circle cx="27" cy="25" r="3"/></svg>
-        <span>${say('How I coordinate four AI agents','我怎麼協調四個 AI 助手')} <small>${say('Notion as shared memory','用 Notion 共用記憶、技能與任務脈絡')}</small></span><i aria-hidden="true"></i></summary>
+        <summary><span class="aw-logos" aria-hidden="true">${['notion',...agentKeys].map(k=>mark(k,'strip')).join('')}</span>
+          <span>${say('How I coordinate four AI agents','我怎麼協調四個 AI 助手')} <small>${say('Shared memory in Notion','用 Notion 共用記憶與分工')}</small></span><i aria-hidden="true"></i></summary>
         <div class="aw-body">
           <div class="aw-map">
             <p class="ey">${say('My personal workflow','我的個人工作法')}</p>
-            <h2>${say('I delegate the work and make the final call.','工作可以交接，驗收由我決定。')}</h2>
-            <div class="aw-owner"><b>QQ</b><span>${say('I set the goal. When a task comes back, I check the evidence before I accept it or ask for changes.','我定義目標、核對證據，再決定通過或退回修改。')}</span></div>
-            <div class="aw-hub">
-              <strong>Notion</strong><dl>${records.map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
-            </div>
-            <svg class="aw-branches" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V15M50 32V22Q50 15 57 15H343Q350 15 350 22V32"/><path class="aw-inner" d="M150 32V15M250 32V15"/></svg>
-            <div class="aw-roles" role="group" aria-label="${say('Explore typical roles','查看常見分工')}">
-              ${roles.map(([name,job],i)=>`<button type="button" aria-controls="aw-role" data-role-index="${i}" aria-pressed="${i===0}"><b>${name}</b><span>${job}</span></button>`).join('')}
+            <h2>${say('Four tools, one shared record','四個助手，共用一份任務紀錄')}</h2>
+            <div class="aw-network" data-active="0">
+              <svg class="aw-wire" viewBox="0 0 600 260" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M125 54H210C255 54 220 130 285 130"/><path d="M475 54H390C345 54 380 130 315 130"/>
+                <path d="M125 206H210C255 206 220 130 285 130"/><path d="M475 206H390C345 206 380 130 315 130"/>
+              </svg>
+              <div class="aw-hub">${mark('notion','center')}<b>Notion</b><span>${say('Shared memory','共用記憶')}</span></div>
+              <div class="aw-roles" role="group" aria-label="${say('Select an agent to see its role','選一位助手看分工')}">
+                ${roles.map(([name,job],i)=>`<button type="button" aria-controls="aw-role" data-role-index="${i}" aria-pressed="${i===0}">${mark(agentKeys[i],'map')}<b>${name}</b><span>${job}</span></button>`).join('')}
+              </div>
             </div>
             <p id="aw-role" aria-live="polite" aria-atomic="true"><b>${roles[0][0]}</b> · ${roles[0][2]}</p>
           </div>
           <div class="aw-example">
-            <p class="ey">${say('What I review · Portfolio example','我怎麼驗收 · 作品集實例')}</p>
-            <h3>${say('Can I find all three actions on a phone?','手機第一屏看得到三個操作嗎？')}</h3>
-            <div class="aw-proof">
-              ${proof('before',say('Before','修改前'))}${proof('after',say('After','修改後'))}
-            </div>
-            <p>${say('At 390 px, all three choices are visible without scrolling: find an answer, prepare a handover or compare notes.','在 390 像素寬的畫面上，現在不用捲動就能選擇查答案、交接或比較紀錄。')}</p>
-            ${!standalone||root.dataset.profile?`<a href="${assistant}">${say('Try the handover demo','試用交接示範')} →</a>`:''}
+            <p class="ey">${say('Inside Notion','Notion 共用紀錄')}</p>
+            <h3>${say('What travels with a task','每次交接，留下什麼？')}</h3>
+            <dl>${records.map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
+            <div class="aw-owner"><b>QQ</b><span>${say('I review the evidence and accept the work or send it back.','我核對證據，再決定通過或退回修改。')}</span></div>
+            <details class="aw-history"><summary>${say('See a mobile review','看手機版的驗收範例')}</summary>
+              <div class="aw-proof">${proof('before',say('Before','修改前'))}${proof('after',say('After','修改後'))}</div>
+              <p>${say('In this earlier test, I checked that all three actions fit on a 390 px screen.','這是先前版本的實測：確認 390 像素寬的畫面上看得到三個操作。')}</p>
+            </details>
+            ${!standalone||root.dataset.profile?`<a href="${assistant}">${say('Try a fictional handover','試試虛構的交接情境')} →</a>`:''}
           </div>
         </div>
       </details>`;
@@ -369,7 +406,7 @@
             ${standalone?`<p>${say('I started in technical support in Japan, then moved into D&amp;E imaging in the Netherlands. In CS NPI, I work with local teams to clarify equipment issues and coordinate next steps with engineering.','我從日本的技術支援轉到荷蘭做 D&E 成像設計。現在我在 CS NPI 和在地團隊釐清設備問題，協調工程團隊確認下一步。')}</p>
             <p>${say('For AI diagnostics, I want engineers to be able to check an answer against its source.','我關心的是：AI 協助診斷時，工程師能不能回到原始紀錄核對答案？')}</p>`:`<p>${say('I build and test web and iOS products with AI coding agents. In my podcast app TingZhai, AI can find a clip. Only the listener can export it to Notion.','我和 AI 開發代理協作，設計並測試網頁與 iOS 產品。在聽摘，AI 能查詢摘錄，只有聽眾能決定是否匯出到 Notion。')}</p>`}
             ${!standalone||root.dataset.profile?`<nav aria-label="${say('Featured engineering cases','精選工程案例')}">
-              <a class="pd-handover" href="${assistant}">${say('Project memory demo','專案記憶示範')} →</a>
+              <a class="pd-handover" href="${assistant}">${say('Try a handover','試試專案交接')} →</a>
               <a class="pd-career" href="${profileLink('career')}">${say('Career','工程經歷')} →</a>
               <a class="pd-client" href="${profileLink('notion-demo')}">${say('Client work','客戶導入')} →</a>
             </nav>`:''}
@@ -406,6 +443,7 @@
     for(const button of map.querySelectorAll('[data-role-index]')){
       button.onclick=()=>{
         for(const node of map.querySelectorAll('[data-role-index]'))node.setAttribute('aria-pressed',String(button===node));
+        map.querySelector('.aw-network').dataset.active=button.dataset.roleIndex;
         const [name,,detail]=roles[button.dataset.roleIndex];
         q('#aw-role').innerHTML=`<b>${name}</b> · ${detail}`;
       };

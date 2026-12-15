@@ -1,138 +1,181 @@
-// Isolated exhibit: all note content and output are fictional, deterministic and local.
+// Standalone, deterministic learning example. Only fictional records, no back end.
 (() => {
   'use strict';
-  const products = ['A','B','C'];
-  const langKey = l => /^zh/.test(l) ? 'zh' : /^ja/.test(l) ? 'ja' : 'en';
-  const strings = {
-    en: {
-      label:'Shared Project Memory',
-      about:'Use only what the notes support. Keep missing details open for review.',
-      modes:['Handover','Find an answer','Compare notes'], notebook:'Project notes', source:'Source note', product:'Note', output:'Review',
-      titles:['Prepare a brief','Check the source','Compare lessons'],instructions:['Pick a note and a recipient.','Choose a question. If the note is silent, leave it open.','Pick at least two notes to find a lesson worth sharing.'],
-      labels:['Next action','Current owner','Review date','Reason for the decision'], unknown:'Not recorded', ownerLabel:'Who will take this on?', pick:'Choose a recipient', recipients:['Incoming project owner','Colleague covering leave','Project coordinator'],
-      create:'Draft handover', handoverTitle:'Handover draft for review', newOwner:'Proposed recipient', question:'Question', questions:['What happens next?','Who owns this now?','When is the review?','Why did the team make this choice?'],
-      cite:'Source', notFound:'This note gives no review date. Ask the owner before putting one on the calendar.', missing:'No review date in this note.', answer:'Answer from this note',
-      compare:'Notes to compare', generate:'Suggest a lesson', lesson:'Candidate lesson',
-      reason:'Based only on the selected notes.', confirm:'Mark reviewed', reviewed:'Reviewed', waiting:'Pick at least two notes.', human:'The team decides whether the lesson applies.',
-      blank:'Choose a recipient to prepare a draft.', shared:'Compared notes', collapse:'About this example', selection:'Project notes',
-      notes:[
-        {name:'One checklist, two versions',line:'A new teammate found two copies. The team decided to share a link to the current checklist.',next:'Add the link to the notes',who:'Documentation owner',when:null,why:'Forwarded attachments had created conflicting versions.'},
-        {name:'Cover during extended leave',line:'Before going on leave, the owner listed an open review but did not name a backup. The coordinator agreed to confirm who would cover it.',next:'Confirm who will cover the open review',who:'Project coordinator',when:'Thursday at 14:00',why:'An open review had no named backup.'},
-        {name:'A follow-up for the next product',line:'An earlier project recorded a problem, but not how to check for it again. The incoming project owner proposed adding that check to the new product checklist.',next:'Write down how the new product team should check for the issue',who:'Incoming project owner',when:'Friday at 09:00',why:'The earlier note named the problem but left out the check.'}]
+  const content={
+    en:{
+      modes:['Check the facts','Hand over','Reuse a lesson'],
+      inputs:'Three people, three clues', output:'Ask the assistant',
+      sources:[
+        ['Reader report · Summary','The reader reported one booking and two emails.'],
+        ['Front desk · Booking record','One room reservation appears for this reader and time slot.'],
+        ['Tester · Sandbox','Resending a confirmation sent another email without creating a reservation.']
+      ],
+      prompts:['Did we book twice?','Why two emails?','What’s next?'],
+      answers:[
+        ['One reservation found.','The desk checked the booking record. Two emails alone do not prove a second booking.',[0,1]],
+        ['We don’t know yet.','A resend could explain it. The test shows what is possible, not what happened to this reader.',[0,2]],
+        ['Check the delivery history.','Ask the messaging team to match the email records to the booking before naming a cause.',[1,2]]
+      ],
+      source:'Trace to note', open:'Still open', gap:'Why the second message was sent.', go:'Prepare a handover',
+      title:'Someone else takes over',handoff:'Handover for review',to:'Who is taking over?',pick:'Choose a teammate',people:['Colleague covering leave','New project owner','Support coordinator'],
+      build:'Draft handover',ready:'Choose a recipient to preview what they will receive. Nothing is sent.',status:'Open · cause unconfirmed',record:'One booking found. Two emails reported.',
+      brief:['Check the delivery history before replying.','Keep the case open until the two messages can be traced.','Ask the messaging team to check the send history.'],
+      labels:['To','Confirmed','Next action','Unresolved'],reuse:'Compare with other projects',
+      compare:'Compare project records', compareHint:'Select at least two projects. Their symptoms may look similar even when the causes differ.',
+      projects:[['Study rooms','Two emails, one reservation found.'],['Equipment loans','Two pickup alerts, one active loan.'],['Workshops','Two confirmations, two separate registrations.']],
+      lessons:{
+        '01':'Count actual bookings or loans separately from notifications. Save both counts in the handover.',
+        '02':'Check how many records exist before merging anything. Two emails can point to one reservation or two registrations.',
+        '12':'Match each alert to its record. Repeated alerts and separate registrations need different responses.',
+        '012':'Before closing a duplicate report, compare message counts with actual records. Never infer the cause from a notification count.'
+      },
+      idea:'A check for the next project', generate:'Suggest a check',human:'A teammate decides whether this check belongs on the next project’s checklist.',done:'Reviewed in this demo',review:'Mark as reviewed',wait:'Pick at least two records.', trace:'Based on', input:'Selected evidence'
     },
-    zh: {
-      label:'專案共享記憶',
-      about:'只採用原始筆記能支持的資訊，沒寫的內容留待確認。',
-      modes:['整理交接','回查依據','比對經驗'],notebook:'專案筆記',source:'原始筆記',product:'筆記',output:'整理結果',
-      titles:['準備交接摘要','確認筆記怎麼說','找出共通經驗'],instructions:['選一則筆記和接手的人。','選一個問題。沒寫的內容就留待確認。','選至少兩則筆記，看看哪些經驗能沿用。'],
-      labels:['下一步','目前負責人','檢視時間','當初這樣決定的原因'],unknown:'未記錄',ownerLabel:'這項工作交給誰？',pick:'選擇接手者',recipients:['新任專案負責人','長假代理人','專案協調窗口'],
-      create:'整理交接草稿',handoverTitle:'交接草稿，待雙方確認',newOwner:'預計接手的人',question:'想問什麼？',questions:['下一步要做什麼？','現在由誰負責？','什麼時候要檢視？','當初為什麼這樣決定？'],
-      cite:'答案依據',notFound:'這則筆記沒寫檢視時間，排進行事曆前要先問負責人。',missing:'筆記沒有記錄這個時間。',answer:'根據這則筆記的回答',
-      compare:'要比對的筆記',generate:'整理經驗建議',lesson:'待確認的經驗',
-      reason:'建議只根據所選的筆記。',confirm:'確認已讀',reviewed:'已確認',waiting:'先選至少兩則筆記。',human:'團隊決定這個做法是否適用。',
-      blank:'選好接手者，就能整理一份草稿。',shared:'比對來源',collapse:'關於這個範例',selection:'專案筆記',
-      notes:[
-        {name:'同一份清單，兩個版本',line:'新同事找到兩份清單。團隊決定改用連結分享最新版。',next:'把連結補進筆記',who:'文件負責人',when:null,why:'轉寄附件留下不同版本，難以分辨哪份才是最新的。'},
-        {name:'長假期間，誰接手檢視？',line:'負責人休假前列出了還沒完成的檢視，卻沒寫代理人。專案協調窗口先接下確認代理人的工作。',next:'確認這次檢視由誰代理',who:'專案協調窗口',when:'週四 14:00',why:'這項檢視尚未結案，也還沒有指定代理人。'},
-        {name:'留給下一個產品的檢查項目',line:'前一個專案記下了遇到的問題，卻沒記怎麼檢查。新接手的負責人提議把檢查方式加進新產品的清單。',next:'寫清楚新產品團隊該如何檢查這個問題',who:'新任專案負責人',when:'週五 09:00',why:'舊筆記有問題描述，卻沒有可沿用的檢查方式。'}]
+    zh:{
+      modes:['查證','交接','跨專案學習'],
+      inputs:'三個人，各留下一條線索',output:'問助手',
+      sources:[['讀者回報摘要','讀者說只訂了一次，卻收到兩封確認信。'],['櫃台查詢','這位讀者在該時段只有一筆自習室預約。'],['測試紀錄','在測試環境重寄確認信，多了一封信，沒有新增預約。']],
+      prompts:['訂了兩次嗎？','為什麼有兩封信？','接下來呢？'],
+      answers:[
+        ['目前只查到一筆預約。','櫃台查過預約紀錄。收到兩封信，不能證明重複預約。',[0,1]],
+        ['原因還不能確定。','重寄是其中一種可能。測試證明它辦得到，不代表這位讀者的信就是這樣來的。',[0,2]],
+        ['先比對寄送紀錄。','請通知服務的負責人核對兩封信對應的預約，再判斷原因。',[1,2]]
+      ],
+      source:'回查依據',open:'待確認',gap:'第二封信為什麼會寄出？',go:'整理交接',
+      title:'原負責人不在，換誰接手？',handoff:'交接草稿，待確認',to:'交給誰？',pick:'選擇接手者',people:['休假代理人','新任專案負責人','客服協調窗口'],
+      build:'產生交接草稿',ready:'選擇接手者，就能預覽交接內容。不會送出任何訊息。',status:'處理中 · 原因待查',record:'查到一筆預約，讀者表示收到兩封信。',
+      brief:['回覆前先查兩封信的寄送紀錄。','先保留此案，確認兩封信的來源後再結案。','請通知服務的負責人核對寄送紀錄。'],
+      labels:['接手人','目前已知','下一步','還不確定'],reuse:'看看其他專案的經驗',
+      compare:'比對不同專案的紀錄',compareHint:'選兩個以上的專案。表面現象相同，原因不一定相同。',
+      projects:[['自習室','收到兩封信，查到一筆預約。'],['器材借用','收到兩次取件通知，有一筆有效借用。'],['工作坊','收到兩封確認信，查到兩筆不同的報名。']],
+      lessons:{
+        '01':'把預約或借用筆數和通知次數分開查，交接時兩個數字都留下。',
+        '02':'先核對原始紀錄再決定是否合併。兩封信可能是一筆預約，也可能是兩筆報名。',
+        '12':'逐一核對通知對應的紀錄。重複通知和兩筆不同的報名，處理方式不同。',
+        '012':'接到重複通知的回報，結案前先比對通知數與實際筆數，不要只看信件數量就判定原因。'
+      },
+      idea:'下一個專案可以多做哪一項檢查？',generate:'整理共通檢查項目',human:'由團隊決定是否把這項建議放進下一個專案的檢查清單。',done:'已在示範中確認',review:'我已檢查這項建議',wait:'請至少選兩個專案。',trace:'比對依據',input:'採用的證據'
     },
-    ja: {
-      label:'プロジェクトの共有メモ',
-      about:'元のメモで裏付けられる情報だけを使い、未記載の点は確認事項とします。',
-      modes:['引き継ぎ案','根拠を確認','メモを比較'],notebook:'共有メモ',source:'元のメモ',product:'メモ',output:'整理結果',
-      titles:['引き継ぎをまとめる','記録を確認する','教訓を見つける'],instructions:['メモと引き継ぎ先を選びます。','質問を選びます。記載がなければ未確認のままにします。','メモを2つ以上選び、活用できる教訓を探します。'],
-      labels:['次にすること','現在の担当者','確認日時','判断の理由'],unknown:'記載なし',ownerLabel:'誰に引き継ぎますか？',pick:'引き継ぎ先を選択',recipients:['新しい案件担当者','休暇中の代理担当者','プロジェクト調整担当'],
-      create:'引き継ぎメモの下書きを作成',handoverTitle:'引き継ぎ案・要確認',newOwner:'引き継ぎ先の候補',question:'質問',questions:['次に何をする？','今の担当者は誰？','いつ確認する？','なぜそう判断した？'],
-      cite:'回答の根拠',notFound:'このメモに確認日時はありません。予定を入れる前に担当者に確認してください。',missing:'メモに確認日時の記載はありません。',answer:'メモに基づく回答',
-      compare:'比較するメモ',generate:'教訓の候補をまとめる',lesson:'教訓の候補',
-      reason:'選んだメモに基づく提案です。',confirm:'確認済みにする',reviewed:'確認済み',waiting:'メモを2つ以上選んでください。',human:'教訓を生かせるかどうかはチームで判断します。',
-      blank:'引き継ぎ先を選ぶと下書きを作成できます。',shared:'照合したメモ',collapse:'この例について',selection:'共有メモ',
-      notes:[
-        {name:'同じチェックリストが2種類',line:'新しいメンバーが異なる版を見つけ、チームは最新版のリンクを共有することにしました。',next:'メモにリンクを追加する',who:'文書担当者',when:null,why:'添付ファイルの転送で複数の版が残ったため。'},
-        {name:'休暇中のレビュー担当',line:'長期休暇に入る担当者が未完了のレビューを記録しましたが、代理担当者を指定していませんでした。調整担当が引き継ぎ先を確認することにしました。',next:'レビューの代理担当者を確認する',who:'プロジェクト調整担当',when:'木曜 14:00',why:'レビューが未完了で、休暇中の担当者が決まっていなかったため。'},
-        {name:'次の製品に残す確認方法',line:'前の案件には問題の記録はありましたが、確認方法は残っていませんでした。新しい担当者は、その方法を次の製品のチェックリストに加えることを提案しました。',next:'次の製品で同じ問題を確認する方法を明記する',who:'新しい案件担当者',when:'金曜 09:00',why:'前の案件では問題だけが記録され、確認方法が抜けていたため。'}]
+    ja:{
+      modes:['事実を確認','引き継ぐ','他の案件に生かす'],
+      inputs:'3人が残した手がかり',output:'記録に基づく回答',
+      sources:[['利用者の報告の要約','予約は一度で、確認メールは2通との報告。'],['受付の記録','同じ利用者・時間帯の自習室予約は1件です。'],['テスト結果','テスト環境で確認メールを再送すると、メールだけが増え、予約は増えませんでした。']],
+      prompts:['予約は2件？','なぜ2通？','次は？'],
+      answers:[['確認できた予約は1件です。','受付の記録を確認しました。メールの数だけでは重複予約と判断できません。',[0,1]],['原因はまだ不明です。','再送の可能性はありますが、テストは今回の原因を証明するものではありません。',[0,2]],['送信履歴を確認します。','通知担当者に2通のメールと予約の照合を依頼します。',[1,2]]],
+      source:'根拠を見る',open:'要確認',gap:'2通目が送られた理由。',go:'引き継ぎを作成',
+      title:'次の担当者に伝えること',handoff:'引き継ぎ案・要確認',to:'引き継ぎ先',pick:'担当者を選択',people:['休暇中の代理担当者','新しい案件担当者','サポート窓口'],
+      build:'下書きを作成',ready:'引き継ぎ先を選ぶと内容が表示されます。実際には送信しません。',status:'対応中・原因は未確認',record:'予約は1件。利用者からメールが2通届いたとの報告。',brief:['返信前に送信履歴を確認する。','2通の送信経緯が分かるまで対応中とする。','通知担当者に送信履歴の確認を依頼する。'],
+      labels:['引き継ぎ先','確認済み','次の作業','未確認'],reuse:'他の案件と比較',
+      compare:'プロジェクトを比較',compareHint:'2件以上選択してください。同じ症状でも原因が異なることがあります。',
+      projects:[['自習室','確認メールは2通、予約は1件。'],['機材の貸出','受け取り通知は2件、貸出は1件。'],['講習会','メールは2通で、別々の申し込みが2件。']],
+      lessons:{'01':'予約・貸出の件数と通知数を分けて記録します。','02':'メールが2通でも予約1件、または申し込み2件の場合があります。統合前に実際の件数を確認します。','12':'通知を元の記録と照合し、重複通知と別々の申し込みを区別します。','012':'重複の報告を受けたら、対応を終える前に通知数と実際の件数を照合します。通知数だけで原因を判断しません。'},
+      idea:'次の案件に残す確認項目',generate:'確認項目を提案',human:'次の案件のチェックリストに加えるかはチームが決めます。',done:'デモ内で確認済み',review:'確認済みにする',wait:'2件以上選択してください。',trace:'比較した案件',input:'根拠'
     }
   };
-  const modes=['handover','answer','lessons'];
-  const lessonBySources={
-    en:{'01':'Before someone changes projects or takes leave, check that the handover names a backup and points to the current checklist.','02':'Record why the checklist changed and how the next product team can repeat the check.','12':'For each open issue, record both the next check and who will own it when the first owner is away.','012':'For the next product, make the current source, the next check and its backup owner easy to find in the same project note.'},
-    zh:{'01':'換專案或休長假前，確認交接有寫代理人，也附上目前使用的清單連結。','02':'更新清單時，一起留下變更原因，以及下一個產品團隊能照著做的檢查方式。','12':'每個未結項目都寫下下一步要檢查什麼，以及原負責人不在時誰來接。','012':'替下一個產品留下專案筆記時，把目前使用的來源、下一步要做的檢查和代理人寫在一起。'},
-    ja:{'01':'異動や長期休暇の前に、引き継ぎメモに代理担当者と現行のチェックリストへのリンクがあるか確認しましょう。','02':'チェックリストを変更した理由と、次の製品でも同じ確認をするための手順を一緒に残しましょう。','12':'未完了の項目ごとに、次に確認することと、不在時の代理担当者を記録しましょう。','012':'次の製品の担当者が同じメモから現行の参照先、次の確認事項、代理担当者を探せるようにしましょう。'}
+  const security={
+    en:{
+      stages:[['Private work','Inboxes and chats stay out.'],['Human review','Approve a short note.'],['Team record','Keep the decision and its source.'],['Read-only assistant','Cite the notes. Flag what’s missing.']],
+      example:'Study room booking', scenario:'A reader got two emails. Did they book the room twice?',
+      boundary:'Only the three shared notes below are available for this answer.',ack:'I decide what to share. The assistant cannot send messages or close a case.'
+    },
+    zh:{
+      stages:[['私人工作區','不讀取個人信箱或聊天紀錄。'],['人工篩選','只留下核准分享的摘要。'],['團隊共用紀錄','留下決策和依據。'],['唯讀助手','引用紀錄，標明還不知道的事。']],
+      example:'自習室預約',scenario:'讀者收到兩封確認信，就代表訂了兩次嗎？',
+      boundary:'回答只能參考下方三則已分享的摘要。',ack:'我決定哪些內容可以分享。助手不能代發訊息，也不能自行結案。'
+    },
+    ja:{
+      stages:[['個人の作業','メールやチャットにはアクセスしない。'],['人が選ぶ','共有してよい要点だけを残す。'],['共有メモ','判断とその根拠を記録する。'],['読み取り専用のAI','根拠を示し、不明な点は保留する。']],
+      example:'自習室の予約',scenario:'確認メールが2通。自習室の予約も2件？',
+      boundary:'回答に使えるのは次の共有メモ3件だけです。',ack:'共有範囲を決めるのは人です。AIは送信も案件の終了もできません。'
+    }
   };
-  const cell=(cls,txt,tag='div')=>{const el=document.createElement(tag);el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
-  const add=(parent,...els)=>{parent.append(...els);return parent;};
-  const btn=(txt,key,val,pressed)=>{const b=cell('pa-button',txt,'button');b.type='button';b.dataset[key]=val;if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));return b;};
-  const group=(cls,label)=>{const el=cell(cls);el.setAttribute('role','group');el.setAttribute('aria-label',label);return el;};
-  const rows=arr=>{const dl=cell('pa-fields',undefined,'dl');arr.forEach(([k,v])=>{add(dl,add(cell('pa-row'),cell('',k,'dt'),cell('',v,'dd')));});return dl;};
-  const noteCode=i=>'N–0'+(i+1);
-  const code=(txt)=>cell('pa-code',txt,'span');
-  const strip=(label,text)=>add(cell('pa-strip'),cell('pa-overline',label,'span'),cell('',text,'strong'));
-  const mounts=new WeakMap();
-  function mount(host,language='en') {
-    if(!host||!(host instanceof Element))return ()=>{};
-    const lang=langKey(language), c=strings[lang];
-    const key=host.dataset.assistantLang!==undefined ? host.dataset.assistantLang : null;
-    const previous=mounts.get(host);
-    // Keep the visitor's place when only the language changes.
-    const state=previous?previous.state:{mode:'answer',note:0,owner:'',ready:false,question:3,chosen:new Set([0,1,2]),generated:false,reviewed:false};
-    if(previous)previous.destroy();
-    const root=cell('pa-exhibit');root.lang={en:'en',zh:'zh-Hant',ja:'ja'}[lang];
-    // Start with the decision behind the first note, then let visitors build on it.
-    const bar=group('pa-modes',c.label),area=cell('pa-workspace'),footer=cell('pa-foot');
-    const detail=cell('pa-implementation',undefined,'details');add(detail,cell('',c.collapse,'summary'),cell('',c.about,'p'));
-    add(footer,detail);add(root,bar,area,footer);host.replaceChildren(root);host.dataset.assistantLang=lang;
-    const primary=(text,action,disabled=false)=>{const b=btn(text,'paAction',action);b.classList.add('pa-primary');b.disabled=disabled;return b;};
-    const values=n=>[n.next,n.who,n.when,n.why];
+  const art={
+    lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+    gate:'<path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8 12l3 3 5-6"/>',
+    book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14M6 9h3M15 9h3M6 13h3M15 13h3"/>',
+    reply:'<path d="M6 18H3V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9l-5 3zM7 9h10M7 13h6"/>',
+    arrow:'<path d="M3 12h17m-6-6 6 6-6 6"/>'
+  };
+  const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art[id]}</svg>`;
+  const modes=['answer','handover','lessons'];
+  const stateByHost=new WeakMap();
+  function mount(host,language){
+    const lang=content[language]?language:'en', c=content[lang], s=security[lang];
+    const st=stateByHost.get(host)||{mode:'answer',q:0,owner:'',ready:false,chosen:new Set([0,1,2]),generated:false,reviewed:false};
+    stateByHost.set(host,st);
+    const code=i=>'0'+(i+1);
+    const action=(id,label,disabled=false)=>`<button type="button" class="pa-primary" data-pa-action="${id}" ${disabled?'disabled':''}>${label}${icon('arrow')}</button>`;
+    function notes(){
+      const refs=c.answers[st.q][2];
+      return `<h3>${c.inputs}</h3><p class="pa-help">${s.boundary}</p>
+        <ol class="pa-sources">${c.sources.map(([who,what],i)=>`<li id="pa-source-${i}" tabindex="-1" class="${refs.includes(i)&&st.mode==='answer'?'cited':''}"><span>${code(i)}</span><div><b>${who}</b><p>${what}</p></div></li>`).join('')}</ol>`;
+    }
+    function answer(){
+      const [headline,text,refs]=c.answers[st.q];
+      return `<h3>${c.output}</h3>
+        <div class="pa-ask">${c.prompts.map((msg,i)=>`<button data-pa-ask="${i}" aria-pressed="${i===st.q}">${msg}</button>`).join('')}</div>
+        <div data-pa-result="answer" class="pa-output" aria-live="polite">
+          <strong>${headline}</strong><p>${text}</p>
+          <div class="pa-cites">${c.source} ${refs.map(i=>`<button aria-label="${c.source} ${code(i)}" data-trace="${i}">${code(i)}</button>`).join('')}</div>
+        </div>
+        ${action('handoff',c.go)}`;
+    }
+    function handover(){
+      return `<h3>${c.title}</h3><div class="pa-form"><label>${c.to}<select data-pa-owner><option value="">${c.pick}</option>${c.people.map((person,i)=>`<option value="${i}" ${String(i)===st.owner?'selected':''}>${person}</option>`).join('')}</select></label>${action('build',c.build,st.owner==='')}</div>
+        <div data-pa-result="handover" aria-live="polite" class="pa-output">${st.ready?`<strong>${c.handoff}</strong><dl>${[c.people[Number(st.owner)],c.record,c.brief[Number(st.owner)],c.gap].map((v,i)=>`<div><dt>${c.labels[i]}</dt><dd>${v}</dd></div>`).join('')}</dl>`:c.ready}</div>
+        ${st.ready?action('reuse',c.reuse):''}`;
+    }
+    function projectList(){
+      return `<h3>${c.compare}</h3><p class="pa-help">${c.compareHint}</p>
+        <div class="pa-projects">${c.projects.map(([name,desc],i)=>`<button data-pa-compare="${i}" aria-pressed="${st.chosen.has(i)}"><span aria-hidden="true">${st.chosen.has(i)?'✓':'+'}</span><div><b>${name}</b><p>${desc}</p></div></button>`).join('')}</div>`;
+    }
+    function lessons(){
+      const ids=[...st.chosen].sort();
+      return `<h3>${c.idea}</h3>${action('generate',c.generate,ids.length<2)}
+        <div class="pa-output" aria-live="polite" data-pa-result="lessons">${st.generated?`
+          <strong>${c.lessons[ids.join('')]}</strong><p>${c.trace}: ${ids.map(i=>c.projects[i][0]).join(' · ')}</p>
+          <p>${c.human}</p>${st.reviewed?`<b>✓ ${c.done}</b>`:action('review',c.review)}`:ids.length<2?c.wait:c.human}</div>`;
+    }
+    host.innerHTML=`<div class="pa-exhibit">
+      <ol class="pa-flow">${s.stages.map(([label,txt],i)=>`<li><span>${icon(['lock','gate','book','reply'][i])}</span><div><b>${label}</b><p>${txt}</p></div>${i<3?icon('arrow'):''}</li>`).join('')}</ol>
+      <div class="pa-story"><span>${icon("reply")}</span><div><b>${s.example}</b><strong>${s.scenario}</strong></div></div>
+      <div class="pa-modes"></div>
+      <div class="pa-workspace"></div>
+      <div class="pa-foot">${icon('gate')} ${s.ack}</div></div>`;
+    const root=host.firstElementChild, area=root.querySelector('.pa-workspace');
     function render(focus){
-      bar.replaceChildren(...['answer','handover','lessons'].map(m=>btn(c.modes[modes.indexOf(m)],'assistantMode',m,m===state.mode)));
-      const m=modes.indexOf(state.mode),n=c.notes[state.note],desk=cell('pa-desk'),book=cell('pa-book');
-      const caption=cell('pa-caption'),spine=cell('pa-bookicon');spine.setAttribute('aria-hidden','true');add(caption,spine,cell('',c.notebook,'span'));
-      add(book,caption);
-      if(m<2){
-        const switcher=group('pa-products',c.selection);products.forEach((v,i)=>add(switcher,btn(c.product+' '+v,'paNote',String(i),i===state.note)));add(book,switcher);
-        const sheet=cell('pa-sheet');add(sheet,add(cell('pa-citation'),code(noteCode(state.note)),cell('',c.source,'span')),cell('pa-subtitle',n.name,'h4'),cell('pa-line',n.line,'p'),rows(c.labels.map((label,j)=>[label,values(n)[j]??c.unknown])));add(book,sheet);
-      }else{
-        const picks=group('pa-note-list',c.compare);
-        c.notes.forEach((note,i)=>{const b=btn('','paCompare',String(i),state.chosen.has(i));
-          add(b,cell('pa-check',state.chosen.has(i)?'✓':'＋','span'),add(cell('pa-mini'),code(noteCode(i)+' / '+c.product+' '+products[i]),cell('pa-miniTitle',note.name,'strong'),cell('pa-miniBody',note.line,'span')));add(picks,b);
-        });add(book,picks);
-      }
-      add(desk,cell('pa-kicker',c.output,'span'),cell('pa-desk-title pa-title',c.titles[m],'h3'),cell('pa-instruction',c.instructions[m],'p'));
-      if(m===0){
-        const label=cell('pa-controlLabel',c.ownerLabel,'label'),select=cell('pa-select',undefined,'select');select.dataset.paOwner='';add(select,new Option(c.pick,''));
-        c.recipients.forEach((person,i)=>add(select,new Option(person,String(i))));select.value=state.owner;add(label,select);add(desk,label,primary(c.create,'build',state.owner===''));
-        const result=cell(state.ready?'pa-result':'pa-placeholder');result.dataset.paResult='handover';result.setAttribute('role','status');
-        if(state.ready){add(result,strip(noteCode(state.note),c.handoverTitle),rows([[c.labels[3],n.why],[c.labels[0],n.next],[c.newOwner,c.recipients[Number(state.owner)]],[c.labels[2],n.when??c.unknown]]));}else result.textContent=c.blank;add(desk,result);
-      }else if(m===1){
-        const label=cell('pa-controlLabel',c.question,'label'),select=cell('pa-select',undefined,'select');select.dataset.paQuestion='';c.questions.forEach((q,i)=>add(select,new Option(q,String(i))));select.value=String(state.question);add(label,select);add(desk,label);
-        const result=cell('pa-result');result.dataset.paResult='answer';result.setAttribute('role','status');const answer=values(n)[state.question];
-        add(result,strip(c.answer,answer??c.notFound),add(cell('pa-source-line'),code(noteCode(state.note)),cell('',c.cite+' · '+(answer?c.labels[state.question]:c.missing),'span')));add(desk,result);
-      }else{
-        const enough=state.chosen.size>=2;add(desk,primary(c.generate,'generate',!enough));
-        const result=cell(state.generated?'pa-result':'pa-placeholder');result.dataset.paResult='lessons';result.setAttribute('role','status');
-        if(state.generated){
-          const chosen=[...state.chosen].sort(),sources=chosen.map(i=>noteCode(i)).join(' / ');
-          add(result,strip(c.lesson,lessonBySources[lang][chosen.join('')]),cell('pa-why',c.reason,'p'),cell('pa-references',c.shared+': '+sources,'p'),cell('pa-human',c.human,'p'));
-          if(!state.reviewed)add(result,primary(c.confirm,'review'));else add(result,cell('pa-reviewed','✓ '+c.reviewed,'strong'));
-        }else result.textContent=enough?c.human:c.waiting;add(desk,result);
-      }
-      area.replaceChildren(book,desk);
-      if(focus){const target=root.querySelector(focus);if(target)target.focus({preventScroll:true});}
+      root.querySelector('.pa-modes').innerHTML=modes.map((m,i)=>`<button data-assistant-mode="${m}" aria-pressed="${m===st.mode}"><span>${i+1}</span> ${c.modes[i]}</button>`).join('');
+      area.innerHTML=`<div class="pa-book">${st.mode==='lessons'?projectList():notes()}</div><div class="pa-desk">${({answer,handover,lessons})[st.mode]()}</div>`;
+      if(focus)root.querySelector(focus)?.focus({preventScroll:true});
     }
-    const handleClick=e=>{
-      const b=e.target.closest('button');if(!b||!root.contains(b)||b.disabled)return;
-      if(b.dataset.assistantMode!==undefined){state.mode=b.dataset.assistantMode;render('[data-assistant-mode="'+state.mode+'"]');}
-      else if(b.dataset.paNote!==undefined){state.note=Number(b.dataset.paNote);state.ready=false;state.owner='';render('[data-pa-note="'+state.note+'"]');}
-      else if(b.dataset.paCompare!==undefined){const i=Number(b.dataset.paCompare);state.chosen.has(i)?state.chosen.delete(i):state.chosen.add(i);state.generated=false;state.reviewed=false;render('[data-pa-compare="'+i+'"]');}
-      else if(b.dataset.paAction==='build'){state.ready=true;render('[data-pa-action="build"]');}
-      else if(b.dataset.paAction==='generate'){state.generated=true;state.reviewed=false;render('[data-pa-action="generate"]');}
-      else if(b.dataset.paAction==='review'){state.reviewed=true;render('[data-pa-action="generate"]');}
-    };
-    const handleChange=e=>{if(e.target.matches('[data-pa-owner]')){state.owner=e.target.value;state.ready=false;render('[data-pa-owner]');}
-      if(e.target.matches('[data-pa-question]')){state.question=Number(e.target.value);render('[data-pa-question]');}};
-    root.addEventListener('click',handleClick);root.addEventListener('change',handleChange);render();
-    function destroy(){root.removeEventListener('click',handleClick);root.removeEventListener('change',handleChange);root.remove();if(mounts.get(host)?.destroy===destroy){mounts.delete(host);if(key===null)delete host.dataset.assistantLang;else host.dataset.assistantLang=key;}}
-    mounts.set(host,{state,destroy});return destroy;
+    function click(e){
+      const b=e.target.closest('button');if(!b||b.disabled)return;
+      const d=b.dataset;
+      if(d.trace!==undefined){
+        const note=root.querySelector('#pa-source-'+d.trace);
+        note.focus({preventScroll:true});note.scrollIntoView({block:'nearest'});return;
+      }
+      if(d.assistantMode||['handoff','reuse'].includes(d.paAction)){
+        st.mode=d.assistantMode||(d.paAction==='handoff'?'handover':'lessons');
+        render('[data-assistant-mode="'+st.mode+'"]');
+        if(d.paAction)root.querySelector('.pa-modes').scrollIntoView({block:'start'});
+        return;
+      }
+      if(d.paAsk!==undefined){st.q=Number(d.paAsk);render('[data-pa-ask="'+st.q+'"]');return;}
+      if(d.paCompare!==undefined){
+        const i=Number(d.paCompare);st.chosen.has(i)?st.chosen.delete(i):st.chosen.add(i);
+        st.generated=false;st.reviewed=false;render('[data-pa-compare="'+i+'"]');return;
+      }
+      if(d.paAction==='build')st.ready=true;
+      if(d.paAction==='generate')st.generated=true;
+      if(d.paAction==='review')st.reviewed=true;
+      render('[data-pa-action="'+(st.reviewed&&d.paAction==='review'?'generate':d.paAction)+'"]');
+    }
+    function change(e){
+      if(e.target.matches('[data-pa-owner]')){st.owner=e.target.value;st.ready=false;render('[data-pa-owner]');}
+    }
+    render();root.addEventListener('click',click);root.addEventListener('change',change);
+    return ()=>{root.removeEventListener('click',click);root.removeEventListener('change',change);root.remove()};
   }
   window.EditionAssistant={mount};
 })();

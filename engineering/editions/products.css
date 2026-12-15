@@ -239,63 +239,67 @@ html[lang=zh-Hant] :is(.pd-heading #products-title,.pd-tech h3,.pd-preview-headi
   .pd-profile .pd-intro nav{justify-content:flex-start;column-gap:14px}
 }
 
-/* A shared record and four selectable roles, separate from the product count. */
+/* One shared record. The selected path is the role being explained. */
 #agent-workflow{border-top:1px solid var(--line);scroll-margin-top:12px}
-#agent-workflow summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 0;color:var(--accent);font-weight:650;line-height:1.35;list-style:none}
-#agent-workflow summary::-webkit-details-marker{display:none}
-#agent-workflow summary svg{width:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
-#agent-workflow summary small{color:var(--muted);font-size:.92rem;font-weight:450;margin-left:10px}
-#agent-workflow summary i{margin-left:auto;width:24px;flex:none;text-align:center;font:400 1.5rem/1 var(--mono)}
-#agent-workflow summary i::after{content:"+"}
-#agent-workflow[open] summary i::after{content:"−"}
-#agent-workflow summary:hover span{color:var(--ink)}
-.aw-body{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(20px,3vw,54px);padding:24px 0 30px;border-top:1px solid var(--line)}
+#agent-workflow>summary{cursor:pointer;display:flex;align-items:center;gap:15px;min-height:62px;padding:10px 0;color:var(--accent);font-weight:650;line-height:1.35;list-style:none}
+#agent-workflow>summary::-webkit-details-marker{display:none}
+.aw-logos{display:flex;align-items:center;gap:8px;flex-shrink:0;color:#171c21}
+.aw-logos svg{width:24px;height:24px}
+#agent-workflow>summary small{color:var(--muted);font-size:.92rem;font-weight:450;margin-left:10px}
+#agent-workflow>summary i{margin-left:auto;width:24px;flex:none;text-align:center;font:400 1.5rem/1 var(--mono)}
+#agent-workflow>summary i::after{content:"+"}
+#agent-workflow[open]>summary i::after{content:"−"}
+.aw-body{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3vw,54px);padding:24px 0 30px;border-top:1px solid var(--line)}
 .aw-body p{margin:0}
 .aw-body .ey{color:var(--accent);font:650 .75rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.aw-body :is(h2,h3){margin:8px 0 18px;font:500 clamp(1.7rem,2.4vw,2.45rem)/1.15 var(--type);letter-spacing:-.03em;text-wrap:balance}
-.aw-body h3{font-size:clamp(1.3rem,1.8vw,1.7rem);margin-bottom:10px}
-.aw-owner{display:flex;gap:14px;align-items:center;max-width:510px;margin:auto;font-size:.97rem}
-.aw-owner b{display:grid;place-items:center;width:44px;aspect-ratio:1;border-radius:50%;background:var(--accent);color:white;flex:none}
-.aw-hub{position:relative;margin:26px auto 0;border:1.5px solid var(--accent);border-radius:14px;background:var(--selected);padding:14px 20px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px}
-.aw-hub::before{content:"";position:absolute;bottom:100%;height:22px;border-left:1.5px solid #63928e;left:50%}
-.aw-hub strong{font:600 1.55rem var(--type);color:var(--accent)}
-.aw-hub dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding-left:22px;border-left:1px solid #b2cecb}
-.aw-hub dt{font-weight:650}
-.aw-hub dd,.aw-roles span{margin:0;color:var(--muted);font-size:.87rem}
-.aw-branches{display:block;width:100%;height:32px}
-.aw-branches path{fill:none;stroke:#63928e;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.aw-roles{display:grid;grid-template-columns:repeat(4,1fr)}
-.aw-roles button{padding:10px 3px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);margin:0 4px;line-height:1.35}
-.aw-roles span{display:block;margin-top:3px}
+.aw-body :is(h2,h3){margin:8px 0 18px;font:500 clamp(1.7rem,2.4vw,2.35rem)/1.15 var(--type);letter-spacing:-.03em;text-wrap:balance}
+.aw-body h3{font-size:clamp(1.3rem,1.8vw,1.7rem)}
+.aw-network{isolation:isolate;position:relative;display:grid;place-items:center;height:282px;color:#13181e;background:radial-gradient(#d5dfe0 .85px,transparent 1px) 50% 50% / 15px 15px}
+.aw-wire,.aw-roles{position:absolute;inset:0;width:100%;height:100%}
+.aw-wire{pointer-events:none;z-index:-1}
+.aw-wire path{stroke:#99adad;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.aw-network[data-active="0"] .aw-wire path:nth-child(1),.aw-network[data-active="1"] .aw-wire path:nth-child(2),.aw-network[data-active="2"] .aw-wire path:nth-child(3),.aw-network[data-active="3"] .aw-wire path:nth-child(4){stroke:var(--accent);stroke-width:3}
+.aw-hub,.aw-roles button{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.3;gap:2px;background:#fff}
+.aw-hub{border-radius:24px;padding:13px;width:25%;border:1.5px solid var(--accent);box-shadow:0 6px 21px #155b5715,0 0 0 6px #edf5f2}
+.aw-roles{display:grid;grid-template-columns:29% 29%;grid-template-rows:42% 42%;justify-content:space-between;align-content:space-between}
+.aw-roles button{border:1px solid #c9d6d7;color:#161c22;border-radius:15px;box-shadow:0 2px 6px #19344a09;padding:6px;min-width:0}
 .aw-roles button:hover{border-color:var(--accent)}
-.aw-roles [aria-pressed=true]{background:var(--selected);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
-#aw-role{padding:14px 6px 0;min-height:4.7em;font-size:.96rem}
+.aw-roles button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.aw-hub svg,.aw-roles svg{width:38px;height:38px;margin-bottom:4px}
+.aw-hub svg{width:45px;height:45px}
+.aw-hub span,.aw-roles span{font-size:.85rem;color:var(--muted);text-align:center}
+#aw-role{padding:12px 15px;margin-top:16px;min-height:4.7em;font-size:.95rem;background:var(--selected);border-radius:10px}
 #aw-role b,.aw-example a{color:var(--accent);font-weight:650}
-.aw-example{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,54px);font-size:.93rem}
-.aw-example p:not(.ey){margin:12px 0 6px;color:var(--muted)}
-.aw-proof{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:430px}
+.aw-example{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,54px);font-size:.94rem}
+.aw-example dl{margin:8px 0 14px}
+.aw-example dl>div{display:grid;grid-template-columns:29% 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.aw-example dt{font-weight:650}
+.aw-example dd{margin:0;color:var(--muted)}
+.aw-owner{display:flex;gap:13px;align-items:center;margin:15px 0}
+.aw-owner b{display:grid;place-items:center;width:39px;aspect-ratio:1;border-radius:50%;background:var(--accent);color:white;flex:none}
+.aw-history{margin:8px 0 16px}
+.aw-history summary{color:var(--accent);font-weight:600;cursor:pointer;font-size:.9rem}
+.aw-proof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .aw-proof figure{margin:0}
-.aw-proof figcaption{font-size:.83rem;margin-bottom:6px;color:var(--muted);font-weight:600}
-.aw-proof img{display:block;width:100%;height:auto;max-height:clamp(232px,19vw,300px);object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line)}
-@media(max-width:1050px){
-  .aw-body{grid-template-columns:1fr;max-width:780px;margin:auto}
-  .aw-example{border:0;border-top:1px solid var(--line);padding:20px 0 0}
-  .aw-proof img{max-height:none}
-  #aw-role{min-height:0}
+.aw-proof figcaption,.aw-history p{font-size:.84rem;color:var(--muted)}
+.aw-proof img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:980px){
+ .aw-body{grid-template-columns:1fr;gap:18px}
+ .aw-example{border:0;border-top:1px solid var(--line);padding:16px 0 0}
+ .aw-proof{max-width:480px}
+ #agent-workflow>summary small{display:block;margin-left:0}
 }
-@media(max-width:720px){
-  #agent-workflow summary{gap:9px;font-size:.95rem}
-  #agent-workflow summary small{display:block;margin:3px 0 0;font-size:.83rem}
-  .aw-body{padding-block:18px}
-  .aw-owner,.aw-roles button,#aw-role{font-size:.91rem}
-  .aw-hub{display:block;padding:10px 12px 14px;margin-top:18px}
-  .aw-hub::before{height:15px}
-  .aw-hub strong{display:block;font-size:1.28rem;text-align:center;margin-bottom:8px}
-  .aw-hub dl{border:0;padding:0;gap:8px;font-size:.92rem}
-  .aw-hub dd,.aw-roles span{font-size:.81rem;line-height:1.35}
-  .aw-branches{height:20px;margin:auto;width:67%}
-  .aw-inner{display:none}
-  .aw-roles{grid-template-columns:repeat(2,1fr);gap:7px}
-  .aw-roles button{margin:0}
-  .aw-proof{gap:8px}
+@media(max-width:680px){
+ #agent-workflow>summary{display:grid;grid-template-columns:1fr 22px;gap:4px}
+ #agent-workflow>summary i{grid-column:2;grid-row:1/3}
+ #agent-workflow>summary small{display:none}
+ .aw-logos svg{width:21px;height:21px}
+ .aw-body{padding-top:15px}
+ .aw-network{height:242px}
+ .aw-roles{grid-template-columns:31% 31%;grid-template-rows:44% 44%}
+ .aw-roles button{font-size:.82rem;padding:3px}
+ .aw-hub{padding:10px 4px;font-size:.88rem;width:26%;border-radius:16px;box-shadow:0 0 0 4px #edf5f2}
+ .aw-hub span,.aw-roles span{font-size:.75rem}
+ .aw-hub svg,.aw-roles svg{width:30px;height:30px;margin-bottom:1px}
+ #aw-role{font-size:.88rem;margin-top:12px}
 }
