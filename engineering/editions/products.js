@@ -93,8 +93,8 @@
   // Concise matrix and detailed engineering view share one bilingual record per product.
   const engineering={
     tingzhai:{
-      stack:'Swift · MCP · OAuth/PKCE · Notion REST',
-      decision:['Separate read-only MCP tools from user-initiated exports.','讓 AI 查詢，不讓查詢工具代替使用者發布筆記。'],
+      stack:'RAG · MCP · OAuth/PKCE · Notion REST API',
+      decision:['Answer from source excerpts. Keep MCP read-only.','根據原文片段回答，MCP 只提供唯讀查詢。'],
       path:[['Headset or voice','Timestamped clip','Transcript + context','Review or export'],['耳機或語音','帶時間戳的摘錄','逐字稿與上下文','複習或匯出']],
       detail:[
         ['Two input paths','兩條免持輸入路徑','On compatible headsets a double press sends the iOS next-track command. In capture mode, MPRemoteCommandCenter maps that event to a bookmark instead of a skip. For voice triggers, Apple Speech waits for a complete phrase. A short cooldown and a session check prevent duplicate or stale callbacks.','支援的耳機按兩下會送出 iOS「下一首」指令。開啟摘錄模式後，MPRemoteCommandCenter 把這個事件轉成時間標記。另一條路用 Apple Speech 辨識語音，等喚醒詞完整才動作，再以短暫冷卻和工作階段檢查，避免重複觸發或接到上一次的回呼。'],
@@ -244,7 +244,7 @@
     }
     function integrationDiagram(){
       const route=(label,steps)=>`<div class="pd-lane"><strong>${label}</strong><ol>${steps.map(([main,caption])=>`<li><b>${main}</b><span>${caption}</span></li>`).join('')}</ol></div>`;
-      return `<figure class="pd-bridge">
+      return `<figure id="pd-mcp" class="pd-bridge" tabindex="-1">
         <figcaption><span>Qing-Qi Chen / TingZhai</span><em>${say('Integration design','整合設計')}</em></figcaption>
         <h4>${say('What can the assistant read? Who can write?','AI 助手能讀什麼？誰可以寫入？')}</h4>
         ${route(say('01 / Read only','01 / 唯讀查詢'),[
@@ -268,7 +268,26 @@
     const titleTag=standalone?'h1':'h2';
     const profileLink=anchor=>(root.dataset.profile?root.dataset.profile+'?lang='+lang:'')+'#'+anchor;
     const assistant=profileLink('assistant');
-    const mcpLink=`<a data-jump="pd-decision" data-key="tingzhai" href="${productLink('tingzhai','pd-decision')}">${say('TingZhai: MCP data flow','聽摘 MCP 資料流')} ↓</a>`;
+    function skillLinks(){
+      const skills=[
+        ['tingzhai','pd-rag','RAG',say('Answers with sources','回答與來源核對')],
+        ['tingzhai','pd-mcp','MCP &amp; REST APIs',say('Read vs. write access','區分讀寫權限')],
+        ['examace','pd-decision',say('LLM integration','LLM 串接'),say('Speech feedback','口說回饋')],
+        ['yike','pd-decision',say('Data isolation','資料隔離'),say('Account checks during sync','同步時核對帳號')]
+      ];
+      return `<nav class="pd-skills" aria-label="${say('Engineering skills by project','從技術看作品')}">
+        ${skills.map(([key,anchor,label,why])=>`<a data-jump="${anchor}" data-key="${key}" href="${productLink(key,anchor)}">
+          <strong>${label} <span aria-hidden="true">↓</span></strong>
+          <small>${why}</small>
+        </a>`).join('')}
+      </nav>`;
+    }
+    function retrievalNote(){
+      return `<section class="pd-retrieval" id="pd-rag" tabindex="-1" aria-labelledby="retrieval-heading">
+        <h4 id="retrieval-heading">${say('TingZhai · Retrieval-augmented generation (RAG)','聽摘 · 檢索增強生成（RAG）')}</h4>
+        <p>${say('When a listener asks a question across episodes, the assistant can search their transcripts by keyword. It sends matching passages and timestamps to the model. The answer can link back only to episodes retrieved for that question.','聽眾跨集提問時，助手可以用關鍵字搜尋該帳號的逐字稿，把符合的片段和時間戳交給模型。回答只能連回這次查到的單集，方便核對原文。')}</p>
+      </section>`;
+    }
     function productLink(key,anchor){
       const params=new URLSearchParams(location.search);
       params.delete('view');
@@ -285,7 +304,7 @@
         </div>
         <h3 id="pd-decision" tabindex="-1">${t(e.decision)}</h3>
         <ol class="pd-route">${t(e.path).map((text,i)=>`<li><small>0${i+1}</small>${text}</li>`).join('')}</ol>
-        ${item.key==='tingzhai'?integrationDiagram():''}
+        ${item.key==='tingzhai'?retrievalNote()+integrationDiagram():''}
         <div class="pd-detail">${e.detail.map(d=>`<article><h4>${d[zh?1:0]}</h4><p>${d[zh?3:2]}</p></article>`).join('')}</div>
         ${e.note?`<p class="pd-scope">${t(e.note)}</p>`:''}
         <div class="pd-foot"><a href="#products">${say('All products','切換產品')} ↑</a>
@@ -296,24 +315,23 @@
       <div class="wrap pd-inner">
         <header class="pd-heading${standalone?' pd-profile':''}">
           <div>
-            <p class="ey">${standalone?say('Project integration · Netherlands','專案整合 · 荷蘭'):say('Independent work · 09 projects','獨立作品 · 09 個專案')}</p>
+            <p class="ey">${standalone?say('ASML · CS NPI · Netherlands','ASML · CS NPI · 荷蘭'):say('Independent work · 09 projects','獨立作品 · 09 個專案')}</p>
             <${titleTag} id="products-title">${standalone?say('Semiconductors <em>&amp; applied AI</em>','半導體工程<em>與 AI 應用</em>'):say('Engineering overview','工程技術總覽')}</${titleTag}>
           </div>
           <div class="pd-intro">
-            ${standalone?`<p>${say('My career at ASML has taken me from technical support in Japan to imaging design, project integration and project leadership in the Netherlands.','我在 ASML 從日本的技術支援轉到荷蘭做成像設計，後來投入專案整合，並兼任專案負責人。')}</p>
-            <p>${say('How do you tell a decision from an assumption? Try my handover exercise with fictional notes, then explore my independent products.','一份交接筆記裡，哪些是已確認的決定，哪些只是推測？用虛構的筆記試著判斷，再看看我的個人產品。')}</p>`:`<p>${say('I build and test web and iOS products with AI coding agents. In my podcast app TingZhai, AI can find a clip. Only the listener can export it to Notion.','我和 AI 開發代理協作，設計並測試網頁與 iOS 產品。在聽摘，AI 能查詢摘錄，只有聽眾能決定是否匯出到 Notion。')}</p>`}
+            ${standalone?`<p>${say('I started in technical support in Japan, then moved into D&amp;E imaging in the Netherlands. In CS NPI, I work with local teams to clarify equipment issues and coordinate next steps with engineering.','我從日本的技術支援轉到荷蘭做 D&E 成像設計。現在我在 CS NPI 和在地團隊釐清設備問題，協調工程團隊確認下一步。')}</p>
+            <p>${say('For AI diagnostics, I want engineers to be able to check an answer against its source.','我關心的是：AI 協助診斷時，工程師能不能回到原始紀錄核對答案？')}</p>`:`<p>${say('I build and test web and iOS products with AI coding agents. In my podcast app TingZhai, AI can find a clip. Only the listener can export it to Notion.','我和 AI 開發代理協作，設計並測試網頁與 iOS 產品。在聽摘，AI 能查詢摘錄，只有聽眾能決定是否匯出到 Notion。')}</p>`}
             ${!standalone||root.dataset.profile?`<nav aria-label="${say('Featured engineering cases','精選工程案例')}">
-              <a class="pd-handover" href="${assistant}">${say('Handover demo','交接示範')} →</a>
+              <a class="pd-handover" href="${assistant}">${say('Project memory demo','專案記憶示範')} →</a>
               <a class="pd-career" href="${profileLink('career')}">${say('Career','工程經歷')} →</a>
               <a class="pd-client" href="${profileLink('notion-demo')}">${say('Client work','客戶導入')} →</a>
-              ${standalone?'':mcpLink}
             </nav>`:''}
           </div>
         </header>
+        ${skillLinks()}
         ${standalone?`<div class="pd-work-label pd-intro">
           <div><h2>${say('Nine independent products','九個個人產品')}</h2>
-          <span>${say('I design the workflows, build for web and iOS with AI coding agents, and test the results.','我設計使用流程，和 AI 開發代理一起製作網頁與 iOS 產品，再親自測試。')}</span></div>
-          ${mcpLink}
+          <span>${say('I design and test these web and iOS products, with AI assistance for coding.','由我設計與測試網頁和 iOS 產品，開發時使用 AI 協作。')}</span></div>
         </div>`:''}
         ${metrics()}
         <div class="pd-workbench">
@@ -457,8 +475,8 @@
       }
     };
     render();
-    if(standalone && ['#pd-decision','#pd-stage'].includes(location.hash)){
-      const target=q(location.hash);
+    if(standalone && ['#pd-decision','#pd-stage','#pd-mcp','#pd-rag'].includes(location.hash)){
+      const target=q(location.hash)||q('#pd-decision');
       requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
     }
   }
