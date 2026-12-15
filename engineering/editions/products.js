@@ -266,7 +266,9 @@
     }
     const standalone=root.tagName==='MAIN';
     const titleTag=standalone?'h1':'h2';
-    const assistant=root.dataset.profile?root.dataset.profile+'?lang='+lang+'#assistant':'#assistant';
+    const profileLink=anchor=>(root.dataset.profile?root.dataset.profile+'?lang='+lang:'')+'#'+anchor;
+    const assistant=profileLink('assistant');
+    const mcpLink=`<a data-jump="pd-decision" data-key="tingzhai" href="${productLink('tingzhai','pd-decision')}">${say('TingZhai: MCP data flow','聽摘 MCP 資料流')} ↓</a>`;
     function productLink(key,anchor){
       const params=new URLSearchParams(location.search);
       params.delete('view');
@@ -292,15 +294,27 @@
     }
     root.innerHTML=`
       <div class="wrap pd-inner">
-        <header class="pd-heading"><div><p class="ey">${say('Independent work · 09 projects','獨立作品 · 09 個專案')}</p>
-          <${titleTag} id="products-title">${say('Engineering overview','工程技術總覽')}</${titleTag}></div>
+        <header class="pd-heading${standalone?' pd-profile':''}">
+          <div>
+            <p class="ey">${standalone?say('ASML · DUV NPI · Netherlands','ASML · 荷蘭 · DUV 新產品導入'):say('Independent work · 09 projects','獨立作品 · 09 個專案')}</p>
+            <${titleTag} id="products-title">${standalone?say('Semiconductors <em>&amp; applied AI</em>','半導體工程<em>與 AI 應用</em>'):say('Engineering overview','工程技術總覽')}</${titleTag}>
+          </div>
           <div class="pd-intro">
-            <p>${say('I build and test web and iOS products with AI coding agents. In my podcast app TingZhai, AI can find a clip. Only the listener can export it to Notion.','我和 AI 開發代理協作，設計並測試網頁與 iOS 產品。在聽摘，AI 能查詢摘錄，只有聽眾能決定是否匯出到 Notion。')}</p>
-            <nav aria-label="${say('Featured engineering cases','精選工程案例')}">
-              <a data-jump="pd-decision" data-key="tingzhai" href="${productLink('tingzhai','pd-decision')}">${say('MCP data flow','聽摘 MCP 資料流')} ↓</a>
-              ${!standalone||root.dataset.profile?`<a class="pd-handover" href="${assistant}">${say('ASML handover pilot','ASML 交接助手')} →</a>`:''}
-            </nav>
-          </div></header>
+            ${standalone?`<p>${say('At ASML, I moved from technical support in Japan to imaging design in the Netherlands. I now lead a warped-wafer handling project and coordinate DUV escalations, patches and upgrades.','我在 ASML 從日本技術支援轉到荷蘭做成像設計。現在我帶領翹曲晶圓搬運專案，也負責 DUV 新產品的重大問題追蹤、修補版本驗證與設備升級規劃。')}</p>
+            <p>${say('I’m piloting a Teams and Copilot assistant to help engineers trace decisions when a project changes hands.','我正用 Teams 和 Copilot 試行交接助手，讓接手的工程師能找回決策理由與原始紀錄。')}</p>`:`<p>${say('I build and test web and iOS products with AI coding agents. In my podcast app TingZhai, AI can find a clip. Only the listener can export it to Notion.','我和 AI 開發代理協作，設計並測試網頁與 iOS 產品。在聽摘，AI 能查詢摘錄，只有聽眾能決定是否匯出到 Notion。')}</p>`}
+            ${!standalone||root.dataset.profile?`<nav aria-label="${say('Featured engineering cases','精選工程案例')}">
+              <a class="pd-handover" href="${assistant}">${say('AI handover pilot','交接助手試行')} →</a>
+              <a class="pd-career" href="${profileLink('career')}">${say('Career','工程經歷')} →</a>
+              <a class="pd-client" href="${profileLink('notion-demo')}">${say('Client work','客戶導入')} →</a>
+              ${standalone?'':mcpLink}
+            </nav>`:''}
+          </div>
+        </header>
+        ${standalone?`<div class="pd-work-label pd-intro">
+          <div><h2>${say('Nine independent products','九個個人產品')}</h2>
+          <span>${say('I design the workflows, build for web and iOS with AI coding agents, and test the results.','我設計使用流程，和 AI 開發代理一起製作網頁與 iOS 產品，再親自測試。')}</span></div>
+          ${mcpLink}
+        </div>`:''}
         ${metrics()}
         <div class="pd-workbench">
           <div class="pd-directory">

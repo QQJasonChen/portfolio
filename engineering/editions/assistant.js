@@ -5,7 +5,7 @@
   const langKey = l => /^zh/.test(l) ? 'zh' : /^ja/.test(l) ? 'ja' : 'en';
   const strings = {
     en: {
-      label:'Product Assistant · Interactive demo', title:'Taking over a project', sample:'Fictional project notes', pilot:'Colleagues have tried the workflow across three products.',
+      label:'Product Assistant · Interactive demo', title:'Taking over a project', sample:'Fictional project notes', pilot:'I compare notes across three products. Colleagues have started trying the workflow.',
       about:'I combined company-provided Copilot, Microsoft Teams channels and light automation in Planner with scheduled prompts. I held knowledge-sharing sessions so colleagues could try documenting their own projects and comparing the lessons.',
       modes:['Prepare a handover','Find an answer','Compare lessons'], notebook:'Project notebook', source:'Source note', product:'Product', output:'Working copy',
       titles:['Brief someone covering for you','Get up to speed on a project','Carry a lesson to the next product'], instructions:['Before extended leave, choose a project note and who will cover the open work. Build a brief for them to check.','Imagine you just joined the project. Ask why a decision was made, or when to follow up. Check whether the note actually says.','Compare the fictional project notes. What should the next product team do differently?'],
@@ -21,7 +21,7 @@
         {name:'A follow-up for the next product',line:'An earlier project recorded a problem, but not how to check for it again. The incoming project owner proposed adding that check to the new product checklist.',next:'Write down how the new product team should check for the issue',who:'Incoming project owner',when:'Friday at 09:00',why:'The earlier note named the problem but left out the check.'}]
     },
     zh: {
-      label:'Product Assistant · 互動示範',title:'當你接手一個專案',sample:'虛構專案筆記',pilot:'同事已開始試用這套流程，範圍涵蓋三個產品。',
+      label:'Product Assistant · 互動示範',title:'當你接手一個專案',sample:'虛構專案筆記',pilot:'我比對三個產品的筆記，同事也已開始試用這套流程。',
       about:'我把公司提供的 Copilot、Microsoft Teams 頻道、Planner 和定時提示串成簡單的自動化流程，再透過知識分享會，帶同事試著記錄自己負責的專案、比對不同產品留下的經驗。',
       modes:['準備交接','從紀錄找答案','比對跨產品經驗'],notebook:'專案工作筆記',source:'原始筆記',product:'產品',output:'整理結果',
       titles:['長假前，把未完的事交給代理人','剛加入專案，先弄懂當初的決定','把經驗帶進下一個產品'],instructions:['假設你準備休長假。選一則專案筆記和接手的人，整理一份可以和對方核對的摘要。','假設你剛加入這個專案。問問當初為什麼這樣決定，或下次何時追蹤，再看看筆記裡有沒有寫。','選幾則虛構的產品筆記來比對。下一個產品遇到類似情況，可以怎麼做？'],
@@ -37,7 +37,7 @@
         {name:'留給下一個產品的檢查項目',line:'前一個專案記下了遇到的問題，卻沒記怎麼檢查。新接手的負責人提議把檢查方式加進新產品的清單。',next:'寫清楚新產品團隊該如何檢查這個問題',who:'新任專案負責人',when:'週五 09:00',why:'舊筆記有問題描述，卻沒有可沿用的檢查方式。'}]
     },
     ja: {
-      label:'Product Assistant · 操作デモ',title:'プロジェクトを引き継ぐとき',sample:'架空のプロジェクトメモ',pilot:'3製品を対象に、チーム内で試用しています。',
+      label:'Product Assistant · 操作デモ',title:'プロジェクトを引き継ぐとき',sample:'架空のプロジェクトメモ',pilot:'私は3製品の記録を比較しています。同僚もこの手順を試し始めています。',
       about:'会社で利用できるCopilotとMicrosoft Teamsのチャネルを使い、Plannerと定期プロンプトで記録作業の一部を自動化しました。知識共有会では、担当案件の経緯を残し、製品ごとの経験を比較する手順を同僚と試しました。',
       modes:['引き継ぎを準備','メモから答えを探す','製品間で教訓を比較'],notebook:'プロジェクトノート',source:'元のメモ',product:'製品',output:'整理結果',
       titles:['長期休暇前に代理担当者に伝える','参加したばかりの案件の経緯を知る','経験を次の製品に生かす'],instructions:['長期休暇を取る前に、メモと引き継ぎ先を選びます。代理担当者と確認するための下書きを作ってみてください。','新しく担当になったつもりで、判断の理由や次の確認日を尋ねてください。メモに答えがあるかを確かめます。','架空の製品メモを選んで比較します。次の製品で同じ見落としを防ぐには、何を記録すればよいでしょうか。'],

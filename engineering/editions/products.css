@@ -191,3 +191,29 @@ body:has(.pd-viewer[open]){overflow:hidden}
 }
 html[lang=zh-Hant] :is(.pd-heading #products-title,.pd-tech h3,.pd-preview-heading strong){letter-spacing:0;line-height:1.32}
 @media(prefers-reduced-motion:reduce){.pd-row,.pd-row img,.pd-monogram{transition:none}}
+
+/* The share page introduces the engineer before the independent product data. */
+.pd-profile{grid-template-columns: .87fr 1.13fr;gap:4%;margin-bottom:16px}
+.pd-profile #products-title em{display:block;color:var(--leaf);font-weight:400}
+.pd-profile .pd-intro{max-width:65ch;font-size:clamp(.97rem,1.14vw,1.08rem)}
+.pd-profile p+p{margin-top:8px}
+.pd-work-label{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;width:100%;border-top:1px solid #c2cec1;padding-block:7px}
+.pd-work-label h2{color:var(--ink);font:650 1.03rem/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.02em;margin:0}
+.pd-work-label div{display:flex;align-items:baseline;gap:3px 16px;flex-wrap:wrap}
+.pd-work-label span{font-size:.91rem}
+.pd-work-label a{white-space:nowrap}
+@media(max-width:860px){
+  .pd-profile{grid-template-columns:1fr;gap:10px;margin-bottom:8px}
+  .pd-profile .pd-intro{max-width:100%}
+  .pd-profile #products-title em{display:inline}
+  .pd-profile .pd-intro nav{column-gap:15px}
+  .pd-work-label{gap:0 12px;padding:12px 0 0}
+  .pd-work-label div{display:block}
+  .pd-work-label span{display:block;margin-top:3px;font-size:.88rem}
+}
+@media(max-width:480px){
+  .pd-profile .pd-intro nav{justify-content:space-between;column-gap:8px}
+  .pd-profile .pd-intro a{font-size:clamp(.76rem,3.52vw,.89rem)}
+  .pd-profile #products-title{font-size:clamp(1.7rem,7.85vw,2.4rem)}
+  .pd-profile p+p{margin-top:6px}
+}
