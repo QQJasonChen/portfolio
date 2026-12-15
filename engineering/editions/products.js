@@ -282,6 +282,53 @@
         </a>`).join('')}
       </nav>`;
     }
+    // Typical responsibilities, not an execution log or an automated routing claim.
+    const roles=[
+      ['Claude Code',say('Plan & delegate','拆解與指派'),say('Break the goal into tasks. Give each task one owner and a clear test.','拆解目標，為每項任務指定一位負責人，寫清楚驗收方式。')],
+      ['Codex',say('Build & test','實作與測試'),say('Make the change, run the checks and record what still needs review.','實作修改、跑測試，記下還需要確認的部分。')],
+      ['Gemini',say('Cross-check','執行與覆核'),say('Check the result against the brief. If something is off, point to the evidence.','按照原本的需求檢查成果，指出哪裡不符並附上依據。')],
+      ['Grok bot',say('Desktop tasks','操作電腦'),say('Carry out a desktop task and report what happened or where it stopped.','執行電腦上的操作，回報實際結果或卡在哪一步。')]
+    ];
+    const records=[
+      [say('Tasks','任務指派'),say('Owner, status, next step','負責人、進度、下一步')],
+      [say('Context','共用脈絡'),say('Goal and acceptance criteria','目標和驗收條件')],
+      [say('Memory','共用記憶'),say('Decisions and evidence','決策理由與證據')],
+      [say('Skills','共用技能'),say('Reusable checklists','可沿用的操作與檢查清單')]
+    ];
+    function workflow(){
+      const proof=(side,caption)=>{
+        const src=base+'memory-'+side+'.png';
+        return `<figure><figcaption>${caption}</figcaption><img loading="lazy" width="390" height="844" src="${window.showcaseAssets?.[src]||src}" alt="${side==='before'?say('Original demo: a single incident timeline.','原版示範：只有一條事件時間軸。'):say('Revised demo: find an answer, hand over or compare notes.','新版示範：查答案、交接或比較紀錄。')}"></figure>`;
+      };
+      return `<details id="agent-workflow"${location.hash==='#agent-workflow'?' open':''}>
+        <summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 9v5M5 22v-6h22v6M16 16v6"/><circle cx="16" cy="6" r="3"/><circle cx="5" cy="25" r="3"/><circle cx="16" cy="25" r="3"/><circle cx="27" cy="25" r="3"/></svg>
+        <span>${say('How I coordinate four AI agents','我怎麼協調四個 AI 助手')} <small>${say('Notion as shared memory','用 Notion 共用記憶、技能與任務脈絡')}</small></span><i aria-hidden="true"></i></summary>
+        <div class="aw-body">
+          <div class="aw-map">
+            <p class="ey">${say('My personal workflow','我的個人工作法')}</p>
+            <h2>${say('I delegate the work and make the final call.','工作可以交接，驗收由我決定。')}</h2>
+            <div class="aw-owner"><b>QQ</b><span>${say('I set the goal. When a task comes back, I check the evidence before I accept it or ask for changes.','我定義目標、核對證據，再決定通過或退回修改。')}</span></div>
+            <div class="aw-hub">
+              <strong>Notion</strong><dl>${records.map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
+            </div>
+            <svg class="aw-branches" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V15M50 32V22Q50 15 57 15H343Q350 15 350 22V32"/><path class="aw-inner" d="M150 32V15M250 32V15"/></svg>
+            <div class="aw-roles" role="group" aria-label="${say('Explore typical roles','查看常見分工')}">
+              ${roles.map(([name,job],i)=>`<button type="button" aria-controls="aw-role" data-role-index="${i}" aria-pressed="${i===0}"><b>${name}</b><span>${job}</span></button>`).join('')}
+            </div>
+            <p id="aw-role" aria-live="polite" aria-atomic="true"><b>${roles[0][0]}</b> · ${roles[0][2]}</p>
+          </div>
+          <div class="aw-example">
+            <p class="ey">${say('What I review · Portfolio example','我怎麼驗收 · 作品集實例')}</p>
+            <h3>${say('Can I find all three actions on a phone?','手機第一屏看得到三個操作嗎？')}</h3>
+            <div class="aw-proof">
+              ${proof('before',say('Before','修改前'))}${proof('after',say('After','修改後'))}
+            </div>
+            <p>${say('At 390 px, all three choices are visible without scrolling: find an answer, prepare a handover or compare notes.','在 390 像素寬的畫面上，現在不用捲動就能選擇查答案、交接或比較紀錄。')}</p>
+            ${!standalone||root.dataset.profile?`<a href="${assistant}">${say('Try the handover demo','試用交接示範')} →</a>`:''}
+          </div>
+        </div>
+      </details>`;
+    }
     function retrievalNote(){
       return `<section class="pd-retrieval" id="pd-rag" tabindex="-1" aria-labelledby="retrieval-heading">
         <h4 id="retrieval-heading">${say('TingZhai · Retrieval-augmented generation (RAG)','聽摘 · 檢索增強生成（RAG）')}</h4>
@@ -329,6 +376,7 @@
           </div>
         </header>
         ${skillLinks()}
+        ${workflow()}
         ${standalone?`<div class="pd-work-label pd-intro">
           <div><h2>${say('Nine independent products','九個個人產品')}</h2>
           <span>${say('I design and test these web and iOS products, with AI assistance for coding.','由我設計與測試網頁和 iOS 產品，開發時使用 AI 協作。')}</span></div>
@@ -348,6 +396,20 @@
         </dialog>
       </div>`;
     const q=selector=>root.querySelector(selector);
+    const map=q('#agent-workflow');
+    map.ontoggle=()=>{
+      if(!root.contains(map)||map.open===(location.hash==='#agent-workflow'))return;
+      const url=new URL(location.href);
+      url.hash=map.open?'agent-workflow':'products';
+      history.replaceState(null,'',url);
+    };
+    for(const button of map.querySelectorAll('[data-role-index]')){
+      button.onclick=()=>{
+        for(const node of map.querySelectorAll('[data-role-index]'))node.setAttribute('aria-pressed',String(button===node));
+        const [name,,detail]=roles[button.dataset.roleIndex];
+        q('#aw-role').innerHTML=`<b>${name}</b> · ${detail}`;
+      };
+    }
     const stage=q('#pd-stage'),viewer=q('.pd-viewer');
     let slide=0;
     function openImage(i){
@@ -475,7 +537,7 @@
       }
     };
     render();
-    if(standalone && ['#pd-decision','#pd-stage','#pd-mcp','#pd-rag'].includes(location.hash)){
+    if(standalone && ['#agent-workflow','#pd-decision','#pd-stage','#pd-mcp','#pd-rag'].includes(location.hash)){
       const target=q(location.hash)||q('#pd-decision');
       requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
     }

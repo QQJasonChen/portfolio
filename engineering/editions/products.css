@@ -238,3 +238,64 @@ html[lang=zh-Hant] :is(.pd-heading #products-title,.pd-tech h3,.pd-preview-headi
   .pd-profile .pd-intro a{font-size:.8rem}
   .pd-profile .pd-intro nav{justify-content:flex-start;column-gap:14px}
 }
+
+/* A shared record and four selectable roles, separate from the product count. */
+#agent-workflow{border-top:1px solid var(--line);scroll-margin-top:12px}
+#agent-workflow summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 0;color:var(--accent);font-weight:650;line-height:1.35;list-style:none}
+#agent-workflow summary::-webkit-details-marker{display:none}
+#agent-workflow summary svg{width:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+#agent-workflow summary small{color:var(--muted);font-size:.92rem;font-weight:450;margin-left:10px}
+#agent-workflow summary i{margin-left:auto;width:24px;flex:none;text-align:center;font:400 1.5rem/1 var(--mono)}
+#agent-workflow summary i::after{content:"+"}
+#agent-workflow[open] summary i::after{content:"−"}
+#agent-workflow summary:hover span{color:var(--ink)}
+.aw-body{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(20px,3vw,54px);padding:24px 0 30px;border-top:1px solid var(--line)}
+.aw-body p{margin:0}
+.aw-body .ey{color:var(--accent);font:650 .75rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.aw-body :is(h2,h3){margin:8px 0 18px;font:500 clamp(1.7rem,2.4vw,2.45rem)/1.15 var(--type);letter-spacing:-.03em;text-wrap:balance}
+.aw-body h3{font-size:clamp(1.3rem,1.8vw,1.7rem);margin-bottom:10px}
+.aw-owner{display:flex;gap:14px;align-items:center;max-width:510px;margin:auto;font-size:.97rem}
+.aw-owner b{display:grid;place-items:center;width:44px;aspect-ratio:1;border-radius:50%;background:var(--accent);color:white;flex:none}
+.aw-hub{position:relative;margin:26px auto 0;border:1.5px solid var(--accent);border-radius:14px;background:var(--selected);padding:14px 20px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px}
+.aw-hub::before{content:"";position:absolute;bottom:100%;height:22px;border-left:1.5px solid #63928e;left:50%}
+.aw-hub strong{font:600 1.55rem var(--type);color:var(--accent)}
+.aw-hub dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding-left:22px;border-left:1px solid #b2cecb}
+.aw-hub dt{font-weight:650}
+.aw-hub dd,.aw-roles span{margin:0;color:var(--muted);font-size:.87rem}
+.aw-branches{display:block;width:100%;height:32px}
+.aw-branches path{fill:none;stroke:#63928e;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.aw-roles{display:grid;grid-template-columns:repeat(4,1fr)}
+.aw-roles button{padding:10px 3px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);margin:0 4px;line-height:1.35}
+.aw-roles span{display:block;margin-top:3px}
+.aw-roles button:hover{border-color:var(--accent)}
+.aw-roles [aria-pressed=true]{background:var(--selected);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+#aw-role{padding:14px 6px 0;min-height:4.7em;font-size:.96rem}
+#aw-role b,.aw-example a{color:var(--accent);font-weight:650}
+.aw-example{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,54px);font-size:.93rem}
+.aw-example p:not(.ey){margin:12px 0 6px;color:var(--muted)}
+.aw-proof{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:430px}
+.aw-proof figure{margin:0}
+.aw-proof figcaption{font-size:.83rem;margin-bottom:6px;color:var(--muted);font-weight:600}
+.aw-proof img{display:block;width:100%;height:auto;max-height:clamp(232px,19vw,300px);object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:1050px){
+  .aw-body{grid-template-columns:1fr;max-width:780px;margin:auto}
+  .aw-example{border:0;border-top:1px solid var(--line);padding:20px 0 0}
+  .aw-proof img{max-height:none}
+  #aw-role{min-height:0}
+}
+@media(max-width:720px){
+  #agent-workflow summary{gap:9px;font-size:.95rem}
+  #agent-workflow summary small{display:block;margin:3px 0 0;font-size:.83rem}
+  .aw-body{padding-block:18px}
+  .aw-owner,.aw-roles button,#aw-role{font-size:.91rem}
+  .aw-hub{display:block;padding:10px 12px 14px;margin-top:18px}
+  .aw-hub::before{height:15px}
+  .aw-hub strong{display:block;font-size:1.28rem;text-align:center;margin-bottom:8px}
+  .aw-hub dl{border:0;padding:0;gap:8px;font-size:.92rem}
+  .aw-hub dd,.aw-roles span{font-size:.81rem;line-height:1.35}
+  .aw-branches{height:20px;margin:auto;width:67%}
+  .aw-inner{display:none}
+  .aw-roles{grid-template-columns:repeat(2,1fr);gap:7px}
+  .aw-roles button{margin:0}
+  .aw-proof{gap:8px}
+}
